@@ -1,0 +1,96 @@
+---
+title: "Autonomous Businesses in 2027"
+slug: "autonomous-businesses-in-2027"
+source: "Vincent's call with Jorge (27 Nov 2026) and Mitchell's setup, from his own messages (26-27 Nov 2026)"
+status: "in_progress"
+date: "2026-12-01"
+announcement_tweet: null
+thumbnail_prompt: null
+---
+
+## Sources — Livestream Notes
+
+- **Ship Sh*t Show — Tue 1 December 2026, 16:00 CET, live on YouTube.** Hosts: Vincent and Mitchell. Guest: Jorge (easyrender.ai).
+- **The question:** which businesses are worth building in 2027, and where does a human stay in the loop?
+- **How to read this:** a conversation, not a script. Jorge and Mitchell tell their own stories. Anything said about their setups is their own account.
+- **Disclosure:** Vincent helps with Easy Render content and SEO. Say it up front.
+- **Jorge's choice:** he decides what to share. Skip revenue and ad numbers unless he says so. "Pass" is fine.
+- **Mitchell's choice:** no customer names, no customer data.
+- **Not confirmed yet:** what lince.finance does, what the refurbish business sells. Ask Jorge on air.
+
+### Open these first
+
+1. [Easy Render](https://easyrender.ai)
+2. [lince.finance](https://lince.finance)
+
+## Segment 1 — Jorge: four businesses in order
+
+- Smithii tools: token creator, crypto. Solana stronger than Ethereum.
+- The 200k-view YouTube video.
+- People still pay 0.5 SOL to create a token. You can prompt Claude to do it free.
+- lince.finance: what is it, still running?
+- The refurbish business: ads-driven. What does it sell?
+- Easy Render, now: AI 3D renders.
+- Floor plan to images to video clips, for real estate clients.
+- What did each business teach you?
+- Which are still running? Which earn?
+- Where did AI change the work?
+- Which one could run unattended for a month?
+- Which one could not?
+
+## Segment 2 — Bridge: where does the human go?
+
+- **Jorge:** no human in the loop means a race to the bottom on price.
+- **Vincent:** sell the finished outcome, not the software.
+- **Jorge:** then why wouldn't the client just prompt it?
+- Everyone has the same tools. Expertise and distribution are what is left.
+- Beginners converted better than experts. Experts prompt Claude directly.
+- What does the human do all day in your business?
+
+## Segment 3 — Mitchell: the two Mac Minis
+
+- Two Mac Minis. One is the coding street. One is the testing street.
+- **Mitchell:** told Claude months ago to run all deployment checks on the second Mac Mini over the house network.
+- He shut the second one down. His ATS system then said it couldn't run the deployment check.
+- It had been building and improving the checks and the test street the whole time. He didn't know.
+- Each check runs about 2.5 hours.
+- Every night Claude opens a GitHub issue per problem. The other Mac Mini fixes them.
+- **Vincent:** so you have an autonomous dev?
+- **Mitchell's rules for Claude in Terminal:**
+  - Log everything to a text file
+  - Keep the log 5 days, then delete it
+  - Every night, read the last 24 hours, take max 3 bugs or improvements, at least 1 a day
+  - Open a GitHub issue, check back in 12 hours, test, update, repeat
+  - Never go offline, never stop checking
+- Even unused for 7 days, he forces it to find something to update.
+- Claude wrote the system.
+- Are you upgrading to 2 a day?
+- What does it cost?
+- What did it get wrong? What do you not let it touch?
+- Is it improving the product, or just making activity?
+
+## Segment 4 — The CS employee
+
+- Grok bot still does customer service today.
+- Building a CS employee, for a customer first. Then for himself if it works.
+- Laravel: database, local storage, scraping, internal FAQ.
+- Grok bot: integrations and logic. Talks to Laravel through MCP and webhooks.
+- Claude API: the thinking work, to save Grok usage.
+- Goal: give the bot a memory of its own, in its own database.
+- Goal: switch to a Grok bot competitor by replacing the connection.
+- Would you let it answer a customer unattended?
+- Will every app become one bot in Telegram? **Jorge:** a few winners, the normal web UX stays.
+
+## Segment 5 — Autonomous business in 2027
+
+- Is this an autonomous business, or an autonomous dev team inside a normal business?
+- What is the first job you hand to an agent with no review?
+- What is the first you never would?
+- Who takes the call when a customer is angry? Who takes the legal risk?
+- Software, service, or both: what does the winning small business look like?
+- If you started from zero in 2027, what would you build? What would you refuse?
+- **Chat question:** do you run anything with agents while you sleep?
+
+## Close — What we do next week
+
+One sentence from each of us: what we build or test next week, and what is still unknown.
