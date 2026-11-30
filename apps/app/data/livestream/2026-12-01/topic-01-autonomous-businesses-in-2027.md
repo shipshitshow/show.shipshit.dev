@@ -1,5 +1,5 @@
 ---
-title: "Autonomous Businesses in 2027"
+title: "In 2027, Can Your Business REALLY Run Itself?"
 slug: "autonomous-businesses-in-2027"
 source: "Vincent's call with Jorge (27 Nov 2026) and Mitchell's setup, from his own messages (26-27 Nov 2026)"
 status: "in_progress"
@@ -11,6 +11,7 @@ thumbnail_prompt: null
 ## Sources — Livestream Notes
 
 - **Ship Sh*t Show — Tue 1 December 2026, 16:00 CET, live on YouTube.** Hosts: Vincent and Mitchell. Guest: Jorge (easyrender.ai).
+- **Watch:** https://www.youtube.com/watch?v=O12-AMh-Ugg
 - **The question:** which businesses are worth building in 2027, and where does a human stay in the loop?
 - **How to read this:** a conversation, not a script. Jorge and Mitchell tell their own stories. Anything said about their setups is their own account.
 - **Disclosure:** Vincent helps with Easy Render content and SEO. Say it up front.
