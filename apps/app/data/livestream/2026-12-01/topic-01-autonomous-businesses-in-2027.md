@@ -32,7 +32,7 @@ thumbnail_prompt: null
 - lince.finance: what is it, still running?
 - The refurbish business: ads-driven. What does it sell?
 - Easy Render, now: photo to 3D (next segment).
-- Floor plan to images to video clips, for real estate clients. Jorge's own pipeline: not on the public site, ask him if it is ready to show.
+- Floor plan to images to video clips, for real estate clients. Part of the demo (Vincent: it works).
 - What did each business teach you?
 - Which are still running? Which earn?
 - Where did AI change the work?
@@ -59,7 +59,9 @@ Vincent and Jorge built it together in a matter of days (Vincent's account). Wha
 7. **With Claude (MCP):** ask the agent to preview, report the credit cost, and wait for approval before building. Skill: `npx skills add easyrenderai/easyrender.ai --skill easyrender-image-to-3d`. Only claim this works once we have run it.
 
 **Floor plan to video (Jorge's pipeline)**
-- Show it only if Jorge confirms it is ready. It is not on the public site, so describe it as his workflow, not the product page.
+- Part of the demo, after the photo-to-3D steps. Vincent says it works.
+- Show one floor plan going to images and then video clips, as Jorge uses it for real estate clients.
+- It is not on the public site, so say it is Jorge's workflow, not the product page. Do a quick dry run beforehand like the rest.
 
 **Distribution test (what we are measuring)**
 - Jorge's guides on easyrender.ai: furniture, AR, GLB and USDZ, Shopify and WooCommerce, n8n. The site says Easy Render publishes them and sells the product, so say that too.
