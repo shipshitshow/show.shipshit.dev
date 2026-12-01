@@ -21,7 +21,7 @@ thumbnail_prompt: null
 
 ### Open these first
 
-1. [Easy Render](https://easyrender.ai)
+1. [Easy Render](https://easyrender.ai), [Try it](https://easyrender.ai/try), [Pricing](https://easyrender.ai/pricing), [MCP](https://easyrender.ai/mcp)
 2. [lince.finance](https://lince.finance)
 
 ## Segment 1 — Jorge: four businesses in order
@@ -31,15 +31,42 @@ thumbnail_prompt: null
 - People still pay 0.5 SOL to create a token. You can prompt Claude to do it free.
 - lince.finance: what is it, still running?
 - The refurbish business: ads-driven. What does it sell?
-- Easy Render, now: AI 3D renders.
-- Floor plan to images to video clips, for real estate clients.
+- Easy Render, now: photo to 3D (next segment).
+- Floor plan to images to video clips, for real estate clients. Jorge's own pipeline: not on the public site, ask him if it is ready to show.
 - What did each business teach you?
 - Which are still running? Which earn?
 - Where did AI change the work?
 - Which one could run unattended for a month?
 - Which one could not?
 
-## Segment 2 — Bridge: where does the human go?
+## Segment 2 — Easy Render: built in days, now testing distribution
+
+Vincent and Jorge built it together in a matter of days (Vincent's account). What we are testing now is marketing and distribution. Disclosure first: Vincent helps with Easy Render content and SEO.
+
+**Why build it**
+- **Jorge:** why this business, after Smithii and the others? Which real estate problem started it?
+- Why photo to 3D, and why architects and interior studios first?
+- **Vincent:** what "built together in days" looked like. What did the agents do, what did we still decide ourselves?
+- **Jorge:** how he uses it across his other real estate businesses, and the transition away from the refurbish business. His own account, he decides what to share.
+
+**Live demo (rehearse once before 16:00, have a fallback photo ready)**
+1. Open [Try it](https://easyrender.ai/try). Upload one real furniture or fixture photo. Pick a piece an architect would actually specify.
+2. Show the free preview: the same piece from several angles, before any credit is spent.
+3. Say the cost out loud: a finished model is 35 credits, $0.01 a credit on pay as you go, so about $0.35. Pro is $49 a month for 5,500 credits (about 157 models). Credits never expire, failed builds are refunded.
+4. Build it (credits are Jorge's call), then show the GLB and USDZ. The site lists Blender, SketchUp, three.js, Shopify and AR as targets: only show a target we tested beforehand.
+5. **For the architect:** the piece goes into a render as a real, buyable object the client can see. Say what it does not do: it does not model whole rooms and does not invent measurements. Check dimensions yourself.
+6. **For the ICP:** Jorge says who the ideal customer is and what they get from one photo. Ask: who converts better, beginners or experts?
+7. **With Claude (MCP):** ask the agent to preview, report the credit cost, and wait for approval before building. Skill: `npx skills add easyrenderai/easyrender.ai --skill easyrender-image-to-3d`. Only claim this works once we have run it.
+
+**Floor plan to video (Jorge's pipeline)**
+- Show it only if Jorge confirms it is ready. It is not on the public site, so describe it as his workflow, not the product page.
+
+**Distribution test (what we are measuring)**
+- Jorge's guides on easyrender.ai: furniture, AR, GLB and USDZ, Shopify and WooCommerce, n8n. The site says Easy Render publishes them and sells the product, so say that too.
+- What worked, what did not, what we try next week. Numbers (ad spend, buyers, revenue) only if Jorge says so. "Pass" is fine.
+- **Chat question:** what would you want to turn into a 3D model from a photo?
+
+## Segment 3 — Bridge: where does the human go?
 
 - **Jorge:** no human in the loop means a race to the bottom on price.
 - **Vincent:** sell the finished outcome, not the software.
@@ -48,7 +75,7 @@ thumbnail_prompt: null
 - Beginners converted better than experts. Experts prompt Claude directly.
 - What does the human do all day in your business?
 
-## Segment 3 — Mitchell: the two Mac Minis
+## Segment 4 — Mitchell: the two Mac Minis
 
 - Two Mac Minis. One is the coding street. One is the testing street.
 - **Mitchell:** told Claude months ago to run all deployment checks on the second Mac Mini over the house network.
@@ -70,7 +97,7 @@ thumbnail_prompt: null
 - What did it get wrong? What do you not let it touch?
 - Is it improving the product, or just making activity?
 
-## Segment 4 — The CS employee
+## Segment 5 — The CS employee
 
 - Grok bot still does customer service today.
 - Building a CS employee, for a customer first. Then for himself if it works.
@@ -82,7 +109,7 @@ thumbnail_prompt: null
 - Would you let it answer a customer unattended?
 - Will every app become one bot in Telegram? **Jorge:** a few winners, the normal web UX stays.
 
-## Segment 5 — Autonomous business in 2027
+## Segment 6 — Autonomous business in 2027
 
 - Is this an autonomous business, or an autonomous dev team inside a normal business?
 - What is the first job you hand to an agent with no review?
