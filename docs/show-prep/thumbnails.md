@@ -46,10 +46,12 @@ subject carries recognition and the hosts carry the podcast feel.
   - Never chain edits. An edit of an edit visibly loses quality. Start every
     change from the cleanest one-pass render.
   - Downscale once, uniformly.
-- **Likeness references:** Vincent comes from `vincent-locked-3x3.png` and
-  Mitchell from `mitchell-locked-3x3.png`. Both are on the Studio in
-  `~/content/brands/shipshitshow/_assets/sources/hosts/`. Never use video frames
-  for Vincent.
+- **Likeness references:** every thumbnail takes the host faces from the rested
+  3x3 character sheets: `vincent-character-sheet-3x3.png` for Vincent and
+  `mitchell-character-sheet-3x3.png` for Mitchell (owner, 1 December 2026).
+  They are kept outside git, in the brand folder's `_assets/character-sheets/`
+  and on the shipshitshow brand's references shelf in Genfeed. Never use video
+  frames for Vincent.
 - **Logos and people:** real logos and profile pictures only, from the app CDN
   (Library › Assets, `cdn.shipshit.dev/shipshitshow/resources/`). Never generate
   a logo.
