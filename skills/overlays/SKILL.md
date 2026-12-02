@@ -15,7 +15,7 @@ For the bundled show, use the canonical kit's editing rules and inventory linked
 
 Before any graphic, read [the edit rules](https://github.com/shipshitshow/vault/blob/master/brand/editing.md), and in a checkout of the show repo `docs/show-prep/edit-style.md` (Vincent's decisions of 3 to 5 November 2026). They override the generic steps below wherever they differ. Do not invent a house style when asking for a reference: this is it.
 
-- No text title cards, no topic-label cards between segments, no lower-third topic labels. Graphics are illustrations, real screenshots and the red slash-stinger wipe.
+- No text title cards, no topic-label cards between segments, no lower-third topic labels. Graphics are illustrations and real screenshots; the one transition is the pixel break at chapter changes (see the recap skill). The red slash is retired.
 - Hard cuts in and out. No fades to black, no dissolves, no alpha fades on overlays. Motion inside an animation is fine; the cut into and out of it is hard.
 - 16:9 safe zone (proposed, confirm with Vincent): keep text, captions and readable UI inside a 5% margin on every edge (96 px at 1920×1080) and clear of the top-right asterisk box (x1680 to 1824, y96 to 240 at 1920×1080) where the mark appears. Full-frame b-roll may fill the frame, but its subject stays inside the margin. Values come from the placement table's 16:9 rows; scale uniformly for other sizes.
 - No zoom or push-in on the hosts. Zoom on screen content only when it lands on a specific point.
