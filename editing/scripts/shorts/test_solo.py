@@ -118,6 +118,43 @@ class MusicBed(unittest.TestCase):
         self.assertIn("overlay=28:390", fc)
 
 
+class Opening(unittest.TestCase):
+    # Vincent, 2026-12-02: the asterisk plate, then the unchanged pixel break, on every Short; music still from 0 s.
+    OPEN = {"hold": 0.2, "reveal": 0.5, "input": 5}
+
+    def _fc(self, broll=True, **mix):
+        return M.build_filter({**M.DEFAULTS, "whooshes_ms": [1000], "ticks_ms": [2000], **mix}, 1, 40.2, broll, self.OPEN)
+
+    def test_on_by_default_and_from_the_shared_template(self):
+        self.assertTrue(M.DEFAULTS["open"])
+        self.assertEqual(M.DEFAULTS["music_db"], M.T.MUSIC["db"])
+        self.assertIs(M.music_offset, M.T.music_offset)
+
+    def test_voice_and_sfx_move_by_the_hold_music_does_not(self):
+        fc = self._fc()
+        self.assertIn("adelay=200|200[v]", fc)
+        self.assertIn("adelay=1200|1200", fc)
+        self.assertIn("adelay=2200|2200", fc)
+        music = next(c for c in fc.split(";") if c.startswith("[2:a]"))
+        self.assertIn("adelay=0|0,", music)                              # music_start_ms only, no hold
+        self.assertIn("duration=40.200", music)
+
+    def test_segment_replaces_the_first_frames_after_the_broll(self):
+        fc = self._fc()
+        self.assertIn("overlay=238:1250:format=auto:shortest=0:eof_action=pass[bo]", fc)
+        self.assertIn("[bo]trim=start=0.5000,setpts=PTS-STARTPTS", fc)
+        self.assertIn("[5:v]fps=30,setsar=1", fc)
+        self.assertTrue(fc.endswith("[op][body]concat=n=2:v=1:a=0[vo]"))
+        self.assertIn("[0:v]trim=start=0.5000", self._fc(broll=False))
+
+    def test_no_opening_leaves_the_mix_as_it_was(self):
+        fc = M.build_filter({**M.DEFAULTS, "whooshes_ms": [1000]}, 1, 40.0, broll=True)
+        self.assertNotIn("concat", fc)
+        self.assertEqual(fc.split(";")[0], f"[0:a]{M.STEREO}[v]")
+        self.assertIn("adelay=1000|1000", fc)
+        self.assertIn("eof_action=pass[vo]", fc)
+
+
 class TruePeakGuard(unittest.TestCase):
     def test_no_trim_at_or_under_the_target(self):
         self.assertIsNone(F.tp_trim("-1.50"))

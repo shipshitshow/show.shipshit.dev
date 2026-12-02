@@ -73,6 +73,7 @@ editing/*
 !editing/scripts/
 editing/scripts/*
 !editing/scripts/workspace.py
+!editing/scripts/template.py
 !editing/scripts/shorts/
 !editing/scripts/shorts/*.py
 !editing/scripts/shorts/README.md

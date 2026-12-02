@@ -1,6 +1,6 @@
 # Ship Sh*t Show — Product Marketing Context
 
-last_verified: 2026-10-29
+last_verified: 2026-12-02
 
 ## What is it?
 A weekly YouTube show and podcast (video + live) where two founders, Vincent and Mitchell, talk about AI and how they actually use it to run their businesses. It is not a model-testing or benchmark show (Vincent, 2026-10-03).
@@ -78,8 +78,17 @@ A demo like the install walkthrough can still go to LinkedIn as is.
   cut to the other speaker, captions on the video and the b-roll animation below
   the captions (`solo.py` `full`). It replaces the stacked two-host layout
   (approved 2026-11-12) and the split solo layouts with a charcoal card band; the
-  red asterisk (top left in this layout) and the white captions with the spoken
+  red asterisk (top right, x820/y460) and the white captions with the spoken
   word in red stay.
+- Shared template (Vincent, 2026-12-02): Shorts and recaps use one design
+  template, the vault `brand/editing.md` "Shared template" section, with every
+  value in `editing/scripts/template.py` (both pipelines import it, never copy).
+  Pixel opening (asterisk plate, then the `pixel.py open` break), T1 blur
+  cutaways (sigma 28, no dark layer), captions of at most 3 words in white with
+  the spoken word red, red asterisk top right on 9:16 and 16:9, music a flat
+  -40 dB bed from 0 s with a per-piece offset, hard cuts, the pixel break as the
+  only transition (no red slash, no sweeps, no title cards), slow push-in on long
+  single-speaker runs in recaps.
 - Send a plan with candidate takes and source ranges, plus one layout example,
   before recutting a batch.
 

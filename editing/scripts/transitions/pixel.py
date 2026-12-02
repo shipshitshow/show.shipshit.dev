@@ -32,10 +32,12 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
+import template as T  # noqa: E402  (the shared design template)
 import wall as W  # noqa: E402
 
 CHARCOAL = (20, 20, 20)       # surface_elevated #141414 (vault tokens.json)
-RED = (232, 59, 59)           # accent_red #E83B3B
+RED = T.RED                   # accent_red #E83B3B (template.py)
 WHITE = (255, 255, 255)
 CUT_STYLES = ("chunks", "chunks-direct", "dissolve", "sweep", "mosaic")
 OPEN_STYLES = ("wall", "resolve", "grid", "scan")
@@ -376,7 +378,7 @@ def cmd_open(args) -> None:
     accent = args.accent or ("red" if args.style in ("grid", "scan") else "none")
     pi = probe(src)
     w, h, fps = pi["w"], pi["h"], pi["fps"]
-    dur = args.dur or (0.5 if chunk else 0.5)
+    dur = args.dur or T.OPEN["dur"]
     n = seg_frames(dur, fps)
     hold_n = int(round(args.hold * fps)) if chunk else 0
     live = read_frames(src, 0, n, w, h, fps)
@@ -433,13 +435,13 @@ def main(argv=None) -> None:
     o = sub.add_parser("open", help="pixel-resolve opening")
     o.add_argument("input")
     o.add_argument("--style", choices=OPEN_STYLES, default="wall")
-    o.add_argument("--dur", type=float, help="reveal seconds (default 0.5)")
-    o.add_argument("--hold", type=float, default=0.2, help="wall style: seconds of wallpaper before the break (0 = none)")
+    o.add_argument("--dur", type=float, help=f"reveal seconds (default {T.OPEN['dur']}, template.py)")
+    o.add_argument("--hold", type=float, default=T.OPEN["hold"], help="wall style: seconds of wallpaper before the break (0 = none)")
     for s in (c, o):
         s.add_argument("-o", "--out", required=True)
         s.add_argument("--accent", choices=("none", "red", "white"), help="flecks on the edge (brand colours only)")
         s.add_argument("--cell", type=int, help="block size in px (default: auto, same look on 16:9 and 9:16)")
-        s.add_argument("--seed", type=int, default=261124)
+        s.add_argument("--seed", type=int, default=T.OPEN["seed"])
         s.add_argument("--direction", choices=("right", "left", "top", "bottom", "center", "topright"),
                        help="wall/chunks styles: where the break starts (default: opening topright on 9:16 and right on 16:9; cuts right, so the next shot slides in from the right)")
         s.add_argument("--mark", dest="mark", action="store_true", default=None, help="red asterisk on the wallpaper")

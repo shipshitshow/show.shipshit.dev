@@ -27,12 +27,12 @@ import common as C
 from common import AAC, CANVAS, CAP_MAX_WORDS, FPS, UNSHARP, X264  # shared encode / caption values
 
 # ---- Locked template values (docs/show-prep/edit-style.md). Change them there first. ----------
-RED = (232, 59, 59, 255)                 # #E83B3B, brand red
+RED = (*C.T.RED, 255)                   # #E83B3B, brand red (template.py)
 # Overlay graphics (asterisk, b-roll, mascot) stay inside this box (x0, y0, x1, y1): the phone UI covers the header and
 # chip row down to about y375 and clips the right edge (measured on owner iPhone screenshots, 15 Nov 2026), so the
 # graphics box starts at y400 where captions may start at y288. Same x range and floor as the captions.
 GRAPHICS_SAFE_BOX = (48, 400, 888, 1248)
-AST = dict(cx=820, cy=460, size=120)     # red asterisk (vault asterisk-red.svg), centred x820/y460, 120 px: box x760-880, y400-520
+AST = dict(C.T.AST_9x16)                 # red asterisk (template.py) (vault asterisk-red.svg), centred x820/y460, 120 px: box x760-880, y400-520
 CAPFONT = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"   # Arial Bold, uppercase
 CAP_H = 62                               # target cap height, px at 1080 wide (fallbacks below)
 CAP_H_FALLBACKS = (58, 54, 50)

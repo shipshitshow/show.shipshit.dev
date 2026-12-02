@@ -23,15 +23,19 @@ from __future__ import annotations
 import math
 import os
 import re
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import template as T  # noqa: E402  (the shared design template)
 
 MOTION_VERSION = 1          # part of the video cache key of a chapter that has motion; never of one without
 W, H = 1920, 1080           # design coordinates: every rect in chapters.json is in 1920x1080 pixels
 FPS = 60
 SAFE = (96, 96, 1824, 984)  # 5% margin on every edge (brand/placement.md)
-ASTERISK = (1680, 96, 1824, 240)   # end-screen asterisk box, kept clear (brand/placement.md)
+ASTERISK = T.AST_16x9       # end-screen asterisk box, kept clear (brand/placement.md, template.py)
 LOWER_BAND = (0, 918, 1920, 1080)  # name lower-thirds and the caption zone at the bottom of the plate
 MIN_WINDOW_S = 0.5          # no cuts under about 0.5 s (brand/editing.md, calm cutting)
 MERGE_S = 2.0               # cuts closer than 2 s are merged (brand/editing.md)
@@ -39,7 +43,7 @@ HOSTS_SHARE_MIN = 0.80      # hosts on screen at least 80% of the runtime (brand
 POP_MIN_S = 1.2             # a pop stays up at least this long (word end or this, whichever is later)
 POP_ANIM_S = 0.18           # pop scale-in: 70% to 100%, ease-out, then a hard cut away
 MASCOT_ANIM_S = 0.25        # mascot slide in / out
-RED = (232, 59, 59)         # brand red #E83B3B
+RED = T.RED                 # brand red #E83B3B (template.py)
 WHITE = (255, 255, 255)
 KINDS = ("broll", "mascot", "layout", "pop")
 OVERLAY_KINDS = ("mascot", "pop", "broll")

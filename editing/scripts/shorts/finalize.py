@@ -24,9 +24,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C
 
 # ---- Locked template values (docs/show-prep/edit-style.md) ----------------------------------
-LOUDNORM = "I=-14:TP=-1.5:LRA=11"
+LOUDNORM = C.T.LOUDNORM      # template.py, shared with the recaps
 AAC = ["-c:a", "aac", "-b:a", "192k", "-ar", "48000"]
-TP_MAX = -1.5                 # the TP in LOUDNORM, checked again on the encoded file
+TP_MAX = C.T.TP_MAX           # the TP in LOUDNORM, checked again on the encoded file
 TP_MARGIN_DB = 0.2            # headroom left under TP_MAX when the encode has to be trimmed
 
 # ---- Voice chain: tool defaults, the same values as chapters/run_chapters.py ----------------

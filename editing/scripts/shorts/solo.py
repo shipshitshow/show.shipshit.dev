@@ -22,14 +22,27 @@ short.json "solo" block (all optional):
     "speaker": "M",                     # default speaker for segs without "spk"
     "w": 420,                           # crop width, source px (each layout sets its own); panel is 1080 x 1080*h/w
     "full": {"tiles": {"M": [x, y]}},   # per-layout overrides of w, h, y0, cap_cy, broll_xy, ast, tiles
-    "cutaways": "bfr-full"              # full-screen b-roll: 1080x1920 RGBA frames f%05d.png in <work>/<dir>,
-  }                                     # laid over the speaker under the asterisk and captions
+    "cutaways": "bfr-full",             # full-screen b-roll: 1080x1920 RGBA frames f%05d.png in <work>/<dir>,
+                                        # laid over the speaker under the asterisk and captions
+    "cutaway_bg": "blur",               # ground under the cutaway art (CUTAWAY_BG below; template.CUTAWAY)
+    "cutaway_masks": "masks"            # "behind" only: person mattes f%05d.png in <work>/<dir> (person_mask.swift)
+  }
 The red asterisk is top right in every layout (build.AST, cx 820 cy 460) unless a layout or short sets "ast".
 Per-seg "spk": "V" | "M" | "J" overrides the default speaker for that seg.
 
+Cutaway grounds (solo.cutaway_bg). The art frames carry their own ground for "charcoal"; the others want art rendered on
+a transparent page, and switch on only while an art frame has any visible pixel:
+  charcoal  the frames as rendered (art on a brand-charcoal page), laid straight over the speaker
+  blur      the speaker's own shot, Gaussian-blurred, under the art: camera colours unchanged (the template default, T1)
+  dark      the same blur at 55 % brightness, so the art reads better
+  behind    the dark blur, then the art, then the speaker cut out by a person matte on top: the art sits in the room
+            behind the speaker instead of covering them. Make the mattes from the speaker-only cut:
+              solo.py <slug> --episode $EP --speaker-only            # writes <work>/speaker.mp4
+              swift person_mask.swift <work>/speaker.mp4 <work>/masks
+
 Usage:
   solo.py <slug> --episode $EP [--card full|top|bottom|none] [--still T] [--out FILE] [--work DIR]
-          [--config FILE] [--source FILE] [--graded] [--font TTF] [--chrome PATH]
+          [--config FILE] [--source FILE] [--graded] [--font TTF] [--chrome PATH] [--speaker-only]
 Writes <short>/outputs/work/video-prenorm.mp4 (or --out); with --still, one frame to <work>/still.png (the b-roll
 frame at that time is composited at the layout's broll_xy, if <short>/outputs/work/bfr exists).
 """
@@ -122,6 +135,55 @@ def piece_filter(i, spec, spk, frames):
             f"tpad=stop_mode=clone:stop_duration={PAD_S},trim=end_frame={frames},setpts=PTS-STARTPTS[l{i}];")
 
 
+CUTAWAY_BG = ("charcoal", "blur", "dark", "behind")
+BLUR_SIGMA = C.T.BLUR_SIGMA   # template.py, shared with the recaps
+DARK = 0.55
+
+
+def cutaway_windows(on, fps=FPS):
+    """[(t0, t1)] seconds for each run of frames where on[i] is true (t1 is the end of the last frame)."""
+    wins, start = [], None
+    for i, v in enumerate(list(on) + [False]):
+        if v and start is None:
+            start = i
+        elif not v and start is not None:
+            wins.append((start / fps, i / fps))
+            start = None
+    return wins
+
+
+def frames_on(cdir):
+    """Per frame, whether the RGBA frame in cdir has any visible pixel."""
+    from PIL import Image
+    return [Image.open(f).getchannel("A").getextrema()[1] > 0 for f in sorted(Path(cdir).glob("f*.png"))]
+
+
+def cutaway_filter(vc, art, style, wins, mask=None):
+    """Filter graph fragment (leading ';') laying the cutaway art input `art` over label `vc`; returns (fc, label).
+    charcoal: plain overlay. blur/dark/behind: the ground is built from the speaker shot and the composite replaces the
+    shot only inside wins. behind needs the person-matte input `mask`."""
+    if style not in CUTAWAY_BG:
+        raise ValueError(f"solo.cutaway_bg {style!r}: use one of {', '.join(CUTAWAY_BG)}")
+    if style == "charcoal":
+        return f";[{vc}][{art}:v]overlay=0:0:eof_action=pass[vcut]", "vcut"
+    if style == "behind" and mask is None:
+        raise ValueError("solo.cutaway_bg behind needs person mattes (solo.cutaway_masks)")
+    if not wins:
+        return "", vc
+    on = "+".join(f"between(t,{a:.3f},{b - 1e-3:.3f})" for a, b in wins)
+    dark = f",colorchannelmixer=rr={DARK}:gg={DARK}:bb={DARK}" if style in ("dark", "behind") else ""
+    n = 3 if style == "behind" else 2
+    fc = f";[{vc}]split={n}[cm][cb]{'[cp]' if n == 3 else ''};[cb]gblur=sigma={BLUR_SIGMA}{dark}[cg]"
+    fc += f";[cg][{art}:v]overlay=0:0:eof_action=pass[ca]"
+    top = "ca"
+    if style == "behind":
+        fc += (f";[{mask}:v]scale={W}:{H}:flags=bicubic,format=gray,gblur=sigma=1.5[ck];[cp][ck]alphamerge[cq]"
+               f";[ca][cq]overlay=0:0[cr]")
+        top = "cr"
+    fc += f";[cm][{top}]overlay=0:0:enable='{on}'[vcut]"
+    return fc, "vcut"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("slug")
@@ -135,6 +197,8 @@ def main():
     ap.add_argument("--chrome")
     ap.add_argument("--card", choices=sorted(CAP_CY), help="override solo.card (b-roll card zone)")
     ap.add_argument("--still", metavar="T", help="write one frame at clip second T to <work>/still.png")
+    ap.add_argument("--speaker-only", action="store_true",
+                    help="write the cut speaker shot alone (no art, asterisk or captions) to <work>/speaker.mp4")
     args = ap.parse_args()
 
     try:
@@ -202,14 +266,35 @@ def main():
         VC, AC = "vct", "act"
         a_, b_, p_ = capinfo[-1]
         capinfo[-1] = (a_, b_ + pad, p_)
-    cut = (cfg.get("solo") or {}).get("cutaways")
+    if args.speaker_only:
+        so = str(work / "speaker.mp4")
+        subprocess.run([ff, "-y", "-v", "error"] + inputs + ["-filter_complex", fc, "-map", f"[{VC}]", "-map", f"[{AC}]",
+                        *X264, *AAC, "-movflags", "+faststart", so], check=True)
+        print(so)
+        return
+    sol = cfg.get("solo") or {}
+    cut = sol.get("cutaways")
     if cut:
         cdir = work / cut
         if not (cdir / "f00000.png").exists():
             C.die(f"solo.cutaways: {cdir}/f00000.png missing: render the full-screen b-roll frames first")
+        style = sol.get("cutaway_bg", C.T.CUTAWAY)
         inputs += ["-framerate", str(FPS), "-start_number", "0", "-i", f"{cdir}/f%05d.png"]
-        fc += f";[{VC}][{len(capi) + nseg + 1}:v]overlay=0:0:eof_action=pass[vcut]"
-        VC = "vcut"
+        art, mask = len(capi) + nseg + 1, None
+        if style == "behind":
+            mdir = work / sol.get("cutaway_masks", "masks")
+            if not (mdir / "f00000.png").exists():
+                C.die(f"solo.cutaway_masks: {mdir}/f00000.png missing: run solo.py --speaker-only, then person_mask.swift")
+            inputs += ["-framerate", str(FPS), "-start_number", "0", "-i", f"{mdir}/f%05d.png"]
+            mask = art + 1
+        wins = cutaway_windows(frames_on(cdir)) if style != "charcoal" else []
+        try:
+            frag, VC = cutaway_filter(VC, art, style, wins, mask)
+        except ValueError as e:
+            C.die(str(e))
+        fc += frag
+        if wins:
+            print("cutaways", style, " ".join(f"{a:.2f}-{b:.2f}" for a, b in wins))
     fc += f";[{VC}][{ovi}:v]overlay=0:0[o0]"
     last = "o0"
     for k, (a, b, _) in enumerate(capinfo):
