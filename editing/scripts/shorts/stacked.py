@@ -224,7 +224,7 @@ def main():
     fc += f";[{VC}][{ovi}:v]overlay=0:0[o0]"
     last = "o0"
     for k, (a, b, _) in enumerate(capinfo):
-        fc += f";[{last}][{capi[k]}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[o{k + 1}]"
+        fc += f";[{last}][{capi[k]}:v]overlay=0:0:enable='gte(t,{a:.3f})*lt(t,{b:.3f})'[o{k + 1}]"
         last = f"o{k + 1}"
 
     if args.still is not None:

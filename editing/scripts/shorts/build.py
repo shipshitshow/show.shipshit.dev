@@ -56,11 +56,13 @@ def red_asterisk_png(work, chrome=None, px=768):
     return C.rasterise_svg(C.ASTERISK_RED_SVG, px, out, chrome)
 
 
-def overlay(path, asterisk_png):
+def overlay(path, asterisk_png, ast=None):
+    """Full-frame overlay PNG with the red asterisk; `ast` (cx, cy, size) overrides AST for one layout."""
+    ast = {**AST, **(ast or {})}
     im = Image.new("RGBA", CANVAS, (0, 0, 0, 0))
-    s = AST["size"]
+    s = ast["size"]
     a = Image.open(asterisk_png).convert("RGBA").resize((s, s), Image.LANCZOS)
-    im.alpha_composite(a, (AST["cx"] - s // 2, AST["cy"] - s // 2))
+    im.alpha_composite(a, (ast["cx"] - s // 2, ast["cy"] - s // 2))
     im.save(path)
 
 
@@ -228,7 +230,7 @@ def main():
     fc += f";[{last}][{ovi}:v]overlay=0:0[o0]"
     last = "o0"
     for k, (a, b, _) in enumerate(capinfo):
-        fc += f";[{last}][{capi[k]}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[o{k + 1}]"
+        fc += f";[{last}][{capi[k]}:v]overlay=0:0:enable='gte(t,{a:.3f})*lt(t,{b:.3f})'[o{k + 1}]"
         last = f"o{k + 1}"
     if args.still is not None:
         still = f"{tmp}/still.png"

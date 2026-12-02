@@ -9,7 +9,7 @@ from short.json "mix" so a Short is rebuilt from its config, not from a one-off 
     "music_db": -28, "music_start_ms": 8000, "music_fade_in": 1.5, "music_fade_out": 3.3,
     "whoosh_db": -14, "whooshes_ms": [1440, 4740],
     "tick_db": -30,   "ticks_ms": [17900],
-    "broll_xy": [28, 390]                                                # card overlay (top zone); omit for no b-roll frames
+    "broll_xy": [238, 1250]                                               # card overlay (below the captions, full layout); omit for no b-roll frames
   }
 
 The voice is mixed at unity: amix gets `weights` and `normalize=0`, and the result is checked after the build. The
@@ -32,7 +32,7 @@ FP = os.environ.get("FFPROBE", "/opt/homebrew/opt/ffmpeg-full/bin/ffprobe")
 BRAND = Path(os.environ.get("SHIPSHITSHOW_CONTENT_ROOT", "~/content/brands/shipshitshow")).expanduser()
 DEFAULTS = {"music": "music/on-the-flip_the-grey-room-density-and-time.mp3", "music_db": -28, "music_start_ms": 8000,
             "music_fade_in": 1.5, "music_fade_out": 3.3, "whoosh": "transitions/stinger-standard-whoosh.wav",
-            "whoosh_db": -14, "whooshes_ms": [], "tick_db": -30, "ticks_ms": [], "broll_xy": [28, 390]}
+            "whoosh_db": -14, "whooshes_ms": [], "tick_db": -30, "ticks_ms": [], "broll_xy": [238, 1250]}
 STEREO = "aresample=48000,aformat=channel_layouts=stereo"
 
 

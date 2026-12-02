@@ -16,11 +16,24 @@ import solo as S  # noqa: E402
 
 
 class SoloSpec(unittest.TestCase):
-    def test_default_is_the_top_card_layout(self):
+    def test_default_is_the_full_bleed_layout(self):
         spec = S.solo_spec({})
-        self.assertEqual(spec["card"], "top")
-        self.assertEqual(spec["broll_xy"], [28, 390])
-        self.assertEqual(spec["ph"], round(1080 * 478 / 420))
+        self.assertEqual(spec["card"], "full")
+        self.assertEqual((spec["y0"], spec["ph"]), (0, S.H))                 # 279x496 is exactly 9:16: no bands
+        self.assertEqual(spec["broll_xy"], [238, 1250])
+        self.assertGreater(spec["broll_xy"][1], spec["cap_cy"])               # the card sits below the captions
+
+    def test_full_layout_moves_the_asterisk_inside_the_graphics_safe_box(self):
+        # build.GRAPHICS_SAFE_BOX and the 120 px asterisk, copied here because build.py needs Pillow.
+        x0, y0, x1, y1, half = 48, 400, 888, 1248, 60
+        ast = S.solo_spec({})["ast"]
+        self.assertTrue(x0 <= ast["cx"] - half and ast["cx"] + half <= x1, ast)
+        self.assertTrue(y0 <= ast["cy"] - half and ast["cy"] + half <= y1, ast)
+
+    def test_per_short_full_override_passes_through(self):
+        spec = S.solo_spec({"solo": {"speaker": "J", "full": {"cap_cy": 1320, "broll_xy": [238, 1385]}}})
+        self.assertEqual((spec["cap_cy"], spec["broll_xy"]), (1320, [238, 1385]))
+        self.assertEqual(spec["tiles"]["J"], S.LAYOUTS["full"]["tiles"]["J"])
 
     def test_every_layout_fits_the_frame_and_the_tiles(self):
         for card in S.LAYOUTS:
@@ -28,7 +41,8 @@ class SoloSpec(unittest.TestCase):
             self.assertLessEqual(spec["y0"] + spec["ph"], S.H, card)
 
     def test_card_zone_stays_off_the_panel(self):
-        # The card frames are 460x280 with the opaque card from y19 to y261. It must sit in the charcoal, never on a face.
+        # The card frames are 460x280 with the opaque card from y19 to y261. In the banded layouts it must sit in the
+        # charcoal, never on a face (the full layout has no band: its card sits on the video below the captions).
         for card in ("top", "bottom"):
             spec = S.solo_spec({"solo": {"card": card}})
             _, y = spec["broll_xy"]
@@ -51,7 +65,7 @@ class SoloSpec(unittest.TestCase):
 
     def test_rejects_a_window_that_shows_a_neighbour(self):
         with self.assertRaises(ValueError):
-            S.solo_spec({"solo": {"top": {"tiles": {"V": [600, 24]}}}})      # 600 + 420 > 948, into Mitchell's tile
+            S.solo_spec({"solo": {"full": {"tiles": {"V": [700, 24]}}}})     # 700 + 279 > 948, into Mitchell's tile
 
     def test_rejects_a_panel_taller_than_the_frame(self):
         with self.assertRaises(ValueError):
@@ -65,7 +79,7 @@ class SoloSpec(unittest.TestCase):
         spec = S.solo_spec({})
         f = S.piece_filter(0, spec, "J", 90)
         x, y = spec["tiles"]["J"]
-        self.assertIn(f"crop=420:478:{x}:{y}", f)
+        self.assertIn(f"crop={spec['w']}:{spec['h']}:{x}:{y}", f)
         self.assertIn(f"pad=1080:1920:0:{spec['y0']}", f)
         self.assertIn("trim=end_frame=90", f)
 

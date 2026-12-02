@@ -73,10 +73,13 @@ A demo like the install walkthrough can still go to LinkedIn as is.
 - Edit style (layout, captions, asterisk, b-roll): the single source is the
   [vault edit rules](https://github.com/shipshitshow/vault/blob/master/brand/editing.md);
   build values and script names are in
-  [edit-style.md](../../docs/show-prep/edit-style.md). The 2026-11-05 "speaker
-  fills the frame" layout was replaced by the stacked two-host layout (approved
-  2026-11-12); the red asterisk and the white captions with the spoken word in
-  red stay. This also replaces the 2026-10-29 blurred layout.
+  [edit-style.md](../../docs/show-prep/edit-style.md). Current layout (Vincent,
+  2026-12-02): the active speaker full screen (1080x1920, no empty bands), a hard
+  cut to the other speaker, captions on the video and the b-roll animation below
+  the captions (`solo.py` `full`). It replaces the stacked two-host layout
+  (approved 2026-11-12) and the split solo layouts with a charcoal card band; the
+  red asterisk (top left in this layout) and the white captions with the spoken
+  word in red stay.
 - Send a plan with candidate takes and source ranges, plus one layout example,
   before recutting a batch.
 
