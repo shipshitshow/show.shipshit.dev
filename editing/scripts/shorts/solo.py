@@ -10,7 +10,8 @@ stacked.py / build.py, and the cut is timed by piece_frames, so A/V sync is unch
 The b-roll card is NOT burned in here: mix.py overlays the rendered frames at mix.broll_xy. `card` picks the layout
 (LAYOUTS below):
   full    default: the speaker fills the whole 1080x1920 frame (a 279x496 9:16 window, no charcoal band), captions
-          under the chin, the card on the chest under the captions at [238, 1250] (transparent when no card plays)
+          under the chin, the b-roll on the chest under the captions at [238, 1250] (no card background), optional
+          full-screen cutaways from solo.cutaways
   bottom  panel on top (y0 0, 1080x990), captions on the chest, card in a charcoal zone under the panel at [28, 980]
   top     captions and card in a top band (card at [28, 390]), panel from y690 to the bottom
   none    no card, 1080x1296 panel, captions on the chest
@@ -20,8 +21,10 @@ short.json "solo" block (all optional):
     "card": "full",                     # layout / card zone
     "speaker": "M",                     # default speaker for segs without "spk"
     "w": 420,                           # crop width, source px (each layout sets its own); panel is 1080 x 1080*h/w
-    "full": {"tiles": {"M": [x, y]}}    # per-layout overrides of w, h, y0, cap_cy, broll_xy, ast, tiles
-  }
+    "full": {"tiles": {"M": [x, y]}},   # per-layout overrides of w, h, y0, cap_cy, broll_xy, ast, tiles
+    "cutaways": "bfr-full"              # full-screen b-roll: 1080x1920 RGBA frames f%05d.png in <work>/<dir>,
+  }                                     # laid over the speaker under the asterisk and captions
+The red asterisk is top right in every layout (build.AST, cx 820 cy 460) unless a layout or short sets "ast".
 Per-seg "spk": "V" | "M" | "J" overrides the default speaker for that seg.
 
 Usage:
@@ -54,7 +57,7 @@ TILE_BOX = {"V": (52, 24, 948, 528), "M": (972, 24, 1868, 528), "J": (512, 552, 
 #   top:    captions at the top of the safe zone, card under them, panel from y690 down
 #   none:   no card; tallest panel, captions on the chest
 LAYOUTS = {
-    "full": {"w": 279, "h": 496, "y0": 0, "cap_cy": 1180, "broll_xy": [238, 1250], "ast": {"cx": 108, "cy": 460},
+    "full": {"w": 279, "h": 496, "y0": 0, "cap_cy": 1180, "broll_xy": [238, 1250],
              "tiles": {"V": [280, 24], "M": [1210, 24], "J": [808, 552]}},
     "bottom": {"h": 385, "y0": 0, "cap_cy": 900, "broll_xy": [28, 980],
                "tiles": {"V": [240, 24], "M": [1165, 60], "J": [720, 600]}},
@@ -199,6 +202,14 @@ def main():
         VC, AC = "vct", "act"
         a_, b_, p_ = capinfo[-1]
         capinfo[-1] = (a_, b_ + pad, p_)
+    cut = (cfg.get("solo") or {}).get("cutaways")
+    if cut:
+        cdir = work / cut
+        if not (cdir / "f00000.png").exists():
+            C.die(f"solo.cutaways: {cdir}/f00000.png missing: render the full-screen b-roll frames first")
+        inputs += ["-framerate", str(FPS), "-start_number", "0", "-i", f"{cdir}/f%05d.png"]
+        fc += f";[{VC}][{len(capi) + nseg + 1}:v]overlay=0:0:eof_action=pass[vcut]"
+        VC = "vcut"
     fc += f";[{VC}][{ovi}:v]overlay=0:0[o0]"
     last = "o0"
     for k, (a, b, _) in enumerate(capinfo):

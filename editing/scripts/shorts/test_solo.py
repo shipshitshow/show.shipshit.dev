@@ -23,12 +23,11 @@ class SoloSpec(unittest.TestCase):
         self.assertEqual(spec["broll_xy"], [238, 1250])
         self.assertGreater(spec["broll_xy"][1], spec["cap_cy"])               # the card sits below the captions
 
-    def test_full_layout_moves_the_asterisk_inside_the_graphics_safe_box(self):
-        # build.GRAPHICS_SAFE_BOX and the 120 px asterisk, copied here because build.py needs Pillow.
-        x0, y0, x1, y1, half = 48, 400, 888, 1248, 60
-        ast = S.solo_spec({})["ast"]
-        self.assertTrue(x0 <= ast["cx"] - half and ast["cx"] + half <= x1, ast)
-        self.assertTrue(y0 <= ast["cy"] - half and ast["cy"] + half <= y1, ast)
+    def test_full_layout_keeps_the_asterisk_top_right(self):
+        # No layout overrides "ast", so build.AST (cx 820, cy 460, inside GRAPHICS_SAFE_BOX) applies: top right
+        # (Vincent, 2026-12-02: the stamp on the left was wrong).
+        for card in S.LAYOUTS:
+            self.assertNotIn("ast", S.solo_spec({"solo": {"card": card}}), card)
 
     def test_per_short_full_override_passes_through(self):
         spec = S.solo_spec({"solo": {"speaker": "J", "full": {"cap_cy": 1320, "broll_xy": [238, 1385]}}})
@@ -85,16 +84,29 @@ class SoloSpec(unittest.TestCase):
 
 
 class MusicBed(unittest.TestCase):
-    def _trim(self, dur):
-        fc = M.build_filter(dict(M.DEFAULTS), 1, dur, broll=True)
-        return float(re.search(r"atrim=0:([\d.]+)", fc).group(1))
+    def _trim(self, dur, **mix):
+        fc = M.build_filter({**M.DEFAULTS, **mix}, 1, dur, broll=True)
+        return float(re.search(r"atrim=start=[\d.]+:duration=([\d.]+)", fc).group(1))
 
-    def test_music_runs_to_the_end_of_a_long_short(self):
-        # A 58 s Short with the bed entering at 8 s needs 50 s of music; a fixed 40 s cut it short at 48 s.
-        self.assertAlmostEqual(self._trim(58.0), 50.0)
+    def test_music_starts_at_zero_and_runs_to_the_end(self):
+        # Vincent, 2026-12-02: no silent intro. The bed covers the whole Short, however long.
+        self.assertEqual(M.DEFAULTS["music_start_ms"], 0)
+        self.assertAlmostEqual(self._trim(58.0), 58.0)
+        self.assertAlmostEqual(self._trim(58.0, music_start_ms=8000), 50.0)
 
     def test_music_length_never_below_one_second(self):
-        self.assertEqual(self._trim(5.0), 1)
+        self.assertEqual(self._trim(5.0, music_start_ms=8000), 1)
+
+    def test_music_is_quieter_than_the_first_cut(self):
+        self.assertLess(M.DEFAULTS["music_db"], -28)
+
+    def test_each_short_starts_the_track_somewhere_else(self):
+        offs = [M.music_offset(f"0{n}-slug", 182.86) for n in range(1, 9)]
+        self.assertEqual(len(set(offs)), 8)
+        self.assertEqual(offs[0], 0.0)
+        self.assertTrue(all(o + 60 <= 182.86 for o in offs), offs)         # a 60 s Short never runs off the end
+        fc = M.build_filter({**M.DEFAULTS, "music_offset_s": 35.1}, 1, 45.0, broll=False)
+        self.assertIn("atrim=start=35.10:duration=45.000", fc)
 
     def test_voice_stays_at_unity_and_mix_does_not_normalize(self):
         fc = M.build_filter(dict(M.DEFAULTS), 1, 40.0, broll=False)
