@@ -13,13 +13,28 @@ Selection rules for which takes become Shorts stay in
 ## Shorts build values (9:16, 1080x1920)
 
 Scripts are tracked in `editing/scripts/shorts/`: `align.py` for caption timing,
-`stacked.py` for the stacked two-host render (the current layout), `build.py` for
+`solo.py` (with `mix.py`) for the full-bleed solo render (the current layout),
+`stacked.py` for the older stacked two-host render, `build.py` for
 the older 261103 single-speaker render, `finalize.py` for loudness (see its
 README). Reuse them instead of re-deriving values. Which scripts exist and which
 261111 build scripts live only in the content tree is in `editing/scripts/README.md`.
 
-Status of the scripts: `stacked.py` renders the layout the vault page describes
-(approved 261111 Short 01 v2): two 1080x960 panels, Vincent above Mitchell, hard
+Current layout (Vincent, 2 Dec 2026, on the 261201 Shorts): `solo.py` with
+`solo.card` `full` (the default). The active speaker fills the whole 1080x1920
+frame with no bands: a 279x496 window of the speaker's tile (exactly 9:16)
+scaled to 1080x1920, a hard cut when the speaker changes. Captions sit on the
+video at y1180 and the b-roll card (`mix.broll_xy`, default x238 y1250) sits
+below them. The red asterisk moves to the top left (centre x108 / y460, box
+x48-168, y400-520) so it stays off the speaker's head; that is a per-layout
+override (`ast`), the other layouts keep x820 / y460. Default windows on the
+261201 raw: V at x280 y24, M at x1210 y24, J at x808 y552 (J's name label ends
+at x805). A speaker whose face sits low in the frame (J on 261201) takes a
+per-Short override, `"solo": {"full": {"cap_cy": 1320, "broll_xy": [238, 1385]}}`
+plus the same `mix.broll_xy`. In this layout the card sits below the y1248
+graphics line (with the low-face override its visible bottom is about y1646,
+just above the title block at about y1660): check it on a phone before publishing.
+
+Older stacked layout: `stacked.py` renders the layout approved on 261111 Short 01 v2: two 1080x960 panels, Vincent above Mitchell, hard
 cuts, karaoke captions on the seam, the red asterisk, no title text and no cam
 zoom. Default panel crops from the 261111 raw (1920x1080 two-shot): a 960x853
 window per host, Vincent at x0 y0, Mitchell at x960 y100, scaled 1.125x; the name
@@ -38,14 +53,15 @@ apply to both layouts.
   pauses with ffmpeg `silencedetect` (−32 dB, ≥0.2 s), so captions drop out when
   nobody speaks. The highlight steps word by word inside a chunk. The timing is
   heuristic: a person still checks it by ear.
-- Caption position follows the vault Shorts layout (middle seam): `stacked.py`
-  centres the line on y960 (inside the zone). The full-frame build in `build.py` puts
+- Caption position: `solo.py` full layout at y1180 (y1320 with the low-face override), above the b-roll card.
+  `stacked.py` centres the line on the seam, y960 (inside the zone). The full-frame build in `build.py` puts
   the line at y1056 (55% down), moved up from y1480 on 15 Nov 2026.
 
 **Overlays (asterisk, b-roll, mascot)**
 - Graphics safe box x48–888, y400–1248 (below the header and chips, left of the right rail).
   The red asterisk is centred at x820 / y460 at 120 px; it was x940 / y290, under the chips
-  and clipped by the right edge on a phone.
+  and clipped by the right edge on a phone. In the full-bleed solo layout it sits top left at
+  x108 / y460 (box x48-168, y400-520), off the speaker's head.
 - Animations (b-roll, mascots, pops) are made natively for each format from the next episode
   (week of 22 Nov 2026): a 9:16 version inside the Shorts safe box and a 16:9 version for the
   long video, never a shrunken 16:9 clip in a Short. The published 261111 Shorts are not rebuilt.

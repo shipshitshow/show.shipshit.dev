@@ -6,15 +6,21 @@ from short.json "mix" so a Short is rebuilt from its config, not from a one-off 
 
   "mix": {
     "music": "music/on-the-flip_the-grey-room-density-and-time.mp3",   # relative to the brand _assets folder
-    "music_db": -28, "music_start_ms": 8000, "music_fade_in": 1.5, "music_fade_out": 3.3,
+    "music_db": -33, "music_start_ms": 0, "music_fade_in": 0.4, "music_fade_out": 3.3,
+    "music_offset_s": 35.1,        # where in the track the bed starts; default from the slug number (music_offset)
     "whoosh_db": -14, "whooshes_ms": [1440, 4740],
     "tick_db": -30,   "ticks_ms": [17900],
-    "broll_xy": [28, 390]                                                # card overlay (top zone); omit for no b-roll frames
+    "broll_xy": [238, 1250]                                               # card overlay (below the captions, full layout); omit for no b-roll frames
   }
 
+The music plays from 0 s (Vincent, 2026-12-02: no silent intro, quieter bed) and each Short of an episode starts
+it at a different point of the track, so a viewer who swipes through the Shorts does not hear the same opening bars
+every time. The offset is fixed per Short (from its slug number), never random within one Short.
+
 The voice is mixed at unity: amix gets `weights` and `normalize=0`, and the result is checked after the build. The
-build fails if the left and right channels of the mix do not match (the voice is dual mono) or if the voice level
-drops by more than 1 dB against the pre-mix render, which is the fault that made Shorts 6 to 8 sound like two voices.
+build fails if the left and right channels of the mix do not match (the voice is dual mono) or if the whole mix is
+more than 1 dB quieter than the pre-mix render (the voice dropped), which is the fault that made Shorts 6 to 8 sound
+like two voices.
 
 Usage: mix.py <slug> --episode $EP [--out FILE] [--assets DIR] [--work DIR]
 Writes <short>/outputs/work/video-mixed.mp4 (or --out); then run finalize.py --in <that file>.
@@ -30,10 +36,24 @@ from pathlib import Path
 FF = os.environ.get("FFMPEG", "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg")
 FP = os.environ.get("FFPROBE", "/opt/homebrew/opt/ffmpeg-full/bin/ffprobe")
 BRAND = Path(os.environ.get("SHIPSHITSHOW_CONTENT_ROOT", "~/content/brands/shipshitshow")).expanduser()
-DEFAULTS = {"music": "music/on-the-flip_the-grey-room-density-and-time.mp3", "music_db": -28, "music_start_ms": 8000,
-            "music_fade_in": 1.5, "music_fade_out": 3.3, "whoosh": "transitions/stinger-standard-whoosh.wav",
-            "whoosh_db": -14, "whooshes_ms": [], "tick_db": -30, "ticks_ms": [], "broll_xy": [28, 390]}
+DEFAULTS = {"music": "music/on-the-flip_the-grey-room-density-and-time.mp3", "music_db": -33, "music_start_ms": 0,
+            "music_fade_in": 0.4, "music_fade_out": 3.3, "music_offset_s": None, "whoosh": "transitions/stinger-standard-whoosh.wav",
+            "whoosh_db": -14, "whooshes_ms": [], "tick_db": -30, "ticks_ms": [], "broll_xy": [238, 1250]}
 STEREO = "aresample=48000,aformat=channel_layouts=stereo"
+
+
+def music_offset(slug, track_len, n_shorts=8, longest=60.0):
+    """Start point (s) in the music track for Short `slug`: Shorts 01..08 spread evenly over the track, each with
+    room for a `longest`-second Short before the end, so neighbouring Shorts never open on the same bars."""
+    m = re.match(r"(\d+)", slug)
+    n = int(m.group(1)) if m else 1
+    span = max(track_len - longest, 0.0)
+    return int(((n - 1) % n_shorts) * span / (n_shorts - 1) * 10) / 10   # floor to 0.1 s: never past the end
+
+
+def probe_len(path):
+    return float(subprocess.run([FP, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                                capture_output=True, text=True, check=True).stdout)
 
 
 def build_filter(mix, n_before, dur, broll):
@@ -44,7 +64,9 @@ def build_filter(mix, n_before, dur, broll):
     labels = ["[v]"]
     music_len = max(dur - mix["music_start_ms"] / 1000, 1)   # the bed runs to the end; -stream_loop covers long Shorts
     fade_out_at = dur - mix["music_fade_out"] - 0.0
-    fc.append(f"[{first}:a]{STEREO},atrim=0:{music_len},asetpts=PTS-STARTPTS,volume={mix['music_db']}dB,"
+    off = mix.get("music_offset_s") or 0
+    fc.append(f"[{first}:a]{STEREO},atrim=start={off:.2f}:duration={music_len:.3f},asetpts=PTS-STARTPTS,"
+              f"volume={mix['music_db']}dB,"
               f"afade=t=in:st=0:d={mix['music_fade_in']},adelay={mix['music_start_ms']}|{mix['music_start_ms']},"
               f"afade=t=out:st={fade_out_at:.2f}:d={mix['music_fade_out']},apad[m]")
     labels.append("[m]")
@@ -103,18 +125,21 @@ def main():
         ins += ["-i", str(Path(a.assets) / mix["whoosh"])]
     for _ in mix["ticks_ms"]:
         ins += ["-i", str(work / "tick.wav")]
+    track = probe_len(Path(a.assets) / mix["music"])
+    if mix["music_offset_s"] is None:
+        mix["music_offset_s"] = music_offset(a.slug, track)
+    if mix["music_offset_s"] + dur > track:
+        print(f"note: music offset {mix['music_offset_s']:.1f}s + {dur:.1f}s runs past the {track:.1f}s track; it loops")
+    print(f"music: {mix['music']} from {mix['music_offset_s']:.1f}s at {mix['music_db']} dB, in at {mix['music_start_ms']} ms")
     fc = build_filter(mix, 0, dur, broll)
     maps = ["-map", "[vo]"] if broll else ["-map", "0:v"]
     cmd = [FF, "-hide_banner", "-v", "error", "-y", *ins, "-filter_complex", fc, *maps, "-map", "[a]",
            "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-r", "30", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-t", f"{dur:.3f}", "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
-    first = mix["music_start_ms"] / 1000 - 1   # a stretch of pure voice before the music comes in
-    pre_l, _ = lufs_and_corr(pre, 0, max(first, 2))
-    out_l, side = lufs_and_corr(out, 0, max(first, 2))
-    full_l, _ = lufs_and_corr(out)
-    _, side_all = lufs_and_corr(out)
-    print(f"voice before music: {pre_l:.1f} LUFS in, {out_l:.1f} out; whole mix {full_l:.1f} LUFS; L-R side {side_all:.1f} dB")
+    pre_l, _ = lufs_and_corr(pre)              # music runs from 0 s, so compare the whole file: the bed only adds
+    out_l, side_all = lufs_and_corr(out)
+    print(f"pre-mix {pre_l:.1f} LUFS, mix {out_l:.1f} LUFS; L-R side {side_all:.1f} dB")
     if out_l < pre_l - 1:
         sys.exit(f"voice dropped {pre_l - out_l:.1f} dB in the mix")
     if side_all > -40:

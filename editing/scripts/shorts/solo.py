@@ -7,23 +7,28 @@ than in a half-frame panel. When the speaker changes (Short with two voices) the
 other join. Karaoke word captions, the red asterisk, 18 ms audio fades and the `tail` hold are the same as in
 stacked.py / build.py, and the cut is timed by piece_frames, so A/V sync is unchanged.
 
-The b-roll card is NOT burned in here: mix.py overlays the rendered frames at mix.broll_xy. The card gets its own
-charcoal zone so it never covers a face or hands; `card` picks the layout (LAYOUTS below):
-  bottom  panel on top (y0 0, 1080x990), captions on the chest, card under the panel at [28, 980]
+The b-roll card is NOT burned in here: mix.py overlays the rendered frames at mix.broll_xy. `card` picks the layout
+(LAYOUTS below):
+  full    default: the speaker fills the whole 1080x1920 frame (a 279x496 9:16 window, no charcoal band), captions
+          under the chin, the b-roll on the chest under the captions at [238, 1250] (no card background), optional
+          full-screen cutaways from solo.cutaways
+  bottom  panel on top (y0 0, 1080x990), captions on the chest, card in a charcoal zone under the panel at [28, 980]
   top     captions and card in a top band (card at [28, 390]), panel from y690 to the bottom
   none    no card, 1080x1296 panel, captions on the chest
 
 short.json "solo" block (all optional):
   "solo": {
-    "card": "top",                      # layout / card zone
+    "card": "full",                     # layout / card zone
     "speaker": "M",                     # default speaker for segs without "spk"
-    "w": 420,                           # crop width, source px; the panel is 1080 wide and 1080*h/w tall
-    "top": {"tiles": {"M": [x, y]}}     # per-layout overrides of h, y0, cap_cy, broll_xy, tiles
-  }
+    "w": 420,                           # crop width, source px (each layout sets its own); panel is 1080 x 1080*h/w
+    "full": {"tiles": {"M": [x, y]}},   # per-layout overrides of w, h, y0, cap_cy, broll_xy, ast, tiles
+    "cutaways": "bfr-full"              # full-screen b-roll: 1080x1920 RGBA frames f%05d.png in <work>/<dir>,
+  }                                     # laid over the speaker under the asterisk and captions
+The red asterisk is top right in every layout (build.AST, cx 820 cy 460) unless a layout or short sets "ast".
 Per-seg "spk": "V" | "M" | "J" overrides the default speaker for that seg.
 
 Usage:
-  solo.py <slug> --episode $EP [--card top|bottom|none] [--still T] [--out FILE] [--work DIR]
+  solo.py <slug> --episode $EP [--card full|top|bottom|none] [--still T] [--out FILE] [--work DIR]
           [--config FILE] [--source FILE] [--graded] [--font TTF] [--chrome PATH]
 Writes <short>/outputs/work/video-prenorm.mp4 (or --out); with --still, one frame to <work>/still.png (the b-roll
 frame at that time is composited at the layout's broll_xy, if <short>/outputs/work/bfr exists).
@@ -44,12 +49,16 @@ CHARCOAL = "0x1B1B1B"
 PAD_S = 0.2
 LABEL_STRIP = {"V": (52, 240, 465, 528), "M": (972, 1115, 448, 528), "J": (512, 805, 1000, 1056)}   # x0 x1 y0 y1
 TILE_BOX = {"V": (52, 24, 948, 528), "M": (972, 24, 1868, 528), "J": (512, 552, 1408, 1056)}
-# One layout per b-roll card zone. The panel is the speaker's crop scaled to 1080 wide (1080*h/w tall) at y0; the rest of
-# the 1920 frame is brand charcoal and holds the card, so the card never covers a face or hands.
+# One layout per b-roll card zone. The panel is the speaker's crop scaled to 1080 wide (1080*h/w tall) at y0; any rest of
+# the 1920 frame is brand charcoal.
+#   full:   279x496 is exactly 9:16, so the panel is the whole 1920 frame (Vincent, 2026-12-02: speaker full screen, no
+#           empty bands, the animation below the captions). Captions sit under the chin, the card on the chest under them.
 #   bottom: panel on top (y0..990), captions on the chest, card in the charcoal under the panel (inside the y1248 safe line)
 #   top:    captions at the top of the safe zone, card under them, panel from y690 down
 #   none:   no card; tallest panel, captions on the chest
 LAYOUTS = {
+    "full": {"w": 279, "h": 496, "y0": 0, "cap_cy": 1180, "broll_xy": [238, 1250],
+             "tiles": {"V": [280, 24], "M": [1210, 24], "J": [808, 552]}},
     "bottom": {"h": 385, "y0": 0, "cap_cy": 900, "broll_xy": [28, 980],
                "tiles": {"V": [240, 24], "M": [1165, 60], "J": [720, 600]}},
     "top": {"h": 478, "y0": 690, "cap_cy": 335, "broll_xy": [28, 390],
@@ -58,7 +67,7 @@ LAYOUTS = {
              "tiles": {"V": [240, 24], "M": [1165, 24], "J": [806, 552]}},
 }
 CAP_CY = {k: v["cap_cy"] for k, v in LAYOUTS.items()}
-DEFAULTS = {"w": 420, "speaker": "M", "card": "top"}
+DEFAULTS = {"w": 420, "speaker": "M", "card": "full"}
 
 
 # ---- Pure logic (covered by test_solo.py) -----------------------------------------------------------
@@ -69,7 +78,7 @@ def solo_spec(cfg, src_size=(1920, 1080)):
     if card not in LAYOUTS:
         raise ValueError(f"card must be one of {sorted(LAYOUTS)}, got {card!r}")
     lay = {**LAYOUTS[card], **(user.get(card) or {})}
-    spec = {**DEFAULTS, **{k: v for k, v in user.items() if k in DEFAULTS}, **lay, "card": card,
+    spec = {**DEFAULTS, **lay, **{k: v for k, v in user.items() if k in DEFAULTS}, "card": card,
             "tiles": {**LAYOUTS[card]["tiles"], **lay.get("tiles", {})}}
     w, h = spec["w"], spec["h"]
     if not (isinstance(w, int) and isinstance(h, int) and w > 0 and h > 0):
@@ -154,7 +163,7 @@ def main():
     if missing:
         C.die(f"no window for speaker(s) {sorted(set(missing))}")
 
-    B.overlay(f"{tmp}/ov.png", B.red_asterisk_png(work, args.chrome))
+    B.overlay(f"{tmp}/ov.png", B.red_asterisk_png(work, args.chrome), ast=spec.get("ast"))
     capw_path = work / "capsw.json"
     if not capw_path.exists():
         C.die(f"{capw_path} missing: run align.py first")
@@ -193,10 +202,18 @@ def main():
         VC, AC = "vct", "act"
         a_, b_, p_ = capinfo[-1]
         capinfo[-1] = (a_, b_ + pad, p_)
+    cut = (cfg.get("solo") or {}).get("cutaways")
+    if cut:
+        cdir = work / cut
+        if not (cdir / "f00000.png").exists():
+            C.die(f"solo.cutaways: {cdir}/f00000.png missing: render the full-screen b-roll frames first")
+        inputs += ["-framerate", str(FPS), "-start_number", "0", "-i", f"{cdir}/f%05d.png"]
+        fc += f";[{VC}][{len(capi) + nseg + 1}:v]overlay=0:0:eof_action=pass[vcut]"
+        VC = "vcut"
     fc += f";[{VC}][{ovi}:v]overlay=0:0[o0]"
     last = "o0"
     for k, (a, b, _) in enumerate(capinfo):
-        fc += f";[{last}][{capi[k]}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[o{k + 1}]"
+        fc += f";[{last}][{capi[k]}:v]overlay=0:0:enable='gte(t,{a:.3f})*lt(t,{b:.3f})'[o{k + 1}]"
         last = f"o{k + 1}"
 
     if args.still is not None:
