@@ -48,7 +48,7 @@ A chapter is re-rendered only when its inputs change: the source file, its segme
 - Master: two-pass `loudnorm` to -14.5 LUFS, true peak limited to -1.5 dBTP. Measured values are written to the meta file and flagged when off.
 - Captions: whisper `small.en` on the clean dialog, ASR name fixes (Claude, Claude Code, Grok, PHP, Cloudflare, Ship Sh\*t Show, plus `caption_fixes`); every applied fix is in the meta file.
 
-`stitch` joins the chapter clips and the outro (built with `_assets/outro/src/build_outro.py`) with one filter graph. At each chapter boundary it overlays `_assets/transitions/stinger-standard.mov` so its full-frame swap (frame 10) lands on the boundary, and mixes its whoosh. The outro joins with a hard cut. The output gets a -1.5 dBTP limiter.
+`stitch` joins the chapter clips and the outro (built with `_assets/outro/src/build_outro.py`) with one filter graph. At each chapter boundary it overlays the pixel break from `../transitions/pixel.py` (`cut --style chunks --dur 0.36 --direction right --segment-only`, the shared template's only transition, see `../template.py`): an opaque 0.36 s segment centred on the boundary that replaces the frames around it. It is cached in the work folder by its two clips. No sound effect: the audio joins with the chapters' own 15 ms fades. The outro joins with a hard cut. The output gets a -1.5 dBTP limiter.
 
 ## Motion layer (optional, per chapter)
 
@@ -97,5 +97,5 @@ The motion list, its assets and the layouts enter the video cache key only when 
 - An independent caption-sync check (captions come from the clip's own audio, and the joined SRT is shifted by clip length, not re-transcribed). A product name split across two cues is not fixed.
 - Whisper output here has no punctuation or capitalisation beyond the name fixes.
 - Per-chapter masters are not re-normalised across the stitch (the joined recap reads about 0.5 LU under the chapter target).
-- The whoosh level (peak -19 dBFS) and the duck settings are starting values carried from 261111, not confirmed.
+- The duck settings are starting values carried from 261111, not confirmed. The music bed (ducked, about 28 dB under the voices, 0.5 s fade-in) and the -14.5 LUFS chapter target still differ from the shared template in `../template.py` (flat bed at -40 dB, 0.4 s fade-in, -14 LUFS); that is a separate change.
 - Nobody has listened to any output, and the motion animation (slide, pop scale) has been checked on still frames only, not for smoothness.
