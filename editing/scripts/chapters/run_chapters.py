@@ -34,10 +34,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import template as T  # noqa: E402  (the shared design template: music bed and loudness come from here)
 import motion  # noqa: E402  (optional per-chapter motion layer: b-roll, mascot, layouts, keyword pops)
 import workspace  # noqa: E402  (shared content-root and episode lookup)
 
-VERSION = 3  # bump when the render recipe changes; it is part of every cache key
+VERSION = 4  # bump when the render recipe changes; it is part of every cache key
+
+_LN = dict(kv.split("=") for kv in T.LOUDNORM.split(":"))  # "I=-14:TP=-1.5:LRA=11"
 
 # --- Rules, from the vault page brand/editing.md (the page wins; see `plan --vault`) -----------------------
 RULES = {
@@ -56,18 +59,19 @@ RULES = {
     "voice_comp_release_ms": 150,
     "voice_comp_knee": 4,
     "voice_deess": 0.5,             # de-esser intensity (ffmpeg deesser, 0..1)
-    "lufs": -14.5,                  # master per chapter: about -14.5 LUFS integrated,
-    "true_peak": -1.5,              # true peak at or below -1.5 dBTP
-    "lra": 11,
-    "bed_db_under_voice": 28,       # music bed about 28 dB under the voices, ducked under speech
-    "bed_fade_in_s": 0.5,           # quick fade-in (first chapter only: the bed is continuous after that)
+    # master and music bed: from the shared template (../template.py), never set here
+    "lufs": float(_LN["I"]),        # master per chapter: two-pass loudnorm to T.LOUDNORM,
+    "true_peak": float(_LN["TP"]),  # true peak at or below it
+    "lra": float(_LN["LRA"]),
+    "bed_db": T.MUSIC["db"],        # flat bed at this gain on the track, no ducking
+    "bed_fade_in_s": T.MUSIC["fade_in"],  # fade-in (first chapter only: the bed is continuous after that)
     "cut_fade_s": 0.015,            # click guard on every audio cut
     "pixel_cut_s": 0.36,            # chapter change: the pixel break (transitions/pixel.py cut, chunks, right), centred on the join
     "outro_s": 12,                  # outro: last 10-12 s, right column empty for end-screen elements
     "loop_xfade_s": 2.5,            # crossfade that makes the 3-minute bed loop seamlessly
 }
 # Strings the vault page must still contain (checked by `plan --vault`).
-VAULT_MARKERS = ["-14.5 LUFS", "-1.5 dBTP", "80 Hz", "28 dB", "0.5 s", "2 s", "10 s", "pixel break", "build_outro.py"]
+VAULT_MARKERS = ["-14 LUFS", "-1.5 dBTP", "80 Hz", "-40 dB", "0.4 s", "2 s", "10 s", "pixel break", "build_outro.py"]
 CAPTION_FIXES = [  # ASR name fixes from the vault page; every applied fix is logged
     (r"\bclou?d code\b", "Claude Code"), (r"\bclawed code\b", "Claude Code"), (r"\bclawed\b", "Claude"),
     (r"\bclaude code\b", "Claude Code"), (r"\bgrock\b", "Grok"), (r"\bphp\b", "PHP"),
@@ -258,7 +262,7 @@ class Project:
 def assets() -> dict:
     root = workspace.ROOT / "_assets"
     a = {
-        "music": root / "music" / "on-the-flip_the-grey-room-density-and-time.mp3",
+        "music": root / T.MUSIC["track"],
         "outro_src": root / "outro" / "src" / "build_outro.py",
     }
     a["pixel"] = Path(__file__).resolve().parents[1] / "transitions" / "pixel.py"  # the template's only transition
@@ -277,7 +281,7 @@ def video_key(pr: Project, ch, h) -> str:
 def audio_key(pr: Project, ch, h, a) -> str:
     keep = {k: RULES[k] for k in ("highpass_hz", "denoise", "voice_ref_lufs", "voice_gain_limit_db",
                                   "voice_comp_over_ref_db", "voice_comp_ratio", "voice_comp_attack_ms",
-                                  "voice_comp_release_ms", "voice_comp_knee", "voice_deess", "lufs", "true_peak", "lra", "bed_db_under_voice",
+                                  "voice_comp_release_ms", "voice_comp_knee", "voice_deess", "lufs", "true_peak", "lra", "bed_db",
                                   "bed_fade_in_s", "cut_fade_s", "loop_xfade_s")}
     return digest({"v": VERSION, "src": stat_key(pr.source), "segs": ch["segs"], "denoise": ch["denoise"],
                    "music": stat_key(a["music"]), "bed_at": round(ch["recap_start"], 3), "rules": keep})
@@ -390,17 +394,15 @@ def bed_loop(a, work: Path) -> tuple[Path, float, float]:
 
 
 def mix_master(pr: Project, ch, a, dialog: Path, dur: float, out: Path) -> dict:
-    """Bed under the voice (ducked), then two-pass loudnorm to the master target. Returns the measured values."""
+    """Flat bed under the voice (template: no ducking), then two-pass loudnorm to the master target. Returns the measured values."""
     wav, period, bed_i = bed_loop(a, pr.work)
     dlg_i = loudness(dialog)["I"]
-    gain = dlg_i - RULES["bed_db_under_voice"] - bed_i
+    gain = RULES["bed_db"]
     off = ch["recap_start"]
     fade = RULES["bed_fade_in_s"] if ch["n"] == 1 else 0
     bed = (f"[1:a]atrim={off:.4f}:{off + dur + 0.5:.4f},asetpts=PTS-STARTPTS,volume={gain:.2f}dB"
            + (f",afade=t=in:d={fade}" if fade else "") + "[bed]")
-    # the voice both rides over the bed and drives the duck (side chain)
-    fc = (f"[0:a]asplit=2[dv][ds];{bed};[bed][ds]sidechaincompress=threshold=0.01:ratio=6:attack=20:release=350[duck];"
-          f"[dv][duck]amix=inputs=2:normalize=0:duration=first,atrim=0:{dur:.4f}[m]")
+    fc = f"{bed};[0:a][bed]amix=inputs=2:normalize=0:duration=first,atrim=0:{dur:.4f}[m]"
     ins = ["-i", dialog, "-stream_loop", "-1", "-i", wav]
     pre = pr.work / f"{ch['slug']}-premix.wav"
     ffm(*ins, "-filter_complex", fc, "-map", "[m]", "-c:a", "pcm_f32le", "-ar", "48000", pre)
