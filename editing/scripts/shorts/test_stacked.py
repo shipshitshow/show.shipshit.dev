@@ -82,6 +82,13 @@ class SeamPlacement(unittest.TestCase):
         self.assertIn("CAP_CX = 468", src)
         self.assertIn("CAP_CY = 1056", src)
 
+    def test_asterisk_colour_is_set_per_format(self):
+        self.assertEqual(C.T.AST_COLOR, {"9x16": "red", "16x9": "white"})   # recaps are white, Shorts are red (2 Dec 2026)
+        self.assertEqual(C.ASTERISK_SVG.name, "asterisk-red.svg")
+        self.assertEqual(C.T.asterisk_file("16x9", "png"), "asterisk-white.png")
+        for fmt in C.T.AST_COLOR:
+            self.assertTrue((C.ASTERISK_SVG.parent / C.T.asterisk_file(fmt)).exists(), fmt)
+
     def test_piece_filter_stacks_vincent_over_mitchell(self):
         f = S.piece_filter(2, S.crop_spec({}))
         self.assertIn("[2:v]split=2[sv2][sm2]", f)

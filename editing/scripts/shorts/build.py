@@ -51,17 +51,17 @@ CROPS_A = dict(w=259, h=460, tiles={"vincent": [115, 0], "mitchell": [70, 540]})
 CROPS_B = dict(w=579, h=1030, speakers={"V": 211, "M": 1091})                       # x0 (two-up)
 
 
-def red_asterisk_png(work, chrome=None, px=768):
-    out = Path(work) / f"asterisk-red-{px}.png"
-    return C.rasterise_svg(C.ASTERISK_RED_SVG, px, out, chrome)
+def asterisk_png(work, chrome=None, px=768):
+    out = Path(work) / f"{C.ASTERISK_SVG.stem}-{px}.png"
+    return C.rasterise_svg(C.ASTERISK_SVG, px, out, chrome)
 
 
-def overlay(path, asterisk_png, ast=None):
-    """Full-frame overlay PNG with the red asterisk; `ast` (cx, cy, size) overrides AST for one layout."""
+def overlay(path, mark_png, ast=None):
+    """Full-frame overlay PNG with the asterisk; `ast` (cx, cy, size) overrides AST for one layout."""
     ast = {**AST, **(ast or {})}
     im = Image.new("RGBA", CANVAS, (0, 0, 0, 0))
     s = ast["size"]
-    a = Image.open(asterisk_png).convert("RGBA").resize((s, s), Image.LANCZOS)
+    a = Image.open(mark_png).convert("RGBA").resize((s, s), Image.LANCZOS)
     im.alpha_composite(a, (ast["cx"] - s // 2, ast["cy"] - s // 2))
     im.save(path)
 
@@ -166,7 +166,7 @@ def main():
     crops_a = {**CROPS_A, **cfg.get("crops", {}).get("A", {})}
     crops_b = {**CROPS_B, **cfg.get("crops", {}).get("B", {})}
 
-    overlay(f"{tmp}/ov.png", red_asterisk_png(work, args.chrome))
+    overlay(f"{tmp}/ov.png", asterisk_png(work, args.chrome))
     capw_path = work / "capsw.json"
     if not capw_path.exists():
         C.die(f"{capw_path} missing: run align.py first")

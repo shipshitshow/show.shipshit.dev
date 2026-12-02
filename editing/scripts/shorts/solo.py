@@ -136,7 +136,7 @@ def piece_filter(i, spec, spk, frames):
 
 
 CUTAWAY_BG = ("charcoal", "blur", "dark", "behind")
-BLUR_SIGMA = C.T.BLUR_SIGMA   # template.py, shared with the recaps
+BLUR_SIGMA = C.T.BLUR_SIGMA   # template.py
 DARK = 0.55
 
 
@@ -227,7 +227,7 @@ def main():
     if missing:
         C.die(f"no window for speaker(s) {sorted(set(missing))}")
 
-    B.overlay(f"{tmp}/ov.png", B.red_asterisk_png(work, args.chrome), ast=spec.get("ast"))
+    B.overlay(f"{tmp}/ov.png", B.asterisk_png(work, args.chrome), ast=spec.get("ast"))
     capw_path = work / "capsw.json"
     if not capw_path.exists():
         C.die(f"{capw_path} missing: run align.py first")
