@@ -183,7 +183,7 @@ def main():
     if ignored:
         print(f"note: ignored for the stacked layout: {', '.join(ignored)}", file=sys.stderr)
 
-    B.overlay(f"{tmp}/ov.png", B.red_asterisk_png(work, args.chrome))
+    B.overlay(f"{tmp}/ov.png", B.asterisk_png(work, args.chrome))
     capw_path = work / "capsw.json"
     if not capw_path.exists():
         C.die(f"{capw_path} missing: run align.py first")

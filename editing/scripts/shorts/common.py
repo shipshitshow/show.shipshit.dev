@@ -25,7 +25,7 @@ UNSHARP = "unsharp=5:5:0.6:5:5:0.0"
 CAP_MAX_WORDS = T.CAP_MAX_WORDS          # words per caption chunk (template.py)
 
 REPO = Path(__file__).resolve().parents[3]
-ASTERISK_RED_SVG = REPO / "apps" / "app" / "public" / "brand" / "asterisk-red.svg"
+ASTERISK_SVG = REPO / "apps" / "app" / "public" / "brand" / T.asterisk_file("9x16")   # red on Shorts (template.py AST_COLOR)
 
 
 def long_chunks(texts, max_words=CAP_MAX_WORDS):

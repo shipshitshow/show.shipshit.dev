@@ -104,8 +104,11 @@ apply to both layouts.
 - 16:9 safe zone (owner, 14 Nov 2026; the rule is in the vault's
   `brand/placement.md`): text, captions and readable UI stay inside a 5% margin
   on every edge (96 px at 1920×1080) and clear of the asterisk box (x1680–1824,
-  y96–240) wherever the mark appears. Full-frame b-roll may fill the frame; its
+  y96–240) wherever the mark appears. The mark is white on recaps and red on
+  Shorts (`template.py` `AST_COLOR`). Full-frame b-roll may fill the frame; its
   subject stays inside the margin.
+- Animations play behind the speaker, and the first 30 to 60 seconds carry the
+  most of them (owner, 2 Dec 2026; the rules are in the vault page).
 - Chapters, gates, transitions, outro and the matte are in the vault page;
   scripts are in `editing/scripts/` (`matte/` for the host matte, `chapters/` for
   the chapter-by-chapter runner).
