@@ -8,7 +8,7 @@ to <episode>/out/chapters/, and joins the approved chapters into the full recap.
   run_chapters.py plan    <episode>                  validate chapters.json, print durations and status
   run_chapters.py chapter <episode> <n> [--force]    render chapter n (1-based) if its inputs changed
   run_chapters.py all     <episode> [--force]        render every chapter whose inputs changed
-  run_chapters.py stitch  <episode> [--draft]        join the chapters with the stinger, append the outro
+  run_chapters.py stitch  <episode> [--draft]        join the chapters with the pixel break, append the outro
 
 A chapter may carry an optional "motion" list (b-roll, mascot, layout change, keyword pop); `plan` prints and
 validates it without rendering. Chapters without it render exactly as before. See motion.py and the README.
@@ -37,11 +37,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import motion  # noqa: E402  (optional per-chapter motion layer: b-roll, mascot, layouts, keyword pops)
 import workspace  # noqa: E402  (shared content-root and episode lookup)
 
-VERSION = 2  # bump when the render recipe changes; it is part of every cache key
+VERSION = 3  # bump when the render recipe changes; it is part of every cache key
 
 # --- Rules, from the vault page brand/editing.md (the page wins; see `plan --vault`) -----------------------
 RULES = {
-    "fps": 60,                      # review/final plate rate (the stinger is 60 fps)
+    "fps": 60,                      # review/final plate rate
     "min_cut_s": 0.5,               # no cuts under about 0.5 s
     "merge_cut_s": 2.0,             # merge cuts closer than 2 s
     "min_chapters": 3,              # chapters: at least three,
@@ -62,14 +62,12 @@ RULES = {
     "bed_db_under_voice": 28,       # music bed about 28 dB under the voices, ducked under speech
     "bed_fade_in_s": 0.5,           # quick fade-in (first chapter only: the bed is continuous after that)
     "cut_fade_s": 0.015,            # click guard on every audio cut
-    "swap_frame": 10,               # stinger: picture cuts at frame 10 of 24 (0.40 s at 60 fps)
-    "stinger_s": 0.40,
-    "whoosh_peak_db": -19,          # stinger whoosh level, carried from 261111 (0.22 x speech peak)
+    "pixel_cut_s": 0.36,            # chapter change: the pixel break (transitions/pixel.py cut, chunks, right), centred on the join
     "outro_s": 12,                  # outro: last 10-12 s, right column empty for end-screen elements
     "loop_xfade_s": 2.5,            # crossfade that makes the 3-minute bed loop seamlessly
 }
 # Strings the vault page must still contain (checked by `plan --vault`).
-VAULT_MARKERS = ["-14.5 LUFS", "-1.5 dBTP", "80 Hz", "28 dB", "0.5 s", "2 s", "10 s", "stinger-standard", "build_outro.py"]
+VAULT_MARKERS = ["-14.5 LUFS", "-1.5 dBTP", "80 Hz", "28 dB", "0.5 s", "2 s", "10 s", "pixel break", "build_outro.py"]
 CAPTION_FIXES = [  # ASR name fixes from the vault page; every applied fix is logged
     (r"\bclou?d code\b", "Claude Code"), (r"\bclawed code\b", "Claude Code"), (r"\bclawed\b", "Claude"),
     (r"\bclaude code\b", "Claude Code"), (r"\bgrock\b", "Grok"), (r"\bphp\b", "PHP"),
@@ -261,10 +259,9 @@ def assets() -> dict:
     root = workspace.ROOT / "_assets"
     a = {
         "music": root / "music" / "on-the-flip_the-grey-room-density-and-time.mp3",
-        "stinger": root / "transitions" / "stinger-standard.mov",
-        "whoosh": root / "transitions" / "stinger-standard-whoosh.wav",
         "outro_src": root / "outro" / "src" / "build_outro.py",
     }
+    a["pixel"] = Path(__file__).resolve().parents[1] / "transitions" / "pixel.py"  # the template's only transition
     for k, p in a.items():
         if not p.exists():
             die(f"asset missing: {k} -> {p}")
@@ -552,38 +549,27 @@ def stitch(pr: Project, h, draft: bool, no_outro: bool) -> None:
     clips = [pr.clip(c, h) for c in chs] + ([outro] if outro else [])
     durs = [duration(p) for p in clips]
     n_st = len(chs) - 1
+    cut_t = [sum(durs[:k + 1]) for k in range(n_st)]
+    segs = [pixel_cut(pr, a, clips[k], clips[k + 1]) for k in range(n_st)]
     ins: list = []
-    for p in clips:
+    for p in clips + [s for s, _ in segs]:
         ins += ["-i", p]
-    for _ in range(n_st):
-        ins += ["-i", a["stinger"]]
-    ins += ["-i", a["whoosh"]]
-    fc, vlab, alab = [], [], []
+    fc = []
     for k in range(len(clips)):
-        vlab.append(f"[{k}:v]")
-        alab.append(f"[a{k}]")
         fc.append(f"[{k}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[a{k}]")
     fc.append(f"{''.join(f'[{k}:v][a{k}]' for k in range(len(clips)))}concat=n={len(clips)}:v=1:a=1[cv][ca]")
-    cut_t = [sum(durs[:k + 1]) for k in range(n_st)]
-    sw = RULES["swap_frame"] / RULES["fps"]
+    # each pixel segment is opaque and replaces the frames around its join: the last head_s of the outgoing
+    # chapter and the first frames of the next. Audio is untouched (no whoosh, the template has no SFX).
     cur = "[cv]"
-    fc.append(f"{cur}scale=in_color_matrix=bt709:in_range=tv,format=gbrp[g0]")
-    cur = "[g0]"
-    for k, t in enumerate(cut_t):
+    for k, (t, (_, head_s)) in enumerate(zip(cut_t, segs)):
         si = len(clips) + k
-        fc.append(f"[{si}:v]fps={RULES['fps']},scale=-2:{h}:flags=lanczos,scale=in_color_matrix=bt470bg:in_range=tv,"
-                  f"format=gbrap,setpts=PTS-STARTPTS+{t - sw:.4f}/TB[s{k}]")
-        fc.append(f"{cur}[s{k}]overlay=format=gbrp:eof_action=pass[g{k + 1}]")
-        cur = f"[g{k + 1}]"
-    fc.append(f"{cur}scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]")
-    wi = len(clips) + n_st
-    whoosh_db = RULES["whoosh_peak_db"] - max_peak_db(a["whoosh"])
-    wl = []
-    for k, t in enumerate(cut_t):
-        fc.append(f"[{wi}:a]volume={whoosh_db:.2f}dB,aformat=channel_layouts=stereo,adelay={int((t - sw) * 1000)}|{int((t - sw) * 1000)}[w{k}]")
-        wl.append(f"[w{k}]")
-    fc.append(f"[ca]{''.join(wl)}amix=inputs={1 + n_st}:normalize=0:duration=first,"
-              f"alimiter=limit={10 ** ((RULES['true_peak'] - 0.3) / 20):.4f}:level=disabled[a]")
+        # whole frames: after fps the time base is 1/fps, and a rounded seconds value can land a frame early
+        f0 = round((t - head_s) * RULES["fps"])
+        fc.append(f"[{si}:v]fps={RULES['fps']},setsar=1,setpts=PTS-STARTPTS+{f0}[s{k}]")
+        fc.append(f"{cur}[s{k}]overlay=eof_action=pass[o{k}]")
+        cur = f"[o{k}]"
+    fc.append(f"{cur}format=yuv420p[v]")
+    fc.append(f"[ca]alimiter=limit={10 ** ((RULES['true_peak'] - 0.3) / 20):.4f}:level=disabled[a]")
     out = pr.dir / "out" / f"recap{'-draft' if draft else ''}-{h}p.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
     ffm(*ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium",
@@ -613,10 +599,18 @@ def stitch(pr: Project, h, draft: bool, no_outro: bool) -> None:
     print("not checked: caption sync of the joined SRT (cues are shifted by clip length, not re-transcribed), and nobody has listened.")
 
 
-def max_peak_db(path) -> float:
-    p = subprocess.run([FFMPEG, "-hide_banner", "-nostdin", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"],
-                       capture_output=True, text=True)
-    return float(re.search(r"max_volume:\s+(-?[\d.]+) dB", p.stderr).group(1))
+def pixel_cut(pr: Project, a, clip_a: Path, clip_b: Path) -> tuple[Path, float]:
+    """The pixel break between two chapter clips (video only, centred on the join), cached by its inputs.
+    Returns (segment, head_s): the segment starts head_s before the join."""
+    dur = RULES["pixel_cut_s"]
+    out = pr.work / f"pixcut-{digest([stat_key(clip_a), stat_key(clip_b), stat_key(a['pixel']), dur, VERSION])}.mp4"
+    if not out.exists():
+        subprocess.run([sys.executable, str(a["pixel"]), "cut", str(clip_a), str(clip_b), "-o", str(out), "--style", "chunks",
+                        "--dur", str(dur), "--direction", "right", "--segment-only"], check=True)
+    # pixel.py takes the frame count and rate from clip A and puts the join after n // 2 frames
+    st = probe(out, "stream=nb_frames,r_frame_rate")["streams"][0]
+    num, den = st["r_frame_rate"].split("/")
+    return out, (int(st["nb_frames"]) // 2) * int(den) / int(num)
 
 
 # --- commands ---------------------------------------------------------------------------------------------
@@ -640,9 +634,6 @@ def cmd_plan(pr: Project, h, vault) -> int:
         print(f"vault check: {len(VAULT_MARKERS) - len(missing)}/{len(VAULT_MARKERS)} rule markers found in {vault}")
     else:
         print("vault check: skipped (pass --vault <path to brand/editing.md> to compare the rule numbers)")
-    sd = duration(a["stinger"])
-    if abs(sd - RULES["stinger_s"]) > 0.02:
-        pr.errors.append(f"stinger is {sd:.2f}s, the runner assumes {RULES['stinger_s']} s with the swap at frame {RULES['swap_frame']}")
     for w in pr.warnings:
         print("warning:", w)
     for e in pr.errors:
