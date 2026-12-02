@@ -5,7 +5,7 @@
     "source": "https://github.com/shipshitshow/skills/tree/master/coach"
   },
   "dialogue": {
-    "contract_sha256": "4b4ce6a75a181d5a3e468e51d5ec5e859046cea2fc6676ac021d57244aa4c5a8",
+    "contract_sha256": "069aa0427249d555445c3657bc0a0bce6a63ae61e068b64934ebf3ea8064edbd",
     "profile_sha256": "dfcb98dd0ea20c95ccad619d65ec0106be5c4b856c755d0ff49c1f9a85a19adf",
     "source": "https://github.com/shipshitshow/skills/tree/master/dialogue"
   },
@@ -25,7 +25,7 @@
     "source": "https://github.com/shipshitshow/skills/tree/master/youtube-metadata"
   },
   "overlays": {
-    "contract_sha256": "be4b7dc1e683fa2ba53243ba92dea2784ae2289455463d3e0c4f607af8551312",
+    "contract_sha256": "3fc9c2112b0cf26374ea516a7e33c314d9dd6e09dfa737fd88e093a0ef98c355",
     "profile_sha256": "dfcb98dd0ea20c95ccad619d65ec0106be5c4b856c755d0ff49c1f9a85a19adf",
     "source": "https://github.com/shipshitshow/skills/tree/master/overlays"
   },
@@ -35,7 +35,7 @@
     "source": "https://github.com/shipshitshow/skills/tree/master/talking-points"
   },
   "recap": {
-    "contract_sha256": "571b2228d632931e1abecbf463a58664c9ff9be9654648137f8eb22261c6a6f0",
+    "contract_sha256": "6b9e491f0a094a883a1e7b29a3de4e5e0d958e68d1cc693296849dead9d848e1",
     "profile_sha256": "dfcb98dd0ea20c95ccad619d65ec0106be5c4b856c755d0ff49c1f9a85a19adf",
     "source": "https://github.com/shipshitshow/skills/tree/master/recap"
   },
