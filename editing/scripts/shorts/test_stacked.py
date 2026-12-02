@@ -76,7 +76,8 @@ class SeamPlacement(unittest.TestCase):
     def test_asterisk_geometry_is_the_locked_one(self):
         # needs build.py's constants but not Pillow: parse them without importing build
         src = (HERE / "build.py").read_text()
-        self.assertIn("AST = dict(cx=820, cy=460, size=120)", src)      # was cx940 cy290: under the chips, clipped by the edge
+        self.assertIn("AST = dict(C.T.AST_9x16)", src)
+        self.assertEqual(C.T.AST_9x16, {"cx": 820, "cy": 460, "size": 120})   # was cx940 cy290: under the chips, clipped by the edge
         self.assertIn("GRAPHICS_SAFE_BOX = (48, 400, 888, 1248)", src)
         self.assertIn("CAP_CX = 468", src)
         self.assertIn("CAP_CY = 1056", src)
@@ -156,7 +157,9 @@ class KaraokeTiming(unittest.TestCase):
             self.assertEqual([c for _, c in S.word_colors("a b c", k)].count("red"), 1)
 
     def test_brand_red_is_the_locked_value(self):
-        self.assertIn("RED = (232, 59, 59, 255)", (HERE / "build.py").read_text())   # #E83B3B
+        self.assertIn("RED = (*C.T.RED, 255)", (HERE / "build.py").read_text())
+        self.assertEqual(C.T.RED, (232, 59, 59))   # #E83B3B
+        self.assertEqual(C.T.RED_HEX, "#E83B3B")
 
 
 class AudioFades(unittest.TestCase):

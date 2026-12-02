@@ -7,12 +7,17 @@ three 20x88 bars in a 96 box, rotated 0, 60 and 120 degrees about the centre). N
 from __future__ import annotations
 
 import math
+import sys
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import template as T  # noqa: E402  (the shared design template)
+
 INK = (13, 13, 13)           # tokens ink #0D0D0D
-RED = (232, 59, 59)          # tokens accent_red #E83B3B
+RED = T.RED                  # tokens accent_red #E83B3B (template.py)
 WHITE = (255, 255, 255)
 
 

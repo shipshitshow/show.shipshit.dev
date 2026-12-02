@@ -9,7 +9,7 @@ Both 1080x1920 profiles share the Shorts safe zone (Google's Universal Video Ad 
 middle of that range (x468, not the canvas centre) and carries at most 3 words a chunk. Overlay graphics (the red
 asterisk, b-roll, mascot) use the tighter GRAPHICS_SAFE_BOX x48-888, y400-1248: the phone header and chip row cover the
 video down to about y375. The package check does not receive graphics data, so the box is enforced by the unit tests
-for the asterisk (shorts/build.py AST) and documented for the rest.
+for the asterisk (template.py AST_9x16) and documented for the rest.
   landscape  1920x1080 episode / X copy: caption in the lower band, above the host name labels and below the faces.
 
 The Shorts numbers are read from shorts/stacked.py and shorts/build.py, not copied. build.py imports Pillow, which
@@ -25,6 +25,7 @@ SHORTS = Path(__file__).resolve().parents[1] / "shorts"
 sys.path.insert(0, str(SHORTS))
 import stacked as S  # noqa: E402  (pure logic: SEAM_Y, LABEL_Y, seam_caption_box)
 from common import CAP_MAX_WORDS  # noqa: E402  (pure: words per caption chunk)
+import template as T  # noqa: E402  (pure: the shared design template; common.py puts it on the path)
 
 PAD = 4  # px above and below the cap height, the same padding build.cap_words uses
 
@@ -45,6 +46,7 @@ def build_constants(path=SHORTS / "build.py"):
                 out[node.targets[0].id] = _literal(node.value)
             except (ValueError, TypeError):
                 pass  # not a literal (fonts built from paths, PIL colours, ...)
+    out.update(RED=(*T.RED, 255), AST=dict(T.AST_9x16))   # build.py takes these from template.py, not literals
     return out
 
 
@@ -52,7 +54,7 @@ B = build_constants()
 
 
 def _asterisk_rect():
-    a = B["AST"]
+    a = T.AST_9x16
     return (a["cx"] - a["size"] // 2, a["cy"] - a["size"] // 2, a["cx"] + a["size"] // 2, a["cy"] + a["size"] // 2)
 
 
@@ -67,7 +69,7 @@ LANDSCAPE = dict(
     name="landscape", canvas=(1920, 1080), margin=96,
     cy=872, cap_h=48, cap_h_fallbacks=(44, 40, 36), max_w=1728,
     face_bottom=760, label_top=920, label_gap=15,
-    keepouts={"asterisk": (1680, 96, 1824, 240)},
+    keepouts={"asterisk": T.AST_16x9},
 )
 
 # The Shorts safe zone, shared by both 1080x1920 profiles (all from shorts/build.py): x range, top and bottom.

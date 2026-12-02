@@ -19,14 +19,19 @@ the older 261103 single-speaker render, `finalize.py` for loudness (see its
 README). Reuse them instead of re-deriving values. Which scripts exist and which
 261111 build scripts live only in the content tree is in `editing/scripts/README.md`.
 
+Shared template (Shorts and recaps, locked 2 Dec 2026): every shared value (pixel
+opening, T1 blur, captions, asterisk, music, loudness, push-in) lives in
+`editing/scripts/template.py` and the vault `brand/editing.md` "Shared template"
+section. Both pipelines import it; never copy a value into a script.
+
 Current layout (Vincent, 2 Dec 2026, on the 261201 Shorts): `solo.py` with
 `solo.card` `full` (the default). The active speaker fills the whole 1080x1920
 frame with no bands: a 279x496 window of the speaker's tile (exactly 9:16)
 scaled to 1080x1920, a hard cut when the speaker changes. Captions sit on the
 video at y1180 and the b-roll card (`mix.broll_xy`, default x238 y1250) sits
-below them. The red asterisk moves to the top left (centre x108 / y460, box
-x48-168, y400-520) so it stays off the speaker's head; that is a per-layout
-override (`ast`), the other layouts keep x820 / y460. Default windows on the
+below them. The red asterisk stays top right in every layout (centre x820 /
+y460, `template.py` `AST_9x16`); a per-layout `ast` override exists but the
+locked template uses none. Default windows on the
 261201 raw: V at x280 y24, M at x1210 y24, J at x808 y552 (J's name label ends
 at x805). A speaker whose face sits low in the frame (J on 261201) takes a
 per-Short override, `"solo": {"full": {"cap_cy": 1320, "broll_xy": [238, 1385]}}`
@@ -60,8 +65,8 @@ apply to both layouts.
 **Overlays (asterisk, b-roll, mascot)**
 - Graphics safe box x48–888, y400–1248 (below the header and chips, left of the right rail).
   The red asterisk is centred at x820 / y460 at 120 px; it was x940 / y290, under the chips
-  and clipped by the right edge on a phone. In the full-bleed solo layout it sits top left at
-  x108 / y460 (box x48-168, y400-520), off the speaker's head.
+  and clipped by the right edge on a phone. It stays there in the full-bleed solo layout too
+  (Vincent, 2 Dec 2026; the top-left override was dropped).
 - Animations (b-roll, mascots, pops) are made natively for each format from the next episode
   (week of 22 Nov 2026): a 9:16 version inside the Shorts safe box and a 16:9 version for the
   long video, never a shrunken 16:9 clip in a Short. The published 261111 Shorts are not rebuilt.

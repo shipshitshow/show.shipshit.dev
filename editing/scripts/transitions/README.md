@@ -29,8 +29,8 @@ Chunk size is the same fraction of the short side on every format (about 28 acro
 
 - `cut` keeps the timeline length. Each outgoing chunk that has not changed yet holds the last frame of A (at most dur/2), and each incoming chunk holds the first frame of B, which the wallpaper band hides. The audio is a hard cut with 15 ms fades, never inside the transition.
 - `open --style wall` adds the hold in front of the footage: the picture starts at the hold and the audio is delayed by the same time (silence first, then the first word). Pass `--hold 0` for a break that starts at once.
-- `--segment-only` writes video only. For `open` the clip is hold + reveal long and replaces nothing: put it in front of the footage minus its first reveal seconds, and delay the audio and music bed by the hold.
+- `--segment-only` writes video only. For `open` the clip is hold + reveal long and replaces nothing: put it in front of the footage minus its first reveal seconds and delay the voice and SFX by the hold; the music bed still starts at 0 s (`shorts/mix.py` does this for every Short).
 
 ## Status
 
-Written 24 Nov 2026. Previews were rendered on short clips of 540p previews, nobody has listened (there is no sound to hear) and the 1080p60 render time and a full recap run have not been measured. Vault `brand/editing.md` still says "hard cuts only, the red slash is the one exception": the owner has not changed that rule yet, so a recap runner keeps the slash until he does.
+Written 24 Nov 2026. Previews were rendered on short clips of 540p previews, nobody has listened (there is no sound to hear) and the 1080p60 render time and a full recap run have not been measured. The shared opening values (style, hold, dur, seed, mark) are `editing/scripts/template.py` `OPEN`; the vault "Shared template" section (2 Dec 2026) makes the pixel break the only transition and retires the red slash.

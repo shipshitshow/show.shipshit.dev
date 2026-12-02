@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import template as T  # noqa: E402  (the shared design template: Shorts and recaps)
 import workspace  # noqa: E402  (shared content-root helpers)
 
 # ---- Locked encode values shared by build.py and stacked.py (docs/show-prep/edit-style.md) ----
@@ -21,7 +22,7 @@ FPS = 30
 X264 = ["-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", str(FPS)]
 AAC = ["-c:a", "aac", "-b:a", "192k", "-ar", "48000"]
 UNSHARP = "unsharp=5:5:0.6:5:5:0.0"
-CAP_MAX_WORDS = 3                        # words per caption chunk (big, readable; see brand/editing.md)
+CAP_MAX_WORDS = T.CAP_MAX_WORDS          # words per caption chunk (template.py)
 
 REPO = Path(__file__).resolve().parents[3]
 ASTERISK_RED_SVG = REPO / "apps" / "app" / "public" / "brand" / "asterisk-red.svg"
