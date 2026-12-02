@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""Build one Short (pre-loudnorm) in the solo layout: the active speaker fills the frame, no split view.
+
+Replaces the stacked two-panel look for Shorts where one person talks at a time. Each seg shows only the speaker's
+cam tile, cropped tall (a head-and-torso window) and scaled to the full 1080 width, so the face is 2x to 3x bigger
+than in a half-frame panel. When the speaker changes (Short with two voices) the cut is a hard cut, same as every
+other join. Karaoke word captions, the red asterisk, 18 ms audio fades and the `tail` hold are the same as in
+stacked.py / build.py, and the cut is timed by piece_frames, so A/V sync is unchanged.
+
+The b-roll card is NOT burned in here: mix.py overlays the rendered frames at mix.broll_xy. The card gets its own
+charcoal zone so it never covers a face or hands; `card` picks the layout (LAYOUTS below):
+  bottom  panel on top (y0 0, 1080x990), captions on the chest, card under the panel at [28, 980]
+  top     captions and card in a top band (card at [28, 390]), panel from y690 to the bottom
+  none    no card, 1080x1296 panel, captions on the chest
+
+short.json "solo" block (all optional):
+  "solo": {
+    "card": "top",                      # layout / card zone
+    "speaker": "M",                     # default speaker for segs without "spk"
+    "w": 420,                           # crop width, source px; the panel is 1080 wide and 1080*h/w tall
+    "top": {"tiles": {"M": [x, y]}}     # per-layout overrides of h, y0, cap_cy, broll_xy, tiles
+  }
+Per-seg "spk": "V" | "M" | "J" overrides the default speaker for that seg.
+
+Usage:
+  solo.py <slug> --episode $EP [--card top|bottom|none] [--still T] [--out FILE] [--work DIR]
+          [--config FILE] [--source FILE] [--graded] [--font TTF] [--chrome PATH]
+Writes <short>/outputs/work/video-prenorm.mp4 (or --out); with --still, one frame to <work>/still.png (the b-roll
+frame at that time is composited at the layout's broll_xy, if <short>/outputs/work/bfr exists).
+"""
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import common as C
+from common import AAC, CANVAS, FPS, UNSHARP, X264
+from stacked import RED_NAME, caption_state, karaoke_spans, piece_frames, probe_size, word_colors
+
+W, H = CANVAS
+CHARCOAL = "0x1B1B1B"
+PAD_S = 0.2
+LABEL_STRIP = {"V": (52, 240, 465, 528), "M": (972, 1115, 448, 528), "J": (512, 805, 1000, 1056)}   # x0 x1 y0 y1
+TILE_BOX = {"V": (52, 24, 948, 528), "M": (972, 24, 1868, 528), "J": (512, 552, 1408, 1056)}
+# One layout per b-roll card zone. The panel is the speaker's crop scaled to 1080 wide (1080*h/w tall) at y0; the rest of
+# the 1920 frame is brand charcoal and holds the card, so the card never covers a face or hands.
+#   bottom: panel on top (y0..990), captions on the chest, card in the charcoal under the panel (inside the y1248 safe line)
+#   top:    captions at the top of the safe zone, card under them, panel from y690 down
+#   none:   no card; tallest panel, captions on the chest
+LAYOUTS = {
+    "bottom": {"h": 385, "y0": 0, "cap_cy": 900, "broll_xy": [28, 980],
+               "tiles": {"V": [240, 24], "M": [1165, 60], "J": [720, 600]}},
+    "top": {"h": 478, "y0": 690, "cap_cy": 335, "broll_xy": [28, 390],
+            "tiles": {"V": [240, 24], "M": [1165, 30], "J": [806, 552]}},
+    "none": {"h": 504, "y0": 0, "cap_cy": 1100, "broll_xy": None,
+             "tiles": {"V": [240, 24], "M": [1165, 24], "J": [806, 552]}},
+}
+CAP_CY = {k: v["cap_cy"] for k, v in LAYOUTS.items()}
+DEFAULTS = {"w": 420, "speaker": "M", "card": "top"}
+
+
+# ---- Pure logic (covered by test_solo.py) -----------------------------------------------------------
+def solo_spec(cfg, src_size=(1920, 1080)):
+    """Merge cfg["solo"] over DEFAULTS and validate. Returns the spec plus "ph", the panel height."""
+    user = cfg.get("solo") or {}
+    card = user.get("card", DEFAULTS["card"])
+    if card not in LAYOUTS:
+        raise ValueError(f"card must be one of {sorted(LAYOUTS)}, got {card!r}")
+    lay = {**LAYOUTS[card], **(user.get(card) or {})}
+    spec = {**DEFAULTS, **{k: v for k, v in user.items() if k in DEFAULTS}, **lay, "card": card,
+            "tiles": {**LAYOUTS[card]["tiles"], **lay.get("tiles", {})}}
+    w, h = spec["w"], spec["h"]
+    if not (isinstance(w, int) and isinstance(h, int) and w > 0 and h > 0):
+        raise ValueError(f"crop size must be positive integers, got {w}x{h}")
+    spec["ph"] = round(W * h / w)
+    if spec["y0"] < 0 or spec["y0"] + spec["ph"] > H:
+        raise ValueError(f"panel {W}x{spec['ph']} at y{spec['y0']} does not fit the {W}x{H} frame")
+    for k, (x, y) in spec["tiles"].items():
+        if k not in TILE_BOX:
+            raise ValueError(f"unknown speaker {k!r}; use V, M or J")
+        if x < 0 or y < 0 or x + w > src_size[0] or y + h > src_size[1]:
+            raise ValueError(f"window {k} [{x}, {y}] {w}x{h} falls outside the {src_size[0]}x{src_size[1]} source")
+        bx0, by0, bx1, by1 = TILE_BOX[k]
+        if x < bx0 or y < by0 or x + w > bx1 or y + h > by1:
+            raise ValueError(f"window {k} [{x}, {y}] {w}x{h} leaves the {k} tile {TILE_BOX[k]} (it would show a neighbour)")
+    return spec
+
+
+def label_warnings(spec):
+    """Speakers whose window overlaps their own name label."""
+    out = []
+    for k, (x, y) in spec["tiles"].items():
+        lx0, lx1, ly0, ly1 = LABEL_STRIP[k]
+        if x < lx1 and x + spec["w"] > lx0 and y < ly1 and y + spec["h"] > ly0:
+            out.append(k)
+    return out
+
+
+def seg_speakers(cfg):
+    """Speaker key for each seg: its own "spk", else solo.speaker."""
+    default = (cfg.get("solo") or {}).get("speaker", DEFAULTS["speaker"])
+    return [s.get("spk", default) for s in cfg["segs"]]
+
+
+def piece_filter(i, spec, spk, frames):
+    """Filter text for piece i: crop the speaker's window, scale to the panel, set it on the charcoal frame, cut to
+    exactly `frames` frames (same constant-fps / clone-pad / trim recipe as stacked.piece_filter)."""
+    x, y = spec["tiles"][spk]
+    return (f"[{i}:v]crop={spec['w']}:{spec['h']}:{x}:{y},scale={W}:{spec['ph']}:flags=lanczos,{UNSHARP},"
+            f"pad={W}:{H}:0:{spec['y0']}:color={CHARCOAL},setsar=1,fps={FPS}:start_time=0,"
+            f"tpad=stop_mode=clone:stop_duration={PAD_S},trim=end_frame={frames},setpts=PTS-STARTPTS[l{i}];")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("slug")
+    ap.add_argument("--episode", required=True)
+    ap.add_argument("--config")
+    ap.add_argument("--work")
+    ap.add_argument("--out")
+    ap.add_argument("--source")
+    ap.add_argument("--graded", action="store_true")
+    ap.add_argument("--font", default=None)
+    ap.add_argument("--chrome")
+    ap.add_argument("--card", choices=sorted(CAP_CY), help="override solo.card (b-roll card zone)")
+    ap.add_argument("--still", metavar="T", help="write one frame at clip second T to <work>/still.png")
+    args = ap.parse_args()
+
+    try:
+        import build as B
+    except ImportError as e:
+        C.die(f"{e}: solo.py needs Pillow (use a Python that has it, see README.md)")
+
+    cfg, episode, sdir = C.load_short(args.episode, args.slug, args.config)
+    if args.card:
+        cfg.setdefault("solo", {})["card"] = args.card
+    ff, fp = C.find_bin("ffmpeg"), C.find_bin("ffprobe")
+    src = C.source_path(cfg, episode, args.source, args.graded)
+    work = Path(args.work) if args.work else C.default_work(sdir)
+    work.mkdir(parents=True, exist_ok=True)
+    tmp = str(work)
+    out = args.out or str(sdir / "outputs" / "work" / "video-prenorm.mp4")
+    font = args.font or B.CAPFONT
+    try:
+        spec = solo_spec(cfg, probe_size(fp, src))
+    except ValueError as e:
+        C.die(str(e))
+    for k in label_warnings(spec):
+        print(f"warning: the {k} window overlaps the {k} name label; shift x", file=sys.stderr)
+    speakers = seg_speakers(cfg)
+    missing = [k for k in speakers if k not in spec["tiles"]]
+    if missing:
+        C.die(f"no window for speaker(s) {sorted(set(missing))}")
+
+    B.overlay(f"{tmp}/ov.png", B.red_asterisk_png(work, args.chrome))
+    capw_path = work / "capsw.json"
+    if not capw_path.exists():
+        C.die(f"{capw_path} missing: run align.py first")
+    capw = json.loads(capw_path.read_text())
+    C.warn_long_chunks([t for _, _, t, _ in capw])
+    cy = spec["cap_cy"]
+    capinfo = []
+    for k, (a, b, t, ws) in enumerate(capw):
+        _, _, _, paths = B.cap_words(f"{tmp}/cap{k}", t, [w for w, _ in ws], font, cy=cy)
+        for (s, e, j) in karaoke_spans(ws, b):
+            capinfo.append((s, e, paths[j]))
+
+    segs = cfg["segs"]
+    nseg = len(segs)
+    inputs, fc, vin, ain = [], "", "", ""
+    nframes = piece_frames(segs)
+    for i, s in enumerate(segs):
+        d = s["b"] - s["a"]
+        inputs += ["-ss", f"{s['a']:.3f}", "-t", f"{d:.3f}", "-i", str(src)]
+        fc += piece_filter(i, spec, speakers[i], nframes[i])
+        vin += f"[l{i}]"
+        af = C.audio_fades(i, i, d, nseg, cfg.get("fadein0"))
+        fc += f"[{i}:a]{','.join(af) if af else 'anull'}[au{i}];"
+        ain += f"[au{i}]"
+    inputs += ["-i", f"{tmp}/ov.png"]
+    ovi = nseg
+    capi = []
+    for (_, _, p) in capinfo:
+        inputs += ["-i", p]
+        capi.append(nseg + 1 + len(capi))
+    fc += f"{vin}concat=n={nseg}:v=1:a=0[vc];{ain}concat=n={nseg}:v=0:a=1[ac]"
+    pad = cfg.get("tail", 0.0)
+    VC, AC = "vc", "ac"
+    if pad > 0:
+        fc += f";[vc]tpad=stop_mode=clone:stop_duration={pad}[vct];[ac]apad=pad_dur={pad}[act]"
+        VC, AC = "vct", "act"
+        a_, b_, p_ = capinfo[-1]
+        capinfo[-1] = (a_, b_ + pad, p_)
+    fc += f";[{VC}][{ovi}:v]overlay=0:0[o0]"
+    last = "o0"
+    for k, (a, b, _) in enumerate(capinfo):
+        fc += f";[{last}][{capi[k]}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[o{k + 1}]"
+        last = f"o{k + 1}"
+
+    if args.still is not None:
+        still = f"{tmp}/still.png"
+        subprocess.run([ff, "-y", "-v", "error"] + inputs + ["-filter_complex", fc, "-map", f"[{last}]", "-ss", args.still,
+                        "-frames:v", "1", still, "-map", f"[{AC}]", "-t", "0.1", "-f", "null", "-"], check=True)
+        bxy = spec["broll_xy"]
+        bfr = sdir / "outputs" / "work" / "bfr" / f"f{round(float(args.still) * FPS):05d}.png"
+        if bxy and bfr.exists():
+            from PIL import Image
+            im = Image.open(still).convert("RGBA")
+            im.alpha_composite(Image.open(bfr).convert("RGBA"), tuple(bxy))
+            im.convert("RGB").save(still)
+        st = caption_state(capw, float(args.still))
+        shown = " ".join(f"[{t}]" if c == RED_NAME else t for t, c in word_colors(capw[st[0]][2], st[1])) if st else "(none)"
+        print(still, "caption:", shown, "| speaker:", speakers[0], "| panel", f"{W}x{spec['ph']}", "| card", bxy)
+        return
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([ff, "-y", "-v", "error"] + inputs + ["-filter_complex", fc, "-map", f"[{last}]", "-map", f"[{AC}]",
+                    *X264, *AAC, "-movflags", "+faststart", out], check=True)
+    print(out, len(capw), "captions | set mix.broll_xy to", spec["broll_xy"])
+
+
+if __name__ == "__main__":
+    main()

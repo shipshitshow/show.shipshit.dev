@@ -5,6 +5,8 @@ Ported from 261103/shorts/_work v3d (finalize_v3d.py), 5 Nov 2026.
 Target (docs/show-prep/edit-style.md): I=-14 LUFS, TP=-1.5 dBTP, LRA=11.
 Voice chain before the loudnorm (added 14 Nov 2026; tool defaults, not an owner decision): high-pass, level to a reference, compress, de-ess.
 The level is measured on each Short, so the compressor and the de-esser act the same on every recording.
+True-peak guard (2 Dec 2026): the encoded file is measured again; if the AAC encode pushed TP over -1.5 dBTP,
+the encode is redone once with the gain trimmed to land 0.2 dB under it.
 
 Usage:
   finalize.py <slug> --episode $SHIPSHITSHOW_CONTENT_ROOT/projects/<date>_<YYMMDD> [--in FILE] [--out FILE]
@@ -24,6 +26,8 @@ import common as C
 # ---- Locked template values (docs/show-prep/edit-style.md) ----------------------------------
 LOUDNORM = "I=-14:TP=-1.5:LRA=11"
 AAC = ["-c:a", "aac", "-b:a", "192k", "-ar", "48000"]
+TP_MAX = -1.5                 # the TP in LOUDNORM, checked again on the encoded file
+TP_MARGIN_DB = 0.2            # headroom left under TP_MAX when the encode has to be trimmed
 
 # ---- Voice chain: tool defaults, the same values as chapters/run_chapters.py ----------------
 HIGHPASS = "highpass=f=80:poles=2"
@@ -41,6 +45,18 @@ def voice_chain(measured_i):
     thr = 10 ** ((VOICE_REF_LUFS + c["over_ref_db"]) / 20)
     return (f"{HIGHPASS},volume={gain:.2f}dB,acompressor=threshold={thr:.4f}:ratio={c['ratio']}:attack={c['attack_ms']}:"
             f"release={c['release_ms']}:knee={c['knee']}:makeup=1,deesser=i={VOICE_DEESS}")
+
+
+def tp_trim(measured_tp):
+    """Gain in dB that brings an encoded file back under TP_MAX with TP_MARGIN_DB to spare, or None when it is already
+    under. The AAC encode can push inter-sample peaks back over the loudnorm target, so the encoded file is checked."""
+    tp = float(measured_tp)
+    return None if tp <= TP_MAX else round(TP_MAX - tp - TP_MARGIN_DB, 2)
+
+
+def encode(ff, src, af, out):
+    subprocess.run([ff, "-y", "-hide_banner", "-loglevel", "error", "-i", str(src), "-c:v", "copy", "-af", af,
+                    *AAC, "-movflags", "+faststart", str(out)], check=True)
 
 
 def measure(ff, path, pre=""):
@@ -75,9 +91,13 @@ def main():
     j = measure(ff, src, voice + ",")        # loudnorm first pass on the processed voice
     af = (f"{voice},loudnorm={LOUDNORM}:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
           f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,aresample=48000")
-    subprocess.run([ff, "-y", "-hide_banner", "-loglevel", "error", "-i", str(src), "-c:v", "copy", "-af", af,
-                    *AAC, "-movflags", "+faststart", str(out)], check=True)
+    encode(ff, src, af, out)
     k = measure(ff, out)
+    trim = tp_trim(k["input_tp"])
+    if trim is not None:
+        encode(ff, src, f"{af},volume={trim:.2f}dB", out)
+        k = measure(ff, out)
+        print(f"true peak over {TP_MAX}: trimmed {trim:.2f} dB")
     d = subprocess.run([fp, "-v", "error", "-show_entries", "format=duration:stream=codec_name,width,height,r_frame_rate",
                         "-of", "json", str(out)], capture_output=True, text=True).stdout
     print(args.slug, "source I", raw["input_i"], "LRA", raw["input_lra"], "| after voice chain I", j["input_i"], "LRA", j["input_lra"],
