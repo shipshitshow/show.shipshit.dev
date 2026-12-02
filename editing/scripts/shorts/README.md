@@ -8,8 +8,10 @@ episode: everything episode-specific lives in `<episode>/out/shorts/<slug>/short
 | --- | --- |
 | `align.py` | `--prep`: cut the Short's audio, run whisper, print numbered words. Then: map your caption chunks to word times and snap them to real pauses → `capsw.json`. |
 | `stacked.py` | Stacked two-host 9:16 (Vincent above Mitchell, both always visible), karaoke captions on the seam, the red asterisk, hard cuts → `video-prenorm.mp4`. No title text, no zoom, no b-roll. |
+| `solo.py` | Solo 9:16: only the active speaker, cropped tall and full width (hard cut when the speaker changes), karaoke captions, the red asterisk; `solo.card` picks where the b-roll card zone goes (`top`, `bottom`, `none`) → `video-prenorm.mp4`. Use it when one person talks at a time. |
+| `mix.py` | Music bed, whoosh and tick SFX under the voice (voice at unity, `normalize=0`, checked for L/R match and level drop), plus the b-roll card frames at `mix.broll_xy` → `video-mixed.mp4`; then `finalize.py --in` that file. Levels and timings live in `short.json` `"mix"`. |
 | `build.py` | Older 261103 layout: crop the cam to one full-bleed speaker, add b-roll, the red asterisk and per-word captions → `video-prenorm.mp4`. |
-| `finalize.py` | Voice chain (high-pass, level, compress, de-ess), then two-pass loudnorm (video copied) → `final/video.mp4`. Refuses to overwrite. |
+| `finalize.py` | Voice chain (high-pass, level, compress, de-ess), then two-pass loudnorm (video copied) → `final/video.mp4`. Re-measures the encoded file and trims once if the AAC encode pushed true peak over -1.5 dBTP. Refuses to overwrite. |
 | `common.py` | Shared helpers (not run directly). |
 
 ## Requirements (the edit machine)
