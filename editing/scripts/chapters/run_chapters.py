@@ -65,6 +65,7 @@ RULES = {
     "lra": float(_LN["LRA"]),
     "bed_db": T.MUSIC["db"],        # flat bed at this gain on the track, no ducking
     "bed_fade_in_s": T.MUSIC["fade_in"],  # fade-in (first chapter only: the bed is continuous after that)
+    "bed_fade_out_s": T.MUSIC["fade_out"],  # fade-out (last chapter only: the outro has no bed)
     "cut_fade_s": 0.015,            # click guard on every audio cut
     "pixel_cut_s": 0.36,            # chapter change: the pixel break (transitions/pixel.py cut, chunks, right), centred on the join
     "outro_s": 12,                  # outro: last 10-12 s, right column empty for end-screen elements
@@ -282,9 +283,10 @@ def audio_key(pr: Project, ch, h, a) -> str:
     keep = {k: RULES[k] for k in ("highpass_hz", "denoise", "voice_ref_lufs", "voice_gain_limit_db",
                                   "voice_comp_over_ref_db", "voice_comp_ratio", "voice_comp_attack_ms",
                                   "voice_comp_release_ms", "voice_comp_knee", "voice_deess", "lufs", "true_peak", "lra", "bed_db",
-                                  "bed_fade_in_s", "cut_fade_s", "loop_xfade_s")}
+                                  "bed_fade_in_s", "bed_fade_out_s", "cut_fade_s", "loop_xfade_s")}
     return digest({"v": VERSION, "src": stat_key(pr.source), "segs": ch["segs"], "denoise": ch["denoise"],
-                   "music": stat_key(a["music"]), "bed_at": round(ch["recap_start"], 3), "rules": keep})
+                   "music": stat_key(a["music"]), "bed_at": round(ch["recap_start"], 3),
+                   "last": ch["n"] == len(pr.chapters), "rules": keep})
 
 
 def caption_key(pr: Project) -> str:
@@ -400,8 +402,10 @@ def mix_master(pr: Project, ch, a, dialog: Path, dur: float, out: Path) -> dict:
     gain = RULES["bed_db"]
     off = ch["recap_start"]
     fade = RULES["bed_fade_in_s"] if ch["n"] == 1 else 0
+    fade_out = min(RULES["bed_fade_out_s"], dur) if ch["n"] == len(pr.chapters) else 0
     bed = (f"[1:a]atrim={off:.4f}:{off + dur + 0.5:.4f},asetpts=PTS-STARTPTS,volume={gain:.2f}dB"
-           + (f",afade=t=in:d={fade}" if fade else "") + "[bed]")
+           + (f",afade=t=in:d={fade}" if fade else "")
+           + (f",afade=t=out:st={dur - fade_out:.4f}:d={fade_out:.4f}" if fade_out else "") + "[bed]")
     fc = f"{bed};[0:a][bed]amix=inputs=2:normalize=0:duration=first,atrim=0:{dur:.4f}[m]"
     ins = ["-i", dialog, "-stream_loop", "-1", "-i", wav]
     pre = pr.work / f"{ch['slug']}-premix.wav"
