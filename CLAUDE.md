@@ -1,5 +1,8 @@
 # Ship Sh*t Show — Monorepo
 
+## Rules live in the vault
+Read [github.com/shipshitshow/vault `AGENTS.md`](https://github.com/shipshitshow/vault/blob/master/AGENTS.md) first. It holds the standing rules for every agent: working rules, machines and access, editing, publishing and the brand kit. Do not rely on an assistant's account memory; the vault wins.
+
 @.agents/memory/product-marketing-context.md
 @.agents/memory/architecture.md
 
