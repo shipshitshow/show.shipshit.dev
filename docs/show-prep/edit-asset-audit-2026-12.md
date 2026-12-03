@@ -13,6 +13,7 @@ Read, not watched or listened to: the 261201 Shorts and recap plans, per-Short `
 
 | # | Element | Verdict | Impact | Effort |
 |---|---------|---------|--------|--------|
+| 0 | Native 1080p export | Make resolution a single setting; 1080p is the final | High | Medium |
 | 1 | Whoosh SFX | Improve | High | Low |
 | 2 | Tick SFX | Improve (with #1) | Medium | Low |
 | 3 | Red-slash stinger and chapter runner | Replace with the pixel break | High | Medium |
@@ -21,6 +22,17 @@ Read, not watched or listened to: the 261201 Shorts and recap plans, per-Short `
 | 6 | B-roll cards | Keep pipeline, add a licensed icon base | Medium | Medium |
 | 7 | Short covers | Keep look, script the repeat steps | Medium | Medium |
 | 8 | Motion engine | Keep Playwright; park HyperFrames | Low now | High |
+
+### 0. Native 1080p export: one resolution setting, 1080p for every final
+
+Vincent, 3 Dec 2026: uploads are always 1080p, so the final export must never be 720p.
+Verified in the content tree (script and file checks, nothing rendered or watched):
+- The 261201 source `raw/261201.mp4` is 1920x1080 (plan.md). The only video files in `out/video/outputs/work` are four 1280x720 test clips (intro and act 1 and 2). The plan asks for "test clips first ... at 720p"; the `final/` folder is empty, so no final 261201 export exists yet and none is 720p.
+- The older recap builders build both sizes: `assemble_v8.py` (261117) renders a 1920x1080 master and a 1280x720 proxy, and 261124 has `mk720.sh`/`mk720_v2.sh` that make 720p review files. So 720p is a review-proxy habit, not a bug in the final, but the sizes are typed into each script by hand.
+- 18 `.py`/`.sh` files in the content tree contain 1280 or 896 (grep over all projects; some are thumbnail or intro builders, not all recap builders). The tracked `editing/scripts` contain no hard-coded 1280x720 outside `template.py`, which already carries both 1920x1080 and 1280x720 values for the asterisk box.
+- The plan states the host tile is 896x504 in the stream layout, so a full-frame close-up is about 2.14x upscaled and will look soft even in a 1080p container. A 1080p export does not fix source softness; only a higher-resolution source would.
+Recommendation: move the output size to one constant in `template.py` (1920x1080 final, 1280x720 only as an explicit `--proxy` review flag), derive every overlay position from it, and have the recap build refuse to name a 720p file "final". Add a probe check at the end of the build that fails when the final is not 1920x1080.
+Not verified: the exact count of recap scripts that need the change (the "about a dozen" figure came from the coordinator and I could only confirm 18 files with the numbers, mixed with other uses), and whether any upload so far was 720p (check the YouTube video resolutions with the API before saying so).
 
 ### 1. Whoosh SFX: improve
 
@@ -73,7 +85,7 @@ HyperFrames (HeyGen, Apache-2.0 per its GitHub licence) renders HTML to MP4 dete
 
 ## Unverified
 
-Mixkit and Pixabay SFX terms (page did not render); ElevenLabs plan eligibility; YouTube Audio Library use outside YouTube; Lucide and Remotion licence text; every "rough" call above, since no render was watched or listened to; time savings.
+The recap script count for the 1080p change; whether any past upload was 720p; Mixkit and Pixabay SFX terms (page did not render); ElevenLabs plan eligibility; YouTube Audio Library use outside YouTube; Lucide and Remotion licence text; every "rough" call above, since no render was watched or listened to; time savings.
 
 ## Sources
 
