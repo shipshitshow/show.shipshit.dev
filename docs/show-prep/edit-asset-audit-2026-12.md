@@ -3,6 +3,8 @@
 Status: proposal for next week, 3 Dec 2026. Nothing in the live 261201 edits, `template.py` or the vault rules was changed.
 Goal: more automation, less editing time per week. Approved elements are not redesigned: the pixel opening (fine-tune only), the On The Flip bed, the asterisk and the caption style.
 
+Direction from Vincent, 3 Dec 2026: he likes the current intro and expects to ship the 261201 video as it is. For the next episode the animation is not redone; outside assets are added so it looks more finished. Read the recommendations below that way: keep the intro and the existing animation, and bring in outside assets mainly for SFX (#1, #2), b-roll icons (#6) and the licensed music record (#5).
+
 ## How this was checked
 
 Read, not watched or listened to: the 261201 Shorts and recap plans, per-Short `short.json` and `assets/manifest.json`, `template.py`, `transitions/` and `shorts/mix.py`/`solo.py`, the vault `brand/editing.md` and the shared asset folders (metadata and loudness only). No rendered frame or audio was opened, so "rough" below means "mismatch with the rules or the code", not "looks or sounds bad". Vincent's ears and eyes decide the rest.
