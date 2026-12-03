@@ -25,7 +25,7 @@ Read, not watched or listened to: the 261201 Shorts and recap plans, per-Short `
 
 ### 0. Native 1080p export: one resolution setting, 1080p for every final
 
-Vincent, 3 Dec 2026: uploads are always 1080p, so the final export must never be 720p.
+Vincent, 3 Dec 2026 (confirmed): review slices and chapter clips stay 720p so they are quick to check and play in the thread; every final export is always 1080p, and nothing 720p is ever uploaded. The vault `brand/editing.md` already says this in its output table ("1080p60 master plus a 720p review proxy") and in Gate 2b (one 720p clip per chapter), so the rule is consistent; the gap is that the scripts do not enforce it. Proposed one-line vault addition: "Finals are always 1920x1080; 720p is for review clips only and is never uploaded." (not applied, the vault is unchanged).
 Verified in the content tree (script and file checks, nothing rendered or watched):
 - The 261201 source `raw/261201.mp4` is 1920x1080 (plan.md). The only video files in `out/video/outputs/work` are four 1280x720 test clips (intro and act 1 and 2). The plan asks for "test clips first ... at 720p"; the `final/` folder is empty, so no final 261201 export exists yet and none is 720p.
 - The older recap builders build both sizes: `assemble_v8.py` (261117) renders a 1920x1080 master and a 1280x720 proxy, and 261124 has `mk720.sh`/`mk720_v2.sh` that make 720p review files. So 720p is a review-proxy habit, not a bug in the final, but the sizes are typed into each script by hand.
