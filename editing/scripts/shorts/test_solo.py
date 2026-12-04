@@ -68,7 +68,18 @@ class SoloSpec(unittest.TestCase):
 
     def test_rejects_a_panel_taller_than_the_frame(self):
         with self.assertRaises(ValueError):
-            S.solo_spec({"solo": {"w": 200}})                                 # 1080*478/200 = 2581 px
+            S.solo_spec({"solo": {"card": "top", "w": 200}})                  # 1080*478/200 = 2581 px
+
+    def test_top_level_w_does_not_override_the_layouts_own_width(self):
+        spec = S.solo_spec({"solo": {"w": 420}})                              # full sets w 279: still a 1920 panel
+        self.assertEqual((spec["w"], spec["ph"]), (279, S.H))
+        self.assertEqual(S.solo_spec({"solo": {"card": "top", "w": 420}})["w"], 420)   # top sets none: fallback applies
+        self.assertEqual(S.solo_spec({"solo": {"w": 420, "full": {"w": 279}}})["w"], 279)
+
+    def test_top_level_ast_passes_through_and_a_layout_ast_wins(self):
+        ast = {"cx": 100, "cy": 200}
+        self.assertEqual(S.solo_spec({"solo": {"ast": ast}})["ast"], ast)
+        self.assertEqual(S.solo_spec({"solo": {"ast": ast, "full": {"ast": {"cx": 5}}}})["ast"], {"cx": 5})
 
     def test_seg_speakers_default_and_override(self):
         cfg = {"solo": {"speaker": "M"}, "segs": [{"a": 0, "b": 1}, {"a": 1, "b": 2, "spk": "V"}]}
