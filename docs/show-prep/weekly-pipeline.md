@@ -79,8 +79,8 @@ public. Nothing else waits on him.
 
 1. Plan with `$clips`. Match each angle from step 1.3 to its actual source
    range. Every Short has one take that lands in the first 2 s and ends on a
-   clean payoff. There's no fixed length: the take decides, under 60 s
-   (Vincent, 5 Nov 2026), and the shortest cut that keeps the take wins. Run the
+   clean payoff. The take decides, within 45 to 90 s
+   (vault `brand/editing.md`, Vincent, 14 Nov 2026), and the shortest cut that keeps the take wins. Run the
    first-line test on each range: a first line that starts with "and", "but",
    "because" or "that's why" gets a later line pulled forward or another range.
    Plan each cover with its cut (the subject of the take, colour varied across
