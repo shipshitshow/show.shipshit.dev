@@ -20,7 +20,8 @@ short.json "solo" block (all optional):
   "solo": {
     "card": "full",                     # layout / card zone
     "speaker": "M",                     # default speaker for segs without "spk"
-    "w": 420,                           # crop width, source px (each layout sets its own); panel is 1080 x 1080*h/w
+    "w": 420,                           # fallback crop width, source px, for a layout that sets none (full does: 279);
+                                        # panel is 1080 x 1080*h/w
     "full": {"tiles": {"M": [x, y]}},   # per-layout overrides of w, h, y0, cap_cy, broll_xy, ast, tiles
     "cutaways": "bfr-full",             # full-screen b-roll: 1080x1920 RGBA frames f%05d.png in <work>/<dir>,
                                         # laid over the speaker under the asterisk and captions
@@ -91,8 +92,9 @@ def solo_spec(cfg, src_size=(1920, 1080)):
     if card not in LAYOUTS:
         raise ValueError(f"card must be one of {sorted(LAYOUTS)}, got {card!r}")
     lay = {**LAYOUTS[card], **(user.get(card) or {})}
-    spec = {**DEFAULTS, **lay, **{k: v for k, v in user.items() if k in DEFAULTS}, "card": card,
-            "tiles": {**LAYOUTS[card]["tiles"], **lay.get("tiles", {})}}
+    top = {k: v for k, v in user.items() if k in DEFAULTS or k == "ast"}
+    # defaults, then the short's top-level keys, then the layout's own values (its built-ins and the short's per-layout block)
+    spec = {**DEFAULTS, **top, **lay, "card": card, "tiles": {**LAYOUTS[card]["tiles"], **lay.get("tiles", {})}}
     w, h = spec["w"], spec["h"]
     if not (isinstance(w, int) and isinstance(h, int) and w > 0 and h > 0):
         raise ValueError(f"crop size must be positive integers, got {w}x{h}")

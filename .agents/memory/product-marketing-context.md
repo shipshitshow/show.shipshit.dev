@@ -85,7 +85,7 @@ A demo like the install walkthrough can still go to LinkedIn as is.
   value in `editing/scripts/template.py` (both pipelines import it, never copy).
   Pixel opening (asterisk plate, then the `pixel.py open` break), T1 blur
   cutaways (sigma 28, no dark layer), captions of at most 3 words in white with
-  the spoken word red, red asterisk top right on 9:16 and 16:9, music a flat
+  the spoken word red, asterisk top right (red on Shorts, white on recaps), music a flat
   -40 dB bed from 0 s with a per-piece offset, hard cuts, the pixel break as the
   only transition (no red slash, no sweeps, no title cards), slow push-in on long
   single-speaker runs in recaps.

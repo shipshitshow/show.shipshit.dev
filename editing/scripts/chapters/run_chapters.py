@@ -398,7 +398,6 @@ def bed_loop(a, work: Path) -> tuple[Path, float, float]:
 def mix_master(pr: Project, ch, a, dialog: Path, dur: float, out: Path) -> dict:
     """Flat bed under the voice (template: no ducking), then two-pass loudnorm to the master target. Returns the measured values."""
     wav, period, bed_i = bed_loop(a, pr.work)
-    dlg_i = loudness(dialog)["I"]
     gain = RULES["bed_db"]
     off = ch["recap_start"]
     fade = RULES["bed_fade_in_s"] if ch["n"] == 1 else 0
@@ -419,7 +418,7 @@ def mix_master(pr: Project, ch, a, dialog: Path, dur: float, out: Path) -> dict:
               f"alimiter=limit={10 ** ((RULES['true_peak'] - 0.3) / 20):.4f}:level=disabled")
     ffm("-i", pre, "-af", second, "-ar", "48000", "-c:a", "pcm_f32le", out)
     pre.unlink(missing_ok=True)
-    return {"dialog_I": dlg_i, "bed_gain_db": round(gain, 2), "bed_I": bed_i, "premaster": m}
+    return {"bed_gain_db": round(gain, 2), "bed_I": bed_i, "premaster": m}
 
 
 def fix_srt(text: str, extra: dict, log: list) -> str:
