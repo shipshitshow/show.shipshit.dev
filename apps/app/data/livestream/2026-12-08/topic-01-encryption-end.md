@@ -1,5 +1,5 @@
 ---
-title: "Encryption: Is This the End?"
+title: "Did AI Just Break Encryption?"
 slug: "encryption-end"
 source: "Vincent's brief (6 and 7 Dec 2026) and press and primary statements read 6 Dec 2026; sources listed below"
 status: "in_progress"
