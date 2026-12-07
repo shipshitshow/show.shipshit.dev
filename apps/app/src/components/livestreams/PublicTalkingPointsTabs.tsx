@@ -1,55 +1,47 @@
-'use client';
+import type { ReactNode } from 'react';
 
-import { useState } from 'react';
-
-type PublicTab = 'artifacts' | 'prompts' | 'ressources' | 'talking-points';
-
-const TABS: Array<{ label: string; tab: PublicTab }> = [
-  { label: 'Talking Points', tab: 'talking-points' },
-  { label: 'Ressources', tab: 'ressources' },
-  { label: 'Prompts', tab: 'prompts' },
-  { label: 'Artifacts', tab: 'artifacts' },
-];
-
+/**
+ * The public notes of a livestream: one page with a jump list on top and every
+ * section stacked below it, not a tab bar (Vincent, 2026-12-07).
+ */
 export function PublicTalkingPointsTabs({
   artifacts,
   prompts,
   ressources,
   talkingPoints,
 }: {
-  artifacts: React.ReactNode;
-  prompts: React.ReactNode;
-  ressources: React.ReactNode;
-  talkingPoints: React.ReactNode;
+  artifacts: ReactNode;
+  prompts: ReactNode;
+  ressources: ReactNode;
+  talkingPoints: ReactNode;
 }) {
-  const [activeTab, setActiveTab] = useState<PublicTab>('talking-points');
+  const sections: Array<{ body: ReactNode; id: string; label: string }> = [
+    { body: talkingPoints, id: 'talking-points', label: 'Talking Points' },
+    { body: ressources, id: 'ressources', label: 'Ressources' },
+    { body: prompts, id: 'prompts', label: 'Prompts' },
+    { body: artifacts, id: 'artifacts', label: 'Artifacts' },
+  ];
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap gap-2 border-b border-surface-border">
-        {TABS.map(({ label, tab }) => {
-          const isActive = tab === activeTab;
-          return (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => setActiveTab(tab)}
-              className={`-mb-px border-b-2 px-4 py-3 text-sm font-semibold transition-colors ${
-                isActive
-                  ? 'border-accent-red text-text-primary'
-                  : 'border-transparent text-text-muted hover:text-text-primary'
-              }`}
+    <div className="space-y-10">
+      <ul className="flex flex-wrap gap-x-6 gap-y-2 border-b border-surface-border pb-3 text-sm font-semibold">
+        {sections.map(({ id, label }) => (
+          <li key={id}>
+            <a
+              href={`#${id}`}
+              className="text-text-muted hover:text-text-primary"
             >
               {label}
-            </button>
-          );
-        })}
-      </div>
-
-      {activeTab === 'talking-points' ? talkingPoints : null}
-      {activeTab === 'ressources' ? ressources : null}
-      {activeTab === 'prompts' ? prompts : null}
-      {activeTab === 'artifacts' ? artifacts : null}
+            </a>
+          </li>
+        ))}
+      </ul>
+      {sections.map(({ body, id, label }) => (
+        <section key={id} id={id} className="scroll-mt-6 space-y-4">
+          <h2 className="text-2xl font-bold text-text-primary">{label}</h2>
+          {body}
+        </section>
+      ))}
     </div>
   );
 }

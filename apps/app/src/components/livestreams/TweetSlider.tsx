@@ -7,12 +7,11 @@ import {
   ExternalLink,
   EyeOff,
   Heart,
-  LayoutGrid,
+  List,
   Maximize,
   MessageCircle,
   Minimize,
   StickyNote,
-  X,
 } from 'lucide-react';
 import Link from 'next/link';
 import {
@@ -30,7 +29,6 @@ import {
   type TweetSlideMedia,
 } from '@/lib/tweet-slider';
 
-const IDLE_MS = 2500;
 const DATE_FORMATTER = new Intl.DateTimeFormat('en', {
   day: 'numeric',
   month: 'short',
@@ -365,105 +363,110 @@ function ScrollStage({ children }: { children: ReactNode }) {
   );
 }
 
-function Overview({
+/** The always-visible list of every tweet in the deck, in running order. */
+function TweetList({
   current,
   hidden,
-  onClose,
   onJump,
   onToggleHidden,
   slides,
 }: {
   current: string | null;
   hidden: Set<string>;
-  onClose: () => void;
   onJump: (id: string) => void;
   onToggleHidden: (id: string) => void;
   slides: TweetSlide[];
 }) {
   return (
-    <div className="absolute inset-0 z-20 overflow-auto bg-surface/95 p-6 backdrop-blur md:p-10">
-      <div className="mx-auto max-w-6xl space-y-6">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="text-xl font-semibold text-text-primary">
-            All tweets ({slides.length})
-          </h2>
-          <button
-            onClick={onClose}
-            className="rounded-lg border border-surface-border p-2 text-text-muted hover:text-text-primary"
-            aria-label="Close list"
-          >
-            <X className="size-5" />
-          </button>
-        </div>
-        <ol className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {slides.map((slide, index) => {
-            const isHidden = hidden.has(slide.id);
-            const preview = slide.tweet?.text || slide.note || slide.url;
-            return (
-              <li
-                key={slide.id}
-                className={`flex flex-col rounded-xl border bg-surface-card ${
-                  slide.id === current
-                    ? 'border-accent-red'
-                    : 'border-surface-border'
-                } ${isHidden ? 'opacity-40' : ''}`}
+    <nav
+      aria-label="All tweets"
+      className="flex w-[22rem] max-w-[40vw] shrink-0 flex-col border-r border-surface-border bg-surface-card/40"
+    >
+      <p className="px-4 pb-2 pt-3 text-sm font-semibold text-text-primary">
+        All tweets ({slides.length})
+      </p>
+      <ol className="min-h-0 flex-1 divide-y divide-surface-border overflow-y-auto border-t border-surface-border">
+        {slides.map((slide, index) => {
+          const isHidden = hidden.has(slide.id);
+          const isCurrent = slide.id === current;
+          const preview = slide.tweet?.text || slide.note || slide.url;
+          return (
+            <li
+              key={slide.id}
+              className={`border-l-2 ${
+                isCurrent
+                  ? 'border-accent-red bg-surface-card'
+                  : 'border-transparent'
+              }`}
+            >
+              <button
+                onClick={() => onJump(slide.id)}
+                disabled={isHidden}
+                aria-current={isCurrent ? 'true' : undefined}
+                className={`block w-full space-y-1 px-4 pb-1 pt-3 text-left hover:bg-surface-card disabled:cursor-not-allowed ${
+                  isHidden ? 'opacity-50' : ''
+                }`}
               >
-                <button
-                  onClick={() => onJump(slide.id)}
-                  disabled={isHidden}
-                  className="flex-1 space-y-2 p-4 text-left disabled:cursor-not-allowed"
-                >
-                  <p className="flex items-center gap-2 text-sm text-text-muted">
-                    <span className="font-mono text-accent-red">
-                      {index + 1}
-                    </span>
-                    {slide.tweet && (
-                      <img
-                        src={slide.tweet.author.avatarUrl}
-                        alt=""
-                        className="size-6 rounded-full"
-                      />
-                    )}
-                    <span className="font-semibold text-text-primary">
-                      @{slide.tweet?.author.handle ?? slide.handle}
-                    </span>
-                    {!slide.tweet && <span>(not loaded)</span>}
-                  </p>
-                  <p className="line-clamp-3 text-sm text-text-secondary">
-                    {preview}
-                  </p>
-                  <p className="truncate text-xs text-text-muted">
-                    {slide.topicTitle}
-                  </p>
-                </button>
-                <div className="flex items-center justify-between gap-2 border-t border-surface-border px-4 py-2 text-xs text-text-muted">
-                  <button
-                    onClick={() => onToggleHidden(slide.id)}
-                    className="hover:text-text-primary"
-                  >
-                    {isHidden ? 'Show in slider' : 'Skip in slider'}
-                  </button>
-                  <a
-                    href={slide.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-text-primary"
-                  >
-                    Open on X
-                    <ExternalLink className="size-3" />
-                  </a>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-        <p className="text-sm text-text-muted">
-          Keys: ← → or Space to move, F full screen, N notes, L this list, H
-          skip the current tweet, O open on X. Hidden tweets are remembered on
-          this browser only.
-        </p>
-      </div>
-    </div>
+                <span className="flex items-center gap-2 text-sm text-text-muted">
+                  <span className="font-mono text-accent-red">{index + 1}</span>
+                  {slide.tweet && (
+                    <img
+                      src={slide.tweet.author.avatarUrl}
+                      alt=""
+                      className="size-5 rounded-full"
+                    />
+                  )}
+                  <span className="truncate font-semibold text-text-primary">
+                    @{slide.tweet?.author.handle ?? slide.handle}
+                  </span>
+                  {!slide.tweet && <span>(not loaded)</span>}
+                </span>
+                <span className="line-clamp-2 block text-sm text-text-secondary">
+                  {preview}
+                </span>
+              </button>
+              <button
+                onClick={() => onToggleHidden(slide.id)}
+                className="px-4 pb-2 text-xs text-text-muted hover:text-text-primary"
+              >
+                {isHidden ? 'Skipped. Show again' : 'Skip'}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
+
+const HEADER_BUTTON =
+  'inline-flex items-center gap-2 rounded-lg border border-surface-border px-3 py-2 text-sm text-text-muted hover:text-text-primary';
+const KEY_HINT =
+  'rounded border border-surface-border px-1.5 font-mono text-xs text-text-muted';
+
+function HeaderButton({
+  active = false,
+  icon,
+  keyHint,
+  label,
+  onClick,
+}: {
+  active?: boolean;
+  icon: ReactNode;
+  keyHint: string;
+  label: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      aria-pressed={active}
+      className={`${HEADER_BUTTON} ${active ? 'border-accent-red text-text-primary' : ''}`}
+    >
+      {icon}
+      {label}
+      <kbd className={KEY_HINT}>{keyHint}</kbd>
+    </button>
   );
 }
 
@@ -500,9 +503,8 @@ export function TweetSlider({
     slides[0]?.id ??
     null;
   const [showNotes, setShowNotes] = useState(false);
-  const [showOverview, setShowOverview] = useState(false);
+  const [showList, setShowList] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [idle, setIdle] = useState(false);
 
   const visible = useMemo(
     () => slides.filter((slide) => !hidden.has(slide.id)),
@@ -562,21 +564,6 @@ export function TweetSlider({
     return () => document.removeEventListener('fullscreenchange', onChange);
   }, []);
 
-  // use-effect-audit: ignore idle timer reset by window mousemove (browser event)
-  useEffect(() => {
-    let timer = window.setTimeout(() => setIdle(true), IDLE_MS);
-    const wake = () => {
-      setIdle(false);
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => setIdle(true), IDLE_MS);
-    };
-    window.addEventListener('mousemove', wake);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener('mousemove', wake);
-    };
-  }, []);
-
   // use-effect-audit: ignore subscribes to window keydown for slide shortcuts (browser event)
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -616,7 +603,7 @@ export function TweetSlider({
           break;
         case 'l':
         case 'g':
-          setShowOverview((value) => !value);
+          setShowList((value) => !value);
           break;
         case 'h':
           if (slide) toggleHidden(slide.id);
@@ -624,28 +611,15 @@ export function TweetSlider({
         case 'o':
           if (slide) window.open(slide.url, '_blank', 'noopener,noreferrer');
           break;
-        case 'Escape':
-          setShowOverview(false);
-          break;
       }
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [go, slide, toggleFullscreen, toggleHidden, visible.length]);
 
-  const chrome = `transition-opacity duration-300 ${
-    idle && !showOverview ? 'pointer-events-none opacity-0' : 'opacity-100'
-  }`;
-
   return (
-    <div
-      className={`fixed inset-0 z-50 flex flex-col bg-surface text-text-primary ${
-        idle ? 'cursor-none' : ''
-      }`}
-    >
-      <header
-        className={`flex items-center justify-between gap-4 px-6 py-4 ${chrome}`}
-      >
+    <div className="fixed inset-0 z-50 flex flex-col bg-surface text-text-primary">
+      <header className="flex items-center justify-between gap-4 border-b border-surface-border px-6 py-3">
         <div className="flex min-w-0 items-center gap-4">
           <Link
             href={backHref}
@@ -660,107 +634,97 @@ export function TweetSlider({
           <span className="mr-2 font-mono text-sm text-text-muted">
             {visible.length === 0 ? 0 : index + 1} / {visible.length}
           </span>
-          <button
+          <HeaderButton
+            active={showList}
+            icon={<List className="size-4" />}
+            keyHint="L"
+            label="List"
+            onClick={() => setShowList((value) => !value)}
+          />
+          <HeaderButton
+            active={showNotes}
+            icon={<StickyNote className="size-4" />}
+            keyHint="N"
+            label="Notes"
             onClick={() => setShowNotes((value) => !value)}
-            className={`rounded-lg border border-surface-border p-2 hover:text-text-primary ${
-              showNotes ? 'text-accent-red' : 'text-text-muted'
-            }`}
-            aria-label="Toggle producer notes"
-            title="Notes (N)"
-          >
-            <StickyNote className="size-5" />
-          </button>
+          />
           {slide && (
             <a
               href={slide.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg border border-surface-border p-2 text-text-muted hover:text-text-primary"
-              aria-label="Open this tweet on X"
-              title="Open on X (O)"
+              className={HEADER_BUTTON}
             >
-              <ExternalLink className="size-5" />
+              <ExternalLink className="size-4" />
+              Open on X<kbd className={KEY_HINT}>O</kbd>
             </a>
           )}
-          <button
+          <HeaderButton
+            icon={<EyeOff className="size-4" />}
+            keyHint="H"
+            label="Skip"
             onClick={() => slide && toggleHidden(slide.id)}
-            className="rounded-lg border border-surface-border p-2 text-text-muted hover:text-text-primary"
-            aria-label="Skip this tweet"
-            title="Skip this tweet (H)"
-          >
-            <EyeOff className="size-5" />
-          </button>
-          <button
-            onClick={() => setShowOverview((value) => !value)}
-            className="inline-flex items-center gap-2 rounded-lg border border-surface-border px-3 py-2 text-text-muted hover:text-text-primary"
-            aria-label="Show all tweets"
-            title="All tweets (L)"
-          >
-            <LayoutGrid className="size-5" />
-            <span className="text-sm">All tweets</span>
-          </button>
-          <button
+          />
+          <HeaderButton
+            icon={
+              isFullscreen ? (
+                <Minimize className="size-4" />
+              ) : (
+                <Maximize className="size-4" />
+              )
+            }
+            keyHint="F"
+            label={isFullscreen ? 'Exit full screen' : 'Full screen'}
             onClick={toggleFullscreen}
-            className="rounded-lg border border-surface-border p-2 text-text-muted hover:text-text-primary"
-            aria-label="Toggle full screen"
-            title="Full screen (F)"
-          >
-            {isFullscreen ? (
-              <Minimize className="size-5" />
-            ) : (
-              <Maximize className="size-5" />
-            )}
-          </button>
+          />
         </div>
       </header>
 
-      <main className="relative flex min-h-0 flex-1 items-center justify-center px-[5vw] pb-[2vh]">
-        {slide ? (
-          <ScrollStage key={slide.id}>
-            <SlideCard slide={slide} />
-          </ScrollStage>
-        ) : (
-          <div className="max-w-xl space-y-3 text-center text-text-muted">
-            <p className="text-2xl font-semibold text-text-primary">
-              No tweets for this episode yet
-            </p>
-            <p>
-              Add X post links to the episode's topic notes. A section titled
-              "## Tweets" sets exactly which posts appear and in what order;
-              without one, every X post link in the notes is used.
-            </p>
-          </div>
-        )}
-        <button
-          onClick={() => go(-1)}
-          disabled={index === 0}
-          className={`absolute left-4 top-1/2 -translate-y-1/2 rounded-full border border-surface-border bg-surface-card/80 p-3 text-text-muted hover:text-text-primary disabled:invisible ${chrome}`}
-          aria-label="Previous tweet"
-        >
-          <ChevronLeft className="size-6" />
-        </button>
-        <button
-          onClick={() => go(1)}
-          disabled={index >= visible.length - 1}
-          className={`absolute right-4 top-1/2 -translate-y-1/2 rounded-full border border-surface-border bg-surface-card/80 p-3 text-text-muted hover:text-text-primary disabled:invisible ${chrome}`}
-          aria-label="Next tweet"
-        >
-          <ChevronRight className="size-6" />
-        </button>
-        {showOverview && (
-          <Overview
+      <div className="flex min-h-0 flex-1">
+        {showList && (
+          <TweetList
             current={slide?.id ?? null}
             hidden={hidden}
-            onClose={() => setShowOverview(false)}
-            onJump={(id) => {
-              setCurrentId(id);
-              setShowOverview(false);
-            }}
+            onJump={setCurrentId}
             onToggleHidden={toggleHidden}
             slides={slides}
           />
         )}
-      </main>
+        <main className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center px-[5vw] py-[2vh]">
+          {slide ? (
+            <ScrollStage key={slide.id}>
+              <SlideCard slide={slide} />
+            </ScrollStage>
+          ) : (
+            <div className="max-w-xl space-y-3 text-center text-text-muted">
+              <p className="text-2xl font-semibold text-text-primary">
+                No tweets for this episode yet
+              </p>
+              <p>
+                Add X post links to the episode's topic notes. A section titled
+                "## Tweets" sets exactly which posts appear and in what order;
+                without one, every X post link in the notes is used.
+              </p>
+            </div>
+          )}
+          <button
+            onClick={() => go(-1)}
+            disabled={index === 0}
+            className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full border border-surface-border bg-surface-card/80 p-3 text-text-muted hover:text-text-primary disabled:invisible"
+            aria-label="Previous tweet"
+          >
+            <ChevronLeft className="size-6" />
+          </button>
+          <button
+            onClick={() => go(1)}
+            disabled={index >= visible.length - 1}
+            className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full border border-surface-border bg-surface-card/80 p-3 text-text-muted hover:text-text-primary disabled:invisible"
+            aria-label="Next tweet"
+          >
+            <ChevronRight className="size-6" />
+          </button>
+        </main>
+      </div>
 
       {showNotes && slide && (
         <div className="border-t border-surface-border bg-surface-card px-6 py-3 text-sm text-text-secondary">
