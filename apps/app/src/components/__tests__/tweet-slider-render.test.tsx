@@ -29,4 +29,13 @@ describe('TweetSlider server render', () => {
     expect(markup).toContain('x.com/one');
     expect(markup).not.toContain('x.com/two');
   });
+
+  test('lists every tweet with labelled buttons that never auto-hide', () => {
+    expect(markup).toContain('All tweets (3)');
+    for (const label of ['List', 'Notes', 'Open on X', 'Skip', 'Full screen']) {
+      expect(markup).toContain(label);
+    }
+    expect(markup).toContain('@two');
+    expect(markup).not.toContain('opacity-0');
+  });
 });
