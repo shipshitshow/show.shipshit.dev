@@ -43,6 +43,14 @@ const nextConfig = {
     : {
         cpus: 2,
       },
+  async headers() {
+    return [
+      {
+        headers: [{ key: "Vary", value: "Accept" }],
+        source: "/talking-points/:slug",
+      },
+    ];
+  },
   async redirects() {
     return [
       {

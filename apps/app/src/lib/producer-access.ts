@@ -19,6 +19,7 @@ const EXACT_PUBLIC_PATHS = new Set([
   '/',
   PRODUCERS_ONLY_PATH,
   PRODUCER_ACCESS_API_PATH,
+  '/llms.txt',
   '/robots.txt',
   '/sitemap.xml',
 ]);

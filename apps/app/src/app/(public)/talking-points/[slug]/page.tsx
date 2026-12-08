@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { StreamArtifactsPanel } from '@/components/artifacts/StreamArtifactsPanel';
+import { CoHostAgentHeaderActions } from '@/components/livestreams/CoHostAgentActions';
 import { PublicTalkingPointsTabs } from '@/components/livestreams/PublicTalkingPointsTabs';
 import { StreamPromptsPanel } from '@/components/livestreams/StreamPromptsPanel';
 import { StreamResourcesPanel } from '@/components/livestreams/StreamResourcesPanel';
 import { StreamRundownPanel } from '@/components/livestreams/StreamRundownPanel';
+import { getArtifactsForStream } from '@/lib/artifacts/registry';
 import {
   buildEpisodeDescription,
   buildVideoObjectJsonLd,
@@ -36,6 +38,7 @@ import {
 } from '@/lib/livestreams-ui';
 import { buildYouTubeThumbnailUrl } from '@/lib/livestreams-youtube';
 import { buildDefaultMetadata, toAbsoluteUrl } from '@/lib/site';
+import { buildCoHostAgentBrief } from '@/lib/talking-points-llms';
 
 export const revalidate = 60;
 
@@ -99,6 +102,9 @@ export async function generateMetadata({
   const pageTitle = `${streamTitle} - Talking Points`;
   const description = buildEpisodeDescription(visibleTopics);
   const pageUrl = toAbsoluteUrl(`/talking-points/${encodeURIComponent(slug)}`);
+  const llmsUrl = toAbsoluteUrl(
+    `/talking-points/${encodeURIComponent(slug)}/llms.txt`,
+  );
   const primaryTopic = visibleTopics[0];
   const imageUrl = archive?.videoId
     ? await buildYouTubeThumbnailUrl(archive.videoId)
@@ -112,7 +118,10 @@ export async function generateMetadata({
 
   return {
     ...defaults,
-    alternates: { canonical: pageUrl },
+    alternates: {
+      canonical: pageUrl,
+      types: { 'text/markdown': llmsUrl },
+    },
     description,
     openGraph: {
       ...defaults.openGraph,
@@ -158,13 +167,27 @@ export default async function PublicTalkingPointsPage({
     archive?.title,
   );
   const youtubeUrl = archive?.youtubeUrl ?? null;
+  const pageUrl = toAbsoluteUrl(`/talking-points/${encodeURIComponent(slug)}`);
+  const llmsUrl = toAbsoluteUrl(
+    `/talking-points/${encodeURIComponent(slug)}/llms.txt`,
+  );
+  const coHostBrief = buildCoHostAgentBrief({
+    artifacts: getArtifactsForStream(resolvedDate),
+    canonicalSlug: slug,
+    cards,
+    date: resolvedDate,
+    llmsUrl,
+    pageUrl,
+    title: streamTitle,
+    youtubeUrl,
+  });
   // Only past episodes are real uploads; an upcoming date has no video yet.
   const videoJsonLd =
     archive?.videoId && isPastDate(resolvedDate)
       ? buildVideoObjectJsonLd({
           description: buildEpisodeDescription(visibleTopics),
           name: streamTitle,
-          pageUrl: toAbsoluteUrl(`/talking-points/${encodeURIComponent(slug)}`),
+          pageUrl,
           thumbnailUrl: await buildYouTubeThumbnailUrl(archive.videoId),
           uploadDate: getEpisodeUploadDate(archive.videoId, resolvedDate),
           videoId: archive.videoId,
@@ -189,15 +212,21 @@ export default async function PublicTalkingPointsPage({
               Talking Points
             </h1>
           </div>
-          {youtubeUrl ? (
-            <a
-              className="rounded-lg bg-accent-red px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-text-primary"
-              href={youtubeUrl}
-              rel="noopener"
-            >
-              Watch on YouTube
-            </a>
-          ) : null}
+          <div className="flex flex-wrap items-center gap-2">
+            <CoHostAgentHeaderActions
+              llmsPath={coHostBrief.llmsPath}
+              prompt={coHostBrief.prompt}
+            />
+            {youtubeUrl ? (
+              <a
+                className="rounded-lg bg-accent-red px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-text-primary"
+                href={youtubeUrl}
+                rel="noopener"
+              >
+                Watch on YouTube
+              </a>
+            ) : null}
+          </div>
         </div>
         {archive?.videoId ? (
           <div className="aspect-video w-full overflow-hidden rounded-xl border border-surface-border bg-black">
@@ -214,7 +243,7 @@ export default async function PublicTalkingPointsPage({
         ) : null}
         <PublicTalkingPointsTabs
           artifacts={<StreamArtifactsPanel date={resolvedDate} slug={slug} />}
-          prompts={<StreamPromptsPanel cards={cards} />}
+          prompts={<StreamPromptsPanel brief={coHostBrief} cards={cards} />}
           ressources={<StreamResourcesPanel cards={cards} />}
           talkingPoints={<StreamRundownPanel cards={cards} />}
         />
