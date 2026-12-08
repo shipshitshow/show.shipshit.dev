@@ -32,7 +32,8 @@ thumbnail_prompt: null
 - NYT (7 Dec) reports the secret flaw is in elliptic-curve crypto (Anthropic Oct, OpenAI Nov); labs haven't confirmed.
 - RSA still not broken (Rob Joyce, FT); NIST backs FIPS 203/204/205, reviewing faster RSA/ECC phase-out.
 - **Debate:** private labs found flaws in public math, briefed US gov, hid details from founders. Responsible or unacceptable?
-- **Follow the money:** ANT +15.86% (30 Nov) · cyber stocks +13–14% (3 Dec) · Cloudflare moves 2029 → 2027.
+- **Follow the money:** ANT ~$125 ($1.55T cap, Nasdaq-100 on 21 Dec) · cyber stocks +13–14% (3 Dec) · Cloudflare moves 2029 → 2027.
+- **Market debate (Short):** buying ANT or cyber stocks? Can OpenAI catch up before its H1 2027 IPO ($1.25T target)?
 - **Host check:** what did we actually change this week?
 
 ## Segment 2 — Did AI Crash Bitcoin, or Is That a Cover Story?
@@ -45,7 +46,7 @@ thumbnail_prompt: null
 ## Segment 3 — What Actually Gets You Hacked This Month
 
 - **Hot take:** Q-day isn't hacking you—AI agents exploiting zero-days in **11 minutes** (MONAI Label, CISA KEV) are.
-- Deadlines drive spend, not a break: NSA 2027 · labs H1 2027 · US federal 2030–2035.
+- Deadlines drive spend, not a break: **1 Jan 2027** NSA CNSA 2.0 acquisitions · **17 Feb 2027** BIS AI hardware/remote-compute compliance (Nvidia oversight) · labs H1 2027 · US federal 2030–2035.
 - 5 steps this month: 10-year data audit · vendor PQC plan in writing · flip hybrid toggles · crypto-agility · contract questionnaires.
 - **Business debate:** fixed-price SMB post-quantum readiness check—real service or Cloudflare checkbox?
 

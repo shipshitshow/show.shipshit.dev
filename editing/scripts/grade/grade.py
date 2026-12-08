@@ -160,7 +160,22 @@ def find_bin(name: str) -> str:
     return shutil.which(name) or die(f"{name} not found (set ${name.upper()})")
 
 
-FFMPEG, FFPROBE = find_bin("ffmpeg"), find_bin("ffprobe")
+FFMPEG: str | None = None
+FFPROBE: str | None = None
+
+
+def _ffmpeg() -> str:
+    global FFMPEG
+    if not FFMPEG:
+        FFMPEG = find_bin("ffmpeg")
+    return FFMPEG
+
+
+def _ffprobe() -> str:
+    global FFPROBE
+    if not FFPROBE:
+        FFPROBE = find_bin("ffprobe")
+    return FFPROBE
 
 
 def run(cmd: list, **kw) -> subprocess.CompletedProcess:
@@ -171,7 +186,7 @@ def run(cmd: list, **kw) -> subprocess.CompletedProcess:
 
 
 def ffm(*args) -> subprocess.CompletedProcess:
-    return run([FFMPEG, "-hide_banner", "-nostdin", "-y", "-v", "error", *args])
+    return run([_ffmpeg(), "-hide_banner", "-nostdin", "-y", "-v", "error", *args])
 
 
 def stat_key(path: Path) -> list:
@@ -200,7 +215,7 @@ class Episode:
             die(f"source video not found: {self.source}")
 
     def probe(self, path: Path) -> dict:
-        s = json.loads(run([FFPROBE, "-v", "error", "-select_streams", "v:0", "-of", "json", "-show_entries",
+        s = json.loads(run([_ffprobe(), "-v", "error", "-select_streams", "v:0", "-of", "json", "-show_entries",
                             "stream=width,height,r_frame_rate,nb_frames", path]).stdout)["streams"][0]
         if (s["width"], s["height"]) != (W, H):
             die(f"{path.name} is {s['width']}x{s['height']}; the layout boxes are defined for {W}x{H}")
@@ -224,7 +239,7 @@ def scan(src: Path) -> np.ndarray:
     hw = ["-hwaccel", "videotoolbox"] if sys.platform == "darwin" else []
     size, feats, n, t0 = SCAN_W * SCAN_H, [], 0, time.time()
     with tempfile.TemporaryFile() as err:
-        p = subprocess.Popen([FFMPEG, "-hide_banner", "-nostdin", "-v", "error", *hw, "-i", str(src), "-an", "-vf",
+        p = subprocess.Popen([_ffmpeg(), "-hide_banner", "-nostdin", "-v", "error", *hw, "-i", str(src), "-an", "-vf",
                               f"scale={SCAN_W}:{SCAN_H}:flags=area,format=gray", "-fps_mode", "passthrough",
                               "-f", "rawvideo", "-"], stdout=subprocess.PIPE, stderr=err, bufsize=size * CHUNK)
         while True:
@@ -289,7 +304,7 @@ def cmd_layouts(ep: Episode, args) -> None:
 # ---------------------------------------------------------------- measure
 
 def grab(src: Path, t: float) -> np.ndarray:
-    p = subprocess.run([FFMPEG, "-hide_banner", "-nostdin", "-v", "error", "-ss", f"{t:.4f}", "-i", str(src),
+    p = subprocess.run([_ffmpeg(), "-hide_banner", "-nostdin", "-v", "error", "-ss", f"{t:.4f}", "-i", str(src),
                         "-frames:v", "1", "-vf", "scale=in_color_matrix=bt709:in_range=tv,format=rgb24",
                         "-f", "rawvideo", "-"], capture_output=True)
     if p.returncode or len(p.stdout) != W * H * 3:
@@ -405,7 +420,7 @@ def apply_look(frames: np.ndarray, look: dict) -> np.ndarray:
     n, h, w, _ = frames.shape
     vf = f"scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,{look_chain(look)}," \
          "scale=in_color_matrix=bt709:in_range=tv,format=rgb24"
-    p = subprocess.run([FFMPEG, "-hide_banner", "-nostdin", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+    p = subprocess.run([_ffmpeg(), "-hide_banner", "-nostdin", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                         "-s", f"{w}x{h}", "-i", "-", "-vf", vf, "-fps_mode", "passthrough", "-f", "rawvideo", "-"],
                        input=frames.tobytes(), capture_output=True)
     if p.returncode or len(p.stdout) != frames.size:
