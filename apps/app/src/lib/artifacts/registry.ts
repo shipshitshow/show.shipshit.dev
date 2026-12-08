@@ -61,6 +61,15 @@ export const ARTIFACTS: ArtifactEntry[] = [
     title: 'Model Showdown Tweets',
     updated: '2026-11-23',
   },
+  {
+    kind: 'tweets',
+    slug: 'encryption-tweets',
+    streams: ['2026-12-08'],
+    summary:
+      'The seven X posts that built "Did AI Just Break Encryption?", in the order they were posted: the NSA statement, the panic, the backdoor claim, the clearance rumour and the NYT elliptic-curve report, each with our read.',
+    title: 'AI vs Encryption Tweets',
+    updated: '2026-12-08',
+  },
 ];
 
 export function getArtifact(slug: string): ArtifactEntry | undefined {

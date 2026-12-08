@@ -27,6 +27,31 @@ thumbnail_prompt: null
 4. [CNBC: NSA post-quantum warning, 2 Dec](https://www.cnbc.com/2026/12/02/nsa-post-quantum-cryptography-ai-risk.html)
 5. [TechCrunch: not an immediate threat, 5 Dec](https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/)
 
+## The Story So Far — 7 Posts (on screen: Artifacts → AI vs Encryption Tweets)
+
+1. **2 Dec · @DzambhalaHODL:** NSA, CISA and ONCD say AI advances are "not an immediate and widespread threat". The same statement tells national security systems to accelerate post-quantum migration.
+2. **3 Dec · @annamacmillan:** the same statement, retold as "what are they REALLY hiding?!".
+3. **6 Dec · @RepThomasMassie:** links Reuters (NSA weighing limits on AI crypto work) and says it's about government backdoors. That's his opinion; he shows no evidence.
+4. **7 Dec · @WatcherGuru:** 14 minutes later, Massie's opinion becomes a "JUST IN" headline.
+5. **7 Dec · @Kalshi:** the NSA "considers" requiring a clearance for AI encryption researchers. Per Reuters it's under consideration, not a rule.
+6. **8 Dec · @Cointelegraph:** the NYT reports the weakness is in elliptic-curve crypto. The labs confirmed flaws on 5 Dec but haven't named ECC.
+7. **8 Dec · @kimmonismus:** per the NYT, Anthropic found it in October and OpenAI replicated it in November. It hits a weaker ECC variant and needs no quantum computer. The fear is old stolen data.
+
+**Still running (8 Dec):**
+- Reuters, the NYT and Axios report the labs paused this research at the government's request ([CoinDesk, 7 Dec](https://www.coindesk.com/tech/2026/12/07/google-openai-and-anthropic-reportedly-froze-ai-encryption-research-at-the-nsa-s-request)).
+- The NSA reportedly wants a first look at any code-breaking finding ([Gizmodo](https://gizmodo.com/the-nsa-reportedly-wants-a-first-look-at-any-encryption-flaws-ai-finds-2000849717)).
+- Which curves are affected is still argued: Filippo Valsorda suspects the 256-bit curves, while Rob Joyce says ECC is "still solid" ([Gizmodo](https://gizmodo.com/here-are-the-best-guesses-about-the-undisclosed-encryption-flaws-found-by-anthropic-and-openai-2000849470)).
+
+## Vincent vs Mitchell — Questions
+
+- **Vincent → Mitchell:** the NSA says "no immediate threat" and "accelerate now" in the same breath. Which half should a founder act on?
+- **Mitchell → Vincent:** two private labs found a flaw in public math and told only the government. Responsible disclosure, or a problem?
+- **Vincent → Mitchell:** should a security clearance ever be needed to do crypto research with AI? Who would even enforce it?
+- **Mitchell → Vincent:** Massie says backdoors. Watcher Guru made it news in 14 minutes. How do you spot a take dressed up as a headline?
+- **Both:** if the NYT is right that it's a weaker ECC variant, what's actually exposed: your TLS, your wallet, or data stolen years ago?
+- **Both:** the labs paused this research at the government's request. Good call, or does it just hand the lead to someone who won't pause?
+- **Chat poll:** panic, prudence or PR?
+
 ## Segment 1 — What Broke vs. Who's Selling Panic
 
 - Three separate events: Anthropic lattice papers (30 Nov) · NSA advisory (1–2 Dec) · secret 5 Dec flaws.

@@ -6,6 +6,7 @@ import {
   TRACK_LABELS,
   TWEET_DECK,
 } from '@/lib/artifacts/agent-security-2026-10';
+import { ENCRYPTION_TWEET_DECK } from '@/lib/artifacts/encryption-2026-12';
 import { MODEL_SHOWDOWN_TWEET_DECK } from '@/lib/artifacts/model-showdown-2026-11';
 import {
   ARTIFACTS,
@@ -40,6 +41,7 @@ describe('artifacts registry', () => {
     expect(ARTIFACTS.map(({ slug }) => slug).sort()).toEqual([
       'agent-security-timeline',
       'agent-security-tweets',
+      'encryption-tweets',
       'model-showdown-tweets',
       'timeline-dead-tweets',
       'vibe-editing-tweets',
@@ -131,6 +133,24 @@ describe('model showdown tweet deck', () => {
     expect(ids.length).toBe(6);
     expect(new Set(ids).size).toBe(ids.length);
     for (const entry of MODEL_SHOWDOWN_TWEET_DECK) {
+      expect(entry.id).toMatch(/^\d+$/);
+      expect(entry.url).toBe(
+        `https://x.com/${entry.handle}/status/${entry.id}`,
+      );
+      expect(entry.note.length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('encryption tweet deck', () => {
+  test('entries are unique X status links in posting order', () => {
+    const ids = ENCRYPTION_TWEET_DECK.map(({ id }) => id);
+    expect(ids.length).toBe(7);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect([...ids].sort((a, b) => (BigInt(a) < BigInt(b) ? -1 : 1))).toEqual(
+      ids,
+    );
+    for (const entry of ENCRYPTION_TWEET_DECK) {
       expect(entry.id).toMatch(/^\d+$/);
       expect(entry.url).toBe(
         `https://x.com/${entry.handle}/status/${entry.id}`,
