@@ -15,7 +15,7 @@ Rejected on the card: "Encryption: Is This the End?", "The End of Encryption?", 
 ## Description (YouTube and LinkedIn are the same text)
 
 ```
-The NSA urged a faster move to post-quantum encryption, and Bitcoin has fallen about 50% since November.
+The NSA urged a faster move to post-quantum encryption, and Bitcoin has fallen about 40% since November.
 
 Did AI just break encryption?
 
@@ -26,7 +26,7 @@ Bring your questions to the chat.
 #AI #Encryption #Cybersecurity
 ```
 
-Format: vault `production/publishing.md` (hook line, one question, "We're discussing...", chat line, three hashtags). The Bitcoin figure is CNBC, 6 Dec; re-check it on the morning.
+Format: vault `production/publishing.md` (hook line, one question, "We're discussing...", chat line, three hashtags). The Bitcoin figure is Coinbase on 8 Dec (about $47,500 against a 4 Nov close of about $80,400); re-check it before going live.
 
 ## Before going live
 

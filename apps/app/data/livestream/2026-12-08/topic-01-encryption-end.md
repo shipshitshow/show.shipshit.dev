@@ -42,7 +42,7 @@ thumbnail_prompt: null
 
 ## Segment 3 — Crypto and markets
 
-- Bitcoin about 50% off its November level.
+- Bitcoin about 40% off its November level on 8 Dec (about 50% at the 5 Dec low).
 - ETF outflows and liquidations.
 - Security stocks up 13% to 14% on 3 Dec.
 - Story or flows?
