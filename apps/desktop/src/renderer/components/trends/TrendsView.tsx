@@ -26,8 +26,10 @@ function todayLocalDate(): string {
 }
 
 const SOURCE_STATUS_LABELS: Record<TrendSource, string> = {
+  github: 'GitHub',
   hackernews: 'Hacker News',
   reddit: 'Reddit',
+  watchlist: 'Watchlist',
   x: 'X',
   youtube: 'YouTube',
 };
@@ -69,13 +71,15 @@ export function TrendsView() {
   const counts = useMemo(() => {
     const nextCounts: Record<FilterValue, number> = {
       all: items.length,
+      github: 0,
       hackernews: 0,
       reddit: 0,
+      watchlist: 0,
+      x: 0,
       youtube: 0,
     };
 
     for (const item of items) {
-      if (item.source === 'x') continue;
       nextCounts[item.source]++;
     }
 

@@ -64,6 +64,8 @@ interface YouTubeVideoMetrics {
 
 const ASSET_LABELS: Record<DistributionAssetType, string> = {
   flagship_video: 'Flagship video',
+  instagram_reel: 'Instagram Reel',
+  linkedin_article: 'LinkedIn article',
   linkedin_post: 'LinkedIn post',
   livestream: 'Livestream',
   playbook: 'Playbook',

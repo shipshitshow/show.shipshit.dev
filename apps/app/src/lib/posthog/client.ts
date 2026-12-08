@@ -62,7 +62,7 @@ function buildClicksQuery(campaign: string): string {
 FROM events
 WHERE event = '$pageview'
   AND properties.utm_campaign = '${campaign}'
-  AND properties.utm_source IN ('linkedin', 'x')
+  AND properties.utm_source IN ('linkedin', 'x', 'instagram', 'youtube')
   AND timestamp >= now() - INTERVAL ${CLICK_LOOKBACK_DAYS} DAY
 GROUP BY utm_source`;
 }
@@ -88,9 +88,17 @@ export function mapCampaignClickRows(results: unknown): UtmClickCounts {
     const clicks = toClickCount(row[1]);
     if (row[0] === 'linkedin') counts.linkedin += clicks;
     else if (row[0] === 'x') counts.x += clicks;
+    else if (row[0] === 'instagram')
+      counts.instagram = (counts.instagram ?? 0) + clicks;
+    else if (row[0] === 'youtube')
+      counts.youtube = (counts.youtube ?? 0) + clicks;
   }
 
-  counts.total = counts.linkedin + counts.x;
+  counts.total =
+    counts.linkedin +
+    counts.x +
+    (counts.instagram ?? 0) +
+    (counts.youtube ?? 0);
   return counts;
 }
 

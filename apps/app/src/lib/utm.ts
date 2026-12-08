@@ -17,7 +17,7 @@ import { UTM_MEDIUM } from '@shipshitshow/types';
  * shape is validated rather than trusted. Only lowercase alphanumerics and
  * single dashes survive `buildEpisodeCampaign`, which leaves nothing to escape.
  */
-const CAMPAIGN_PATTERN = /^ep-(\d{1,4})-([a-z0-9]+(?:-[a-z0-9]+)*)$/;
+const CAMPAIGN_PATTERN = /^ep-(\d{1,6})-([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 
 /** `- Episode number: **#24**` in the topic's Livestream Notes section. */
 const EPISODE_NUMBER_PATTERN =
@@ -45,7 +45,7 @@ export function buildEpisodeCampaign(
     episodeNumber === null ||
     !Number.isInteger(episodeNumber) ||
     episodeNumber <= 0 ||
-    episodeNumber > 9999
+    episodeNumber > 999999
   ) {
     return null;
   }
@@ -55,6 +55,20 @@ export function buildEpisodeCampaign(
 
   const campaign = `ep-${episodeNumber}-${normalized}`;
   return CAMPAIGN_PATTERN.test(campaign) ? campaign : null;
+}
+
+/**
+ * Date-based campaign fallback (`ep-261124-model-showdown`) used when an
+ * episode has no numeric `#NN` identifier in its prep notes.
+ */
+export function buildDateEpisodeCampaign(
+  date: string,
+  slug: string,
+): string | null {
+  const match = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return null;
+  const code = Number(`${match[1].slice(2)}${match[2]}${match[3]}`);
+  return buildEpisodeCampaign(code, slug);
 }
 
 export function parseEpisodeCampaign(campaign: string): EpisodeCampaign | null {

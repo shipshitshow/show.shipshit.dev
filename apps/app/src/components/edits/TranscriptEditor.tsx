@@ -18,16 +18,21 @@ import {
 import { FilterSelect } from '@/components/FilterSelect';
 import { fetchJson } from '@/lib/fetch-json';
 import {
+  buildClipFromWordIds,
   buildCuts,
   CUT_CATEGORIES,
   CUT_CATEGORY_ORDER,
   type CutCategory,
+  clipsToShortsExport,
   cutStats,
+  type EditClip,
   type EditCuts,
   type EditSession,
   type EditWord,
   formatClock,
   rangesFromCuts,
+  SHORT_MAX_CLIP_SECONDS,
+  SHORT_MIN_SECONDS,
   sectionsOf,
   sortedByTime,
   stutterAndLikeIds,
@@ -56,6 +61,12 @@ type LikeMode = 'filler' | 'all';
 const LIKE_OPTIONS = [
   { label: 'Filler “like” only', value: 'filler' },
   { label: 'Every “like”', value: 'all' },
+] as const;
+
+type HighlightMode = 'cut' | 'short';
+const HIGHLIGHT_OPTIONS = [
+  { label: 'Highlight to cut', value: 'cut' },
+  { label: 'Highlight to pick Short', value: 'short' },
 ] as const;
 
 type SaveState =
@@ -127,6 +138,7 @@ export function TranscriptEditor({ id }: { id: string }) {
     );
   return (
     <Editor
+      initialClips={query.data.cuts?.clips ?? []}
       initialCuts={query.data.cuts?.idx ?? null}
       key={query.data.session.id}
       session={query.data.session}
@@ -136,10 +148,12 @@ export function TranscriptEditor({ id }: { id: string }) {
 }
 
 function Editor({
+  initialClips,
   initialCuts,
   session,
   writable,
 }: {
+  initialClips: EditClip[];
   initialCuts: number[] | null;
   session: EditSession;
   writable: boolean;
@@ -150,6 +164,8 @@ function Editor({
   const [cut, setCut] = useState<ReadonlySet<number>>(
     () => new Set(initialCuts ?? suggestedCuts(words)),
   );
+  const [clips, setClips] = useState<EditClip[]>(initialClips);
+  const [highlightMode, setHighlightMode] = useState<HighlightMode>('cut');
   const [history, setHistory] = useState<ReadonlySet<number>[]>([]);
   const [clean, setClean] = useState(false);
   const [likeMode, setLikeMode] = useState<LikeMode>('filler');
@@ -159,10 +175,12 @@ function Editor({
   );
   const [copyText, setCopyText] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [clipsCopied, setClipsCopied] = useState(false);
   const [playing, setPlaying] = useState<number | null>(null);
 
   const docRef = useRef<HTMLDivElement>(null);
   const latest = useRef(cut);
+  const latestClips = useRef(clips);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inflight = useRef(false);
   const again = useRef(false);
@@ -176,7 +194,10 @@ function Editor({
     }
     inflight.current = true;
     try {
-      await putCuts(session.id, buildCuts(words, latest.current));
+      await putCuts(
+        session.id,
+        buildCuts(words, latest.current, new Date(), latestClips.current),
+      );
       setSave({ kind: 'saved' });
     } catch (error) {
       setSave({
@@ -208,10 +229,7 @@ function Editor({
     [sendCuts],
   );
 
-  function commit(next: ReadonlySet<number>, remember = true) {
-    if (remember) setHistory((past) => [...past.slice(-99), cut]);
-    setCut(next);
-    latest.current = next;
+  function scheduleSave() {
     if (!writable) return;
     setSave({ kind: 'saving' });
     if (timer.current) clearTimeout(timer.current);
@@ -219,6 +237,19 @@ function Editor({
       timer.current = null;
       void sendCuts();
     }, 600);
+  }
+
+  function commit(next: ReadonlySet<number>, remember = true) {
+    if (remember) setHistory((past) => [...past.slice(-99), cut]);
+    setCut(next);
+    latest.current = next;
+    scheduleSave();
+  }
+
+  function commitClips(next: EditClip[]) {
+    setClips(next);
+    latestClips.current = next;
+    scheduleSave();
   }
 
   function apply(ids: readonly number[], toCut: boolean) {
@@ -233,9 +264,18 @@ function Editor({
     if (changed) commit(next);
   }
 
-  function applySelection(mode: 'cut' | 'keep' | 'toggle') {
+  function applySelection(mode: 'cut' | 'keep' | 'toggle' | 'short') {
     const ids = selectedWordIds(docRef.current);
     if (ids.length === 0) return;
+    if (mode === 'short') {
+      const clip = buildClipFromWordIds(words, ids, cut);
+      if (clip) {
+        commitClips([...clips.filter((c) => c.id !== clip.id), clip]);
+      }
+      window.getSelection()?.removeAllRanges();
+      lastApplied.current = Date.now();
+      return;
+    }
     const toCut =
       mode === 'toggle'
         ? !ids.every((wordId) => cut.has(wordId))
@@ -303,11 +343,26 @@ function Editor({
   );
 
   async function copyCuts() {
-    const text = JSON.stringify(buildCuts(words, cut), null, 1);
+    const text = JSON.stringify(
+      buildCuts(words, cut, new Date(), clips),
+      null,
+      1,
+    );
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
+    } catch {
+      setCopyText(text);
+    }
+  }
+
+  async function copyShortsJson() {
+    const text = JSON.stringify(clipsToShortsExport(clips), null, 2);
+    try {
+      await navigator.clipboard.writeText(text);
+      setClipsCopied(true);
+      setTimeout(() => setClipsCopied(false), 1600);
     } catch {
       setCopyText(text);
     }
@@ -457,6 +512,13 @@ function Editor({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <FilterSelect
+                className="min-w-44"
+                label="Highlight mode"
+                onChange={(mode: HighlightMode) => setHighlightMode(mode)}
+                options={HIGHLIGHT_OPTIONS}
+                value={highlightMode}
+              />
               <Button disabled={history.length === 0} onClick={undo}>
                 Undo
               </Button>
@@ -470,6 +532,13 @@ function Editor({
                 Reset to suggestions
               </Button>
               <span className="flex-1" />
+              {clips.length > 0 && (
+                <Button onClick={copyShortsJson} variant="default">
+                  {clipsCopied
+                    ? 'Copied shorts.json'
+                    : `Copy Shorts (${clips.length})`}
+                </Button>
+              )}
               <Button onClick={copyCuts} variant="accent">
                 {copied ? 'Copied' : 'Copy cuts'}
               </Button>
@@ -494,6 +563,66 @@ function Editor({
             </div>
           </div>
 
+          {clips.length > 0 ? (
+            <details className="rounded-xl border border-surface-border bg-surface-card">
+              <summary className="cursor-pointer px-4 py-2.5 text-xs font-medium text-text-secondary">
+                Picked Shorts ({clips.length}) — vault target{' '}
+                {SHORT_MIN_SECONDS}–{SHORT_MAX_CLIP_SECONDS}s
+              </summary>
+              <ul className="divide-y divide-surface-border border-t border-surface-border px-4">
+                {clips.map((clip) => {
+                  const inRange =
+                    clip.durationSeconds >= SHORT_MIN_SECONDS &&
+                    clip.durationSeconds <= SHORT_MAX_CLIP_SECONDS;
+                  return (
+                    <li
+                      key={clip.id}
+                      className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="font-medium text-text-primary truncate">
+                          {clip.title}
+                        </p>
+                        <p className="font-mono text-[11px] text-text-muted">
+                          {formatClock(clip.start)} – {formatClock(clip.end)} ·{' '}
+                          <span
+                            className={
+                              inRange ? 'text-green-400' : 'text-amber-400'
+                            }
+                          >
+                            {clip.durationSeconds}s
+                          </span>
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        {session.videoUrl && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() =>
+                              playerRef.current?.playFrom(clip.start)
+                            }
+                          >
+                            Play
+                          </Button>
+                        )}
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() =>
+                            commitClips(clips.filter((c) => c.id !== clip.id))
+                          }
+                        >
+                          Remove
+                        </Button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </details>
+          ) : null}
+
           {copyText ? (
             <textarea
               aria-label="Cuts to copy"
@@ -515,7 +644,8 @@ function Editor({
               apply([wordId], !cut.has(wordId));
             }}
             onMouseUp={() => {
-              if (pointer === 'mouse') applySelection('toggle');
+              if (pointer === 'mouse')
+                applySelection(highlightMode === 'short' ? 'short' : 'toggle');
             }}
             onPointerDown={(event) => setPointer(event.pointerType || 'mouse')}
             ref={docRef}
@@ -530,6 +660,7 @@ function Editor({
           <Button onClick={() => applySelection('cut')} variant="accent">
             Cut selection
           </Button>
+          <Button onClick={() => applySelection('short')}>Save as Short</Button>
           <Button onClick={() => applySelection('keep')}>Restore</Button>
         </div>
       ) : null}

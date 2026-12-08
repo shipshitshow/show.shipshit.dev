@@ -20,6 +20,7 @@ export interface VideoStats {
   ctr: number;
   watch_time_minutes: number;
   avg_view_duration_seconds: number;
+  subscribers_gained?: number;
   channel_id?: string;
   channel_label?: string; // "main" | "clips"
   platform?: PerformancePlatform;
@@ -41,22 +42,42 @@ export interface DailyMetric {
   views: number;
   watch_time_minutes: number;
   subscribers_gained: number;
+  subscribers_lost?: number;
   avg_view_duration_seconds: number;
   avg_view_percentage: number;
   likes: number;
 }
+
+export interface TrafficSourceMetric {
+  source: string;
+  views: number;
+  watch_time_minutes: number;
+}
+
+export interface PeriodTotals {
+  views: number;
+  watch_time_minutes: number;
+  subscribers_gained: number;
+  subscribers_lost: number;
+  avg_view_percentage: number;
+}
+
 export interface MultiChannelReport {
   channels: ChannelStats[];
   videos: VideoStats[];
   social_videos: VideoStats[];
   social_status: SocialPlatformStatus[];
   daily_metrics: DailyMetric[];
+  traffic_sources?: TrafficSourceMetric[];
+  previous_period?: PeriodTotals;
   per_channel: Record<
     string,
     {
       channel: ChannelStats;
       videos: VideoStats[];
       daily_metrics: DailyMetric[];
+      traffic_sources?: TrafficSourceMetric[];
+      previous_period?: PeriodTotals;
     }
   >;
   /**

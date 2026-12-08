@@ -3,7 +3,8 @@ import { slugify } from './items';
 import { TREND_SOURCE_LABELS } from './source-labels';
 
 function getTrendMetricLabel(item: TrendItem): string {
-  if (item.source === 'youtube') return 'views';
+  if (item.source === 'youtube' || item.source === 'watchlist') return 'views';
+  if (item.source === 'github') return 'stars';
   return 'points';
 }
 

@@ -140,15 +140,17 @@ export async function fetchYouTubeTrending({
   const auth = { accessToken, apiKey };
   const searchResults = await Promise.allSettled(
     AI_TREND_QUERIES.map((query) =>
-      searchVideoIds(auth, query, maxResultsPerQuery, 'date', regionCode),
+      searchVideoIds(auth, query, maxResultsPerQuery, 'viewCount', regionCode),
     ),
   );
 
   const videoIds: string[] = [];
   const seen = new Set<string>();
+  let succeeded = 0;
 
   for (const result of searchResults) {
     if (result.status !== 'fulfilled') continue;
+    succeeded++;
 
     for (const videoId of result.value) {
       if (seen.has(videoId)) continue;
@@ -157,7 +159,11 @@ export async function fetchYouTubeTrending({
     }
   }
 
-  return fetchVideoDetails(auth, videoIds.slice(0, 15));
+  if (succeeded === 0) {
+    throw new Error('YouTube trend search failed for every query');
+  }
+
+  return fetchVideoDetails(auth, videoIds.slice(0, 20));
 }
 
 export async function searchYouTube(

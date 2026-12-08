@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { StreamRundownPanel } from '@/components/livestreams/StreamRundownPanel';
+import { readEpisodeProduction } from '@/lib/episode-production-store';
 import {
   isDateSlug,
   isYouTubeVideoId,
@@ -25,6 +26,7 @@ import {
 } from '@/lib/livestreams-ui';
 import { buildYouTubeThumbnailUrl } from '@/lib/livestreams-youtube';
 import { buildDefaultMetadata, toAbsoluteUrl } from '@/lib/site';
+import { isStorageWritable } from '@/lib/storage-capability-server';
 
 async function resolveDate(slug: string): Promise<string> {
   if (isDateSlug(slug)) return slug;
@@ -134,7 +136,17 @@ export default async function TalkingPointsPage({
   const topics = await getTopicsForArchive(archive, resolvedDate);
   const visibleTopics = sortTopics(getVisibleTopics(topics, resolvedDate));
   const effectiveStatus = getEffectiveStatus(resolvedDate);
-  const cards = await buildCards(visibleTopics, effectiveStatus);
+  const [cards, production] = await Promise.all([
+    buildCards(visibleTopics, effectiveStatus),
+    readEpisodeProduction(resolvedDate),
+  ]);
 
-  return <StreamRundownPanel cards={cards} />;
+  return (
+    <StreamRundownPanel
+      cards={cards}
+      initialMarkers={production.markers}
+      isWritable={isStorageWritable()}
+      slug={slug}
+    />
+  );
 }

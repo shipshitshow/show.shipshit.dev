@@ -1,20 +1,22 @@
 import type { TrendSource } from '@shipshitshow/types';
 import { Button } from '@shipshitshow/ui';
 
-type FeedSource = Exclude<TrendSource, 'x'>;
-type FilterValue = 'all' | FeedSource;
+type FilterValue = 'all' | TrendSource;
 
 const FILTERS: { value: FilterValue; label: string }[] = [
   { label: 'All', value: 'all' },
+  { label: 'Watchlist', value: 'watchlist' },
   { label: 'HN', value: 'hackernews' },
   { label: 'Reddit', value: 'reddit' },
+  { label: 'GitHub', value: 'github' },
   { label: 'YouTube', value: 'youtube' },
+  { label: 'X', value: 'x' },
 ];
 
 interface TrendFiltersProps {
   active: FilterValue;
   onChange: (value: FilterValue) => void;
-  counts: Record<FilterValue, number>;
+  counts: Partial<Record<FilterValue, number>>;
 }
 
 export function TrendFilters({ active, onChange, counts }: TrendFiltersProps) {

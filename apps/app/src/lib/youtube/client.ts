@@ -3,12 +3,12 @@ import type {
   ChannelStats,
   DailyMetric,
   ErrorResponse,
+  TrafficSourceMetric,
   VideoStats,
 } from '@shipshitshow/types';
 import type {
   YouTubeAnalyticsResponse,
   YouTubeChannelItem,
-  YouTubeSearchItem,
   YouTubeVideoItem,
 } from '@/lib/youtube/types';
 import { cachedFetch, TTL } from './cache';
@@ -19,10 +19,6 @@ const ANALYTICS_API = 'https://youtubeanalytics.googleapis.com/v2/reports';
 
 /** The Data API `videos.list` endpoint accepts at most 50 IDs per request. */
 const MAX_VIDEO_IDS_PER_REQUEST = 50;
-
-function isDefined<T>(value: T | null | undefined): value is T {
-  return value !== null && value !== undefined;
-}
 
 /**
  * Cache-key part for a set of video ids: the same ids in any order give the
@@ -52,10 +48,13 @@ async function fetchVideoItems(
   return res.items ?? [];
 }
 
+/** YouTube accepts Shorts up to three minutes long (matches content-library.ts). */
+const SHORT_MAX_SECONDS = 180;
+
 function toVideoStats(item: YouTubeVideoItem, channelId: string): VideoStats {
   const durationSec = parseDuration(item.contentDetails?.duration);
   const isLive = !!item.liveStreamingDetails;
-  const isShort = durationSec > 0 && durationSec <= 60;
+  const isShort = durationSec > 0 && durationSec <= SHORT_MAX_SECONDS;
   const videoType = isLive ? 'livestream' : isShort ? 'short' : 'video';
   const thumbnail =
     item.snippet?.thumbnails?.medium?.url ??
@@ -102,25 +101,44 @@ export async function fetchChannelStats(
 export async function fetchChannelVideos(
   token: string,
   channelId: string,
-  maxResults = 50,
+  maxResults = 100,
 ): Promise<VideoStats[]> {
+  const playlistId = uploadsPlaylistId(channelId);
+  if (!playlistId) return [];
+
   return cachedFetch(
     `videos:${channelId}:${maxResults}`,
     TTL.VIDEO_LIST,
     async () => {
-      const searchUrl = `${DATA_API}/search?part=snippet&channelId=${channelId}&type=video&order=date&maxResults=${maxResults}`;
-      const searchRes = await ytFetch<{ items?: YouTubeSearchItem[] }>(
-        searchUrl,
-        token,
+      const videoIds: string[] = [];
+      let pageToken: string | undefined;
+      while (videoIds.length < maxResults) {
+        const params = new URLSearchParams({
+          maxResults: String(Math.min(50, maxResults - videoIds.length)),
+          part: 'contentDetails',
+          playlistId,
+        });
+        if (pageToken) params.set('pageToken', pageToken);
+        const page = await ytFetch<{
+          items?: Array<{ contentDetails?: { videoId?: string } }>;
+          nextPageToken?: string;
+        }>(`${DATA_API}/playlistItems?${params}`, token);
+        for (const item of page.items ?? []) {
+          const id = item.contentDetails?.videoId;
+          if (id) videoIds.push(id);
+        }
+        pageToken = page.nextPageToken;
+        if (!pageToken) break;
+      }
+
+      if (!videoIds.length) return [];
+
+      const batches = await Promise.all(
+        chunk(videoIds.slice(0, maxResults), MAX_VIDEO_IDS_PER_REQUEST).map(
+          (ids) => fetchVideoItems(token, ids),
+        ),
       );
-      const videoIds = searchRes.items
-        ?.map((item) => item.id?.videoId)
-        .filter(isDefined);
-
-      if (!videoIds?.length) return [];
-
-      const items = await fetchVideoItems(token, videoIds);
-      return items.map((item) => toVideoStats(item, channelId));
+      return batches.flat().map((item) => toVideoStats(item, channelId));
     },
   );
 }
@@ -234,7 +252,7 @@ export async function fetchDailyMetrics(
       endDate,
       ids: `channel==${channelId}`,
       metrics:
-        'views,estimatedMinutesWatched,subscribersGained,averageViewDuration,averageViewPercentage,likes',
+        'views,estimatedMinutesWatched,subscribersGained,subscribersLost,averageViewDuration,averageViewPercentage,likes',
       sort: 'day',
       startDate,
     });
@@ -246,13 +264,46 @@ export async function fetchDailyMetrics(
 
     return (res.rows ?? []).map(
       (row): DailyMetric => ({
-        avg_view_duration_seconds: Number(row[4]),
-        avg_view_percentage: Number(row[5]),
+        avg_view_duration_seconds: Number(row[5]),
+        avg_view_percentage: Number(row[6]),
         day: String(row[0] ?? ''),
-        likes: Number(row[6]),
+        likes: Number(row[7]),
         subscribers_gained: Number(row[3]),
+        subscribers_lost: Number(row[4]),
         views: Number(row[1]),
         watch_time_minutes: Number(row[2]),
+      }),
+    );
+  });
+}
+
+export async function fetchTrafficSources(
+  token: string,
+  channelId: string,
+  startDate: string,
+  endDate: string,
+): Promise<TrafficSourceMetric[]> {
+  const cacheKey = `traffic:${channelId}:${startDate}:${endDate}`;
+  return cachedFetch(cacheKey, TTL.DAILY_METRICS, async () => {
+    const params = new URLSearchParams({
+      dimensions: 'insightTrafficSourceType',
+      endDate,
+      ids: `channel==${channelId}`,
+      metrics: 'views,estimatedMinutesWatched',
+      sort: '-views',
+      startDate,
+    });
+
+    const res = await ytFetch<YouTubeAnalyticsResponse>(
+      `${ANALYTICS_API}?${params}`,
+      token,
+    );
+
+    return (res.rows ?? []).map(
+      (row): TrafficSourceMetric => ({
+        source: String(row[0] ?? 'UNKNOWN'),
+        views: Number(row[1] ?? 0),
+        watch_time_minutes: Number(row[2] ?? 0),
       }),
     );
   });
@@ -264,17 +315,20 @@ export async function fetchVideoAnalytics(
   videoIds: string[],
   startDate: string,
   endDate: string,
-): Promise<Map<string, { watch_time_minutes: number }>> {
+): Promise<
+  Map<string, { subscribers_gained: number; watch_time_minutes: number }>
+> {
   if (!videoIds.length) return new Map();
 
-  const cacheKey = `vidanalytics:${channelId}:${startDate}:${endDate}:${videoIdsKey(videoIds)}`;
+  const cacheKey = `vidanalytics2:${channelId}:${startDate}:${endDate}:${videoIdsKey(videoIds)}`;
   const rows = await cachedFetch(cacheKey, TTL.VIDEO_ANALYTICS, async () => {
     const params = new URLSearchParams({
       dimensions: 'video',
       endDate,
       filters: `video==${videoIds.join(',')}`,
       ids: `channel==${channelId}`,
-      metrics: 'views,estimatedMinutesWatched,likes,shares,averageViewDuration',
+      metrics:
+        'views,estimatedMinutesWatched,likes,shares,averageViewDuration,subscribersGained',
       sort: '-views',
       startDate,
     });
@@ -286,10 +340,14 @@ export async function fetchVideoAnalytics(
     return res.rows ?? [];
   });
 
-  const map = new Map<string, { watch_time_minutes: number }>();
+  const map = new Map<
+    string,
+    { subscribers_gained: number; watch_time_minutes: number }
+  >();
   for (const row of rows) {
     map.set(String(row[0] ?? ''), {
-      watch_time_minutes: Number(row[2]),
+      subscribers_gained: Number(row[6] ?? 0),
+      watch_time_minutes: Number(row[2] ?? 0),
     });
   }
   return map;

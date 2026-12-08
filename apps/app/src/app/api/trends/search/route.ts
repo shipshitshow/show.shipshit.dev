@@ -1,7 +1,8 @@
 import { buildTrendsSearchResponse } from '@shipshitshow/talking-points';
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 import { requireProducer } from '@/lib/producer-auth';
 import {
+  searchAppGitHub,
   searchAppHN,
   searchAppReddit,
   searchAppX,
@@ -17,12 +18,27 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Missing q parameter' }, { status: 400 });
   }
 
-  const response = await buildTrendsSearchResponse(query, [
-    () => searchAppHN(query),
-    () => searchAppReddit(query),
-    () => searchAppYouTube(query),
-    () => searchAppX(query),
-  ]);
+  const source = req.nextUrl.searchParams.get('source');
+  const searchers =
+    source === 'x'
+      ? [() => searchAppX(query)]
+      : source === 'github'
+        ? [() => searchAppGitHub(query)]
+        : source === 'hackernews'
+          ? [() => searchAppHN(query)]
+          : source === 'reddit'
+            ? [() => searchAppReddit(query)]
+            : source === 'youtube'
+              ? [() => searchAppYouTube(query)]
+              : [
+                  () => searchAppHN(query),
+                  () => searchAppReddit(query),
+                  () => searchAppGitHub(query),
+                  () => searchAppYouTube(query),
+                  () => searchAppX(query),
+                ];
+
+  const response = await buildTrendsSearchResponse(query, searchers);
 
   return NextResponse.json(response);
 }

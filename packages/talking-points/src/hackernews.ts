@@ -1,8 +1,11 @@
 import type { TrendItem } from '@shipshitshow/types';
+import { dedupeTrendItems } from './items';
 import { toPlainTextSummary } from './summary';
 
 const HN_FRONT_PAGE =
   'https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=30';
+const HN_SHOW_HN =
+  'https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&numericFilters=points>15&hitsPerPage=20';
 const HN_SEARCH = 'https://hn.algolia.com/api/v1/search';
 
 interface HNHit {
@@ -31,11 +34,26 @@ function toTrendItem(hit: HNHit): TrendItem {
 }
 
 export async function fetchHNTrending(): Promise<TrendItem[]> {
-  const res = await fetch(HN_FRONT_PAGE);
-  if (!res.ok) throw new Error(`HN API error: ${res.status}`);
+  const results = await Promise.allSettled([
+    fetch(HN_FRONT_PAGE),
+    fetch(HN_SHOW_HN),
+  ]);
 
-  const data = await res.json();
-  return (data.hits as HNHit[]).map(toTrendItem);
+  const items: TrendItem[] = [];
+  let succeeded = 0;
+
+  for (const result of results) {
+    if (result.status !== 'fulfilled' || !result.value.ok) continue;
+    succeeded++;
+    const data = await result.value.json();
+    items.push(...((data.hits as HNHit[]) ?? []).map(toTrendItem));
+  }
+
+  if (succeeded === 0) {
+    throw new Error('HN API error: all feeds failed');
+  }
+
+  return dedupeTrendItems(items);
 }
 
 export async function searchHN(query: string): Promise<TrendItem[]> {

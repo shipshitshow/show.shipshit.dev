@@ -1,23 +1,15 @@
-import { buildTrendsResponse } from '@shipshitshow/talking-points';
-import { NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 import { requireProducer } from '@/lib/producer-auth';
-import {
-  fetchAppHNTrending,
-  fetchAppRedditTrending,
-  fetchAppXTrending,
-  fetchAppYouTubeTrending,
-} from '@/lib/talking-points-sources';
+import { loadTrendRadar } from '@/lib/trend-radar';
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   const producer = await requireProducer();
   if (!producer.ok) return producer.response;
 
-  const response = await buildTrendsResponse([
-    ['hackernews', fetchAppHNTrending],
-    ['reddit', fetchAppRedditTrending],
-    ['youtube', fetchAppYouTubeTrending],
-    ['x', fetchAppXTrending],
-  ] as const);
+  const force = req.nextUrl.searchParams.get('refresh') === '1';
+  const response = await loadTrendRadar({ force });
 
-  return NextResponse.json(response);
+  return NextResponse.json(response, {
+    headers: { 'Cache-Control': 'private, max-age=120' },
+  });
 }

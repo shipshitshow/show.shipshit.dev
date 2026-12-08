@@ -6,6 +6,7 @@ import { PublicTalkingPointsTabs } from '@/components/livestreams/PublicTalkingP
 import { StreamPromptsPanel } from '@/components/livestreams/StreamPromptsPanel';
 import { StreamResourcesPanel } from '@/components/livestreams/StreamResourcesPanel';
 import { StreamRundownPanel } from '@/components/livestreams/StreamRundownPanel';
+import { PublicSubscribeCard } from '@/components/PublicSubscribeCard';
 import { getArtifactsForStream } from '@/lib/artifacts/registry';
 import {
   buildEpisodeDescription,
@@ -247,6 +248,7 @@ export default async function PublicTalkingPointsPage({
           ressources={<StreamResourcesPanel cards={cards} />}
           talkingPoints={<StreamRundownPanel cards={cards} />}
         />
+        <PublicSubscribeCard sourcePath={`/talking-points/${slug}`} />
       </div>
     </main>
   );

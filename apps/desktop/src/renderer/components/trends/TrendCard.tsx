@@ -3,15 +3,19 @@ import { Button } from '@shipshitshow/ui';
 import { formatDistanceToNow } from 'date-fns';
 
 const SOURCE_COLORS: Record<TrendSource, string> = {
+  github: 'bg-surface-elevated text-text-primary',
   hackernews: 'bg-orange-500/20 text-orange-400',
   reddit: 'bg-orange-600/20 text-orange-300',
+  watchlist: 'bg-amber-500/20 text-amber-300',
   x: 'bg-blue-400/20 text-blue-400',
   youtube: 'bg-red-500/20 text-red-400',
 };
 
 const SOURCE_LABELS: Record<TrendSource, string> = {
+  github: 'GitHub',
   hackernews: 'HN',
   reddit: 'Reddit',
+  watchlist: 'Watchlist',
   x: 'X',
   youtube: 'YouTube',
 };

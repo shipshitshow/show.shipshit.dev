@@ -6,6 +6,8 @@ import type {
   DailyMetric,
   DateRange,
   MultiChannelReport,
+  PeriodTotals,
+  TrafficSourceMetric,
   VideoStats,
 } from '@shipshitshow/types';
 import { Button } from '@shipshitshow/ui';
@@ -60,6 +62,8 @@ export function DashboardClient({
     headerSub,
     multiChartData,
     isMulti,
+    previousPeriod,
+    trafficSources,
   } = useMemo(() => {
     if (!report) {
       return {
@@ -69,6 +73,8 @@ export function DashboardClient({
         headerTitle: 'Channel Analytics',
         isMulti: false,
         multiChartData: null as null | MultiChannelMetricPoint[],
+        previousPeriod: undefined as PeriodTotals | undefined,
+        trafficSources: [] as TrafficSourceMetric[],
         videos: [] as VideoStats[],
       };
     }
@@ -110,6 +116,8 @@ export function DashboardClient({
         headerTitle: 'All',
         isMulti: perChannelEntries.length > 1,
         multiChartData: merged,
+        previousPeriod: report.previous_period,
+        trafficSources: report.traffic_sources ?? [],
         videos: report.videos,
       };
     }
@@ -123,6 +131,8 @@ export function DashboardClient({
         headerTitle: 'All Channels',
         isMulti: false,
         multiChartData: null,
+        previousPeriod: report.previous_period,
+        trafficSources: report.traffic_sources ?? [],
         videos: report.videos,
       };
     }
@@ -134,6 +144,8 @@ export function DashboardClient({
       headerTitle: chData.channel.channel_title,
       isMulti: false,
       multiChartData: null,
+      previousPeriod: chData.previous_period,
+      trafficSources: chData.traffic_sources ?? [],
       videos: chData.videos,
     };
   }, [report, channelFilter]);
@@ -221,10 +233,27 @@ export function DashboardClient({
   const periodViews = daily.reduce((s, d) => s + d.views, 0);
   const periodWatchTime = daily.reduce((s, d) => s + d.watch_time_minutes, 0);
   const periodSubs = daily.reduce((s, d) => s + d.subscribers_gained, 0);
+  const periodSubsLost = daily.reduce(
+    (s, d) => s + (d.subscribers_lost ?? 0),
+    0,
+  );
+  const netSubs = periodSubs - periodSubsLost;
   const avgViewPct =
     daily.length > 0
       ? daily.reduce((s, d) => s + d.avg_view_percentage, 0) / daily.length
       : 0;
+
+  function deltaLabel(current: number, previous: number | undefined): string {
+    if (previous === undefined || previous <= 0) return `last ${days} days`;
+    const pct = Math.round(((current - previous) / previous) * 100);
+    const sign = pct > 0 ? '+' : '';
+    return `${sign}${pct}% vs prev ${days}d`;
+  }
+
+  const prevNetSubs = previousPeriod
+    ? previousPeriod.subscribers_gained - previousPeriod.subscribers_lost
+    : undefined;
+  const totalTrafficViews = trafficSources.reduce((s, t) => s + t.views, 0);
 
   return (
     <div className="space-y-8">
@@ -291,26 +320,30 @@ export function DashboardClient({
         <StatCard
           label="Views"
           value={formatNumber(periodViews)}
-          sub={`last ${days} days`}
+          sub={deltaLabel(periodViews, previousPeriod?.views)}
           loading={loading}
         />
         <StatCard
           label="Watch Time"
           value={formatWatchTime(periodWatchTime)}
-          sub={`last ${days} days`}
+          sub={deltaLabel(periodWatchTime, previousPeriod?.watch_time_minutes)}
           loading={loading}
         />
         <StatCard
-          label="Subscribers Gained"
-          value={formatNumber(periodSubs)}
-          sub={`last ${days} days`}
-          accent={periodSubs > 0}
+          label="Net Subscribers"
+          value={`${netSubs >= 0 ? '+' : ''}${formatNumber(netSubs)}`}
+          sub={
+            periodSubsLost > 0
+              ? `+${formatNumber(periodSubs)} / -${formatNumber(periodSubsLost)} · ${deltaLabel(netSubs, prevNetSubs)}`
+              : deltaLabel(periodSubs, previousPeriod?.subscribers_gained)
+          }
+          accent={netSubs > 0}
           loading={loading}
         />
         <StatCard
           label="Avg View %"
           value={`${avgViewPct.toFixed(1)}%`}
-          sub={`last ${days} days`}
+          sub={deltaLabel(avgViewPct, previousPeriod?.avg_view_percentage)}
           loading={loading}
         />
       </div>
@@ -368,6 +401,45 @@ export function DashboardClient({
           </div>
         ))}
       </div>
+
+      {!loading && trafficSources.length > 0 && (
+        <div className="bg-surface-card border border-surface-border rounded-xl p-5">
+          <h3 className="text-xs font-medium text-text-secondary uppercase tracking-widest mb-4">
+            Traffic Sources (last {days} days)
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {trafficSources.slice(0, 6).map((source) => {
+              const share =
+                totalTrafficViews > 0
+                  ? Math.round((source.views / totalTrafficViews) * 100)
+                  : 0;
+              const label = source.source
+                .replaceAll('_', ' ')
+                .toLowerCase()
+                .replace(/\b\w/g, (c) => c.toUpperCase());
+              return (
+                <div
+                  key={source.source}
+                  className="rounded-lg border border-surface-border bg-surface-elevated/40 px-3.5 py-2.5"
+                >
+                  <div className="flex items-baseline justify-between gap-2 text-xs">
+                    <span className="truncate font-medium text-text-primary">
+                      {label}
+                    </span>
+                    <span className="font-mono text-text-muted shrink-0">
+                      {share}%
+                    </span>
+                  </div>
+                  <div className="mt-1 flex items-center justify-between text-[11px] text-text-muted font-mono">
+                    <span>{formatNumber(source.views)} views</span>
+                    <span>{formatWatchTime(source.watch_time_minutes)}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {loading ? <TopVideosSkeleton /> : <TopVideos videos={videos} />}
 

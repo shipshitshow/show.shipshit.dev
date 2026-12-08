@@ -20,6 +20,12 @@ interface TrendCardProps {
   previewed?: boolean;
 }
 
+function metricUnit(source: TrendItem['source']): string {
+  if (source === 'youtube' || source === 'watchlist') return 'views';
+  if (source === 'github') return 'stars';
+  return 'pts';
+}
+
 export function TrendCard({
   item,
   selected,
@@ -79,11 +85,29 @@ export function TrendCard({
         )}
 
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1.5">
+          <div className="flex items-center gap-2 mb-1.5 flex-wrap">
             <SourceLogo source={item.source} />
             {item.subreddit && (
               <span className="text-[10px] font-mono text-text-muted">
                 r/{item.subreddit}
+              </span>
+            )}
+            {(item.clusterSize ?? 0) >= 2 && (
+              <span className="rounded bg-accent-red/15 px-1.5 py-0.5 text-[10px] font-mono text-text-primary">
+                {item.clusterSize} sources
+              </span>
+            )}
+            {(item.outlierScore ?? 0) >= 2 && (
+              <span className="rounded bg-green-500/15 px-1.5 py-0.5 text-[10px] font-mono text-green-400">
+                {item.outlierScore}x median
+              </span>
+            )}
+            {item.coveredBy && (
+              <span
+                title={`Covered on ${item.coveredBy.date}: ${item.coveredBy.title}`}
+                className="rounded border border-surface-border bg-surface-elevated px-1.5 py-0.5 text-[10px] font-mono text-text-muted"
+              >
+                Covered {item.coveredBy.date}
               </span>
             )}
             <span className="text-[10px] text-text-muted ml-auto">
@@ -136,12 +160,20 @@ export function TrendCard({
             </p>
           )}
 
-          <div className="flex items-center gap-3 mt-2 text-[10px] text-text-muted font-mono">
+          <div className="flex flex-wrap items-center gap-3 mt-2 text-[10px] text-text-muted font-mono">
             <span>
-              {item.score.toLocaleString()}{' '}
-              {item.source === 'youtube' ? 'views' : 'pts'}
+              {item.score.toLocaleString()} {metricUnit(item.source)}
             </span>
+            {typeof item.velocityPerHour === 'number' &&
+              item.velocityPerHour > 0 && (
+                <span>
+                  {Math.round(item.velocityPerHour).toLocaleString()}/hr
+                </span>
+              )}
             <span>{item.commentCount.toLocaleString()} comments</span>
+            {typeof item.showScore === 'number' && item.showScore > 0 && (
+              <span>fit {item.showScore}</span>
+            )}
             {item.author && <span className="ml-auto">by {item.author}</span>}
           </div>
 
@@ -168,6 +200,7 @@ export function TrendCard({
               fill
               sizes="96px"
               className="object-cover"
+              unoptimized
             />
           </div>
         )}

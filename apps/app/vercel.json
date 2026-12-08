@@ -4,6 +4,10 @@
     {
       "path": "/api/cron/video-stats",
       "schedule": "0 5 * * *"
+    },
+    {
+      "path": "/api/cron/trends-radar",
+      "schedule": "0 */6 * * *"
     }
   ],
   "installCommand": "cd ../.. && bun install",

@@ -1,22 +1,28 @@
 import type { TrendItem, TrendSource } from '@shipshitshow/types';
 
 const SCORE_UNITS: Record<TrendSource, number> = {
+  github: 150,
   hackernews: 30,
   reddit: 40,
+  watchlist: 15000,
   x: 120,
   youtube: 20000,
 };
 
 const COMMENT_UNITS: Record<TrendSource, number> = {
+  github: 10,
   hackernews: 12,
   reddit: 15,
+  watchlist: 30,
   x: 8,
   youtube: 40,
 };
 
 const MAX_AGE_HOURS: Record<TrendSource, number> = {
+  github: 168,
   hackernews: 48,
   reddit: 72,
+  watchlist: 240,
   x: 24,
   youtube: 96,
 };

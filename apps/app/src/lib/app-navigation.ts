@@ -17,6 +17,7 @@ export const PRODUCTION_APPS = [
     label: 'Analytics',
     links: [
       { href: '/analytics', label: 'Channels' },
+      { href: '/analytics/growth', label: 'Growth' },
       { href: '/analytics/episodes', label: 'Episodes' },
       { href: '/analytics/socials', label: 'Socials' },
     ],

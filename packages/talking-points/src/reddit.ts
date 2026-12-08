@@ -3,10 +3,14 @@ import { toPlainTextSummary } from './summary';
 
 const REDDIT_BASE = 'https://www.reddit.com';
 const DEFAULT_SUBREDDITS = [
-  'artificial',
+  'ClaudeAI',
+  'SaaS',
+  'n8n',
+  'vibecoding',
+  'Entrepreneur',
+  'smallbusiness',
   'LocalLLaMA',
-  'machinelearning',
-  'singularity',
+  'artificial',
 ];
 const DEFAULT_USER_AGENT = 'ShipShitShow/1.0';
 
@@ -125,15 +129,21 @@ export async function fetchRedditTrending(
 
   const seen = new Set<string>();
   const items: TrendItem[] = [];
+  let succeeded = 0;
 
   for (const result of results) {
     if (result.status !== 'fulfilled') continue;
+    succeeded++;
 
     for (const post of result.value) {
       if (seen.has(post.id)) continue;
       seen.add(post.id);
       items.push(toTrendItem(post));
     }
+  }
+
+  if (subreddits.length > 0 && succeeded === 0) {
+    throw new Error('Reddit API error: all subreddits failed');
   }
 
   return items;

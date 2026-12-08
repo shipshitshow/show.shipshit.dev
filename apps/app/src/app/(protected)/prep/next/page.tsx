@@ -3,9 +3,12 @@ import { Button, cn } from '@shipshitshow/ui';
 import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { EpisodePreflightPanel } from '@/components/livestreams/EpisodePreflightPanel';
 import { livestreamPath } from '@/lib/app-navigation';
 import { loadNextShow } from '@/lib/content-library-server';
+import { readEpisodeProduction } from '@/lib/episode-production-store';
 import { formatLivestreamDate } from '@/lib/livestreams-ui';
+import { isStorageWritable } from '@/lib/storage-capability-server';
 
 export const metadata: Metadata = { title: 'Next show - Ship Sh*t Show' };
 
@@ -45,6 +48,8 @@ export default async function NextShowPage() {
   const topics = [...show.topics].sort(
     (a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status),
   );
+  const production = await readEpisodeProduction(show.date);
+  const isWritable = isStorageWritable();
 
   return (
     <div className="mx-auto max-w-4xl space-y-8 px-6 py-8">
@@ -69,7 +74,21 @@ export default async function NextShowPage() {
             </Link>
           </Button>
         ))}
+        <Button asChild size="sm" variant="default">
+          <Link
+            href={`/talking-points/${encodeURIComponent(show.slug)}/llms.txt`}
+          >
+            Co-host llms.txt
+          </Link>
+        </Button>
       </nav>
+
+      <EpisodePreflightPanel
+        initialState={production}
+        isWritable={isWritable}
+        slug={show.slug}
+        topicTitles={topics.map((t) => t.title)}
+      />
 
       <section className="space-y-3">
         <div className="flex items-baseline justify-between">

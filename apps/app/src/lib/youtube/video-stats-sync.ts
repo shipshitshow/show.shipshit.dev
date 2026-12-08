@@ -1,9 +1,15 @@
+import { formatLocalDate } from '@/lib/date';
 import {
   mergeVideoStats,
   type StatsSource,
   toVideoStat,
   type VideoStat,
 } from '@/lib/video-stats';
+import { recordStatsCheckpoints } from '@/lib/video-stats-history';
+import {
+  readVideoStatsHistory,
+  writeVideoStatsHistory,
+} from '@/lib/video-stats-history-store';
 import { readVideoStats, writeVideoStats } from '@/lib/video-stats-store';
 import { getAccessToken, getChannelConfigs } from '@/lib/youtube/token';
 import type { ChannelConfig } from '@/lib/youtube/types';
@@ -113,9 +119,17 @@ export async function syncVideoStats(
   }
 
   if (result.synced.length > 0) {
-    await writeVideoStats(
-      mergeVideoStats(await readVideoStats(), fresh, fetchedAt),
-    );
+    const merged = mergeVideoStats(await readVideoStats(), fresh, fetchedAt);
+    await writeVideoStats(merged);
+    // Append daily checkpoints so 7d/28d cohort views and velocity work.
+    try {
+      const history = await readVideoStatsHistory();
+      await writeVideoStatsHistory(
+        recordStatsCheckpoints(history, fresh, formatLocalDate(now), fetchedAt),
+      );
+    } catch {
+      // History write failure never invalidates the fresh stats snapshot.
+    }
   }
   return result;
 }

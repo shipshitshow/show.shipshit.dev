@@ -5,7 +5,11 @@ import {
   slugFromPath,
 } from './content-agent';
 import { loadContent } from './content-library-server';
+import { buildGrowthReview } from './growth-review';
 import { getPublishedVideoBySlug } from './livestreams-store';
+import { readTrendRadar } from './trend-radar-store';
+import { readVideoReach } from './video-reach-store';
+import { readVideoStatsHistory } from './video-stats-history-store';
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 // OpenRouter model id; override with CONTENT_AGENT_MODEL.
@@ -70,7 +74,45 @@ export async function runContentAgent({
     loadContent(),
     slug ? getPublishedVideoBySlug(slug) : Promise.resolve(null),
   ]);
+
+  let extraContext: string | null = null;
+  if (path.startsWith('/prep')) {
+    const radar = await readTrendRadar();
+    if (radar && radar.response.items.length > 0) {
+      const top = radar.response.items
+        .slice(0, 12)
+        .map(
+          (item) =>
+            `- [${item.source}] ${item.title} (score ${item.score}, fit ${item.showScore ?? 0}${item.clusterSize && item.clusterSize >= 2 ? `, ${item.clusterSize} sources` : ''})`,
+        );
+      extraContext = `Latest Trend Radar (${radar.response.fetchedAt}):\n${top.join('\n')}`;
+    }
+  } else if (path.startsWith('/analytics') && stats) {
+    const [history, reach] = await Promise.all([
+      readVideoStatsHistory(),
+      readVideoReach(),
+    ]);
+    const growth = buildGrowthReview({
+      history,
+      reach,
+      statsFetchedAt: stats.fetchedAt,
+      videos: stats.videos,
+    });
+    const formats = growth.formatBreakdown
+      .map(
+        (f) =>
+          `${f.type}: ${f.count} uploads, median ${f.medianViews} views, median CTR ${f.medianCtr ?? '-'}%`,
+      )
+      .join(' | ');
+    extraContext = [
+      `Growth summary (${growth.historyDaysTracked} daily checkpoints):`,
+      formats,
+      `Unlist candidates (<50 views, >28d): ${growth.unlistCandidates.length}`,
+    ].join('\n');
+  }
+
   const system = buildSystemPrompt({
+    extraContext,
     items,
     pageLabel: getProductionPageLabel(path),
     path,
