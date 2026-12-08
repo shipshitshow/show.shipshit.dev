@@ -5,6 +5,7 @@ Everything needed to schedule the stream. Vincent schedules it himself in Restre
 | Field | Value |
 |---|---|
 | Slot | Tue 8 Dec 2026, 15:00 Paris (14:00 UTC), set by Vincent on 7 Dec |
+| Stream | https://www.youtube.com/watch?v=GbQx5tUywlw, scheduled by Vincent on 8 Dec |
 | Hosts | Vincent and Mitchell, no guest |
 | Title | **Did AI Just Break Encryption?** (29 characters), chosen by Vincent on 7 Dec from a card of four options. He sets the final title himself when he schedules. |
 | Thumbnail | Draft 10, "two worlds", stamped with the red livestream asterisk, 1920x1080 JPG under 2 MB. Studio Desktop folder `stream-261208`. The clean master has no asterisk. |
