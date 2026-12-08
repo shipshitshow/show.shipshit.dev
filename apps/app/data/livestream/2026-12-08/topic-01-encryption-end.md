@@ -15,6 +15,7 @@ thumbnail_prompt: null
 ## Sources — Livestream Notes
 
 - **Live:** Tue 8 Dec 2026, 15:00 Paris (14:00 UTC) · Vincent & Mitchell.
+- **Watch:** https://www.youtube.com/watch?v=GbQx5tUywlw
 - **Disclosure:** we pay for Claude daily; Anthropic is in this story.
 - **Guardrail:** no break of RSA shown; attribute NYT elliptic-curve report to NYT (labs have not confirmed).
 
