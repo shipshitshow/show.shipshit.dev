@@ -1,14 +1,19 @@
 import {
+  fetchGitHubTrending,
   fetchHNTrending,
   fetchRedditTrending,
+  fetchWatchlistTrending,
   fetchXTrending,
   fetchYouTubeTrending,
+  SourceUnconfiguredError,
+  searchGitHub,
   searchHN,
   searchReddit,
   searchX,
   searchYouTube,
 } from '@shipshitshow/talking-points';
 import type { TrendItem } from '@shipshitshow/types';
+import { cachedFetch, TTL } from '@/lib/youtube/cache';
 import {
   getAccessToken,
   getChannelConfigs,
@@ -29,52 +34,101 @@ async function getYouTubeAccessToken(): Promise<string | null> {
 }
 
 function getXBearerToken(): string | null {
-  return process.env.X_BEARER_TOKEN ?? null;
+  return process.env.X_BEARER_TOKEN?.trim() || null;
 }
 
 function getYouTubeApiKey(): string | null {
-  return process.env.YOUTUBE_API_KEY ?? null;
+  return process.env.YOUTUBE_API_KEY?.trim() || null;
+}
+
+function getGitHubToken(): string | undefined {
+  return process.env.GITHUB_TOKEN?.trim() || undefined;
 }
 
 export async function fetchAppHNTrending(): Promise<TrendItem[]> {
-  return fetchHNTrending();
+  return cachedFetch('trends:hn:feed', TTL.TREND_DISCOVERY, () =>
+    fetchHNTrending(),
+  );
 }
 
 export async function searchAppHN(query: string): Promise<TrendItem[]> {
-  return searchHN(query);
+  return cachedFetch(
+    `trends:hn:search:${query.toLowerCase()}`,
+    TTL.TREND_SEARCH,
+    () => searchHN(query),
+  );
 }
 
 export async function fetchAppRedditTrending(): Promise<TrendItem[]> {
-  return fetchRedditTrending();
+  return cachedFetch('trends:reddit:feed', TTL.TREND_DISCOVERY, () =>
+    fetchRedditTrending(),
+  );
 }
 
 export async function searchAppReddit(query: string): Promise<TrendItem[]> {
-  return searchReddit(query);
+  return cachedFetch(
+    `trends:reddit:search:${query.toLowerCase()}`,
+    TTL.TREND_SEARCH,
+    () => searchReddit(query),
+  );
+}
+
+export async function fetchAppGitHubTrending(): Promise<TrendItem[]> {
+  return cachedFetch('trends:github:feed', TTL.TREND_DISCOVERY, () =>
+    fetchGitHubTrending({ token: getGitHubToken() }),
+  );
+}
+
+export async function searchAppGitHub(query: string): Promise<TrendItem[]> {
+  return cachedFetch(
+    `trends:github:search:${query.toLowerCase()}`,
+    TTL.TREND_SEARCH,
+    () => searchGitHub(query, { token: getGitHubToken() }),
+  );
+}
+
+export async function fetchAppWatchlistTrending(): Promise<TrendItem[]> {
+  const accessToken = await getYouTubeAccessToken();
+  const apiKey = getYouTubeApiKey();
+  return cachedFetch('trends:watchlist:feed', TTL.TREND_DISCOVERY, () =>
+    fetchWatchlistTrending({
+      accessToken: accessToken ?? undefined,
+      apiKey: apiKey ?? undefined,
+    }),
+  );
 }
 
 export async function fetchAppXTrending(): Promise<TrendItem[]> {
   const bearerToken = getXBearerToken();
-  if (!bearerToken) return [];
+  if (!bearerToken) throw new SourceUnconfiguredError('x');
 
-  return fetchXTrending({ bearerToken });
+  return cachedFetch('trends:x:feed', TTL.TREND_DISCOVERY, () =>
+    fetchXTrending({ bearerToken }),
+  );
 }
 
 export async function searchAppX(query: string): Promise<TrendItem[]> {
   const bearerToken = getXBearerToken();
   if (!bearerToken) return [];
 
-  return searchX(query, { bearerToken });
+  return cachedFetch(
+    `trends:x:search:${query.toLowerCase()}`,
+    TTL.TREND_SEARCH,
+    () => searchX(query, { bearerToken }),
+  );
 }
 
 export async function fetchAppYouTubeTrending(): Promise<TrendItem[]> {
   const accessToken = await getYouTubeAccessToken();
   const apiKey = getYouTubeApiKey();
-  if (!accessToken && !apiKey) return [];
+  if (!accessToken && !apiKey) throw new SourceUnconfiguredError('youtube');
 
-  return fetchYouTubeTrending({
-    accessToken: accessToken ?? undefined,
-    apiKey: apiKey ?? undefined,
-  });
+  return cachedFetch('trends:youtube:feed', TTL.TREND_DISCOVERY, () =>
+    fetchYouTubeTrending({
+      accessToken: accessToken ?? undefined,
+      apiKey: apiKey ?? undefined,
+    }),
+  );
 }
 
 export async function searchAppYouTube(query: string): Promise<TrendItem[]> {
@@ -82,8 +136,13 @@ export async function searchAppYouTube(query: string): Promise<TrendItem[]> {
   const apiKey = getYouTubeApiKey();
   if (!accessToken && !apiKey) return [];
 
-  return searchYouTube(query, {
-    accessToken: accessToken ?? undefined,
-    apiKey: apiKey ?? undefined,
-  });
+  return cachedFetch(
+    `trends:youtube:search:${query.toLowerCase()}`,
+    TTL.TREND_SEARCH,
+    () =>
+      searchYouTube(query, {
+        accessToken: accessToken ?? undefined,
+        apiKey: apiKey ?? undefined,
+      }),
+  );
 }

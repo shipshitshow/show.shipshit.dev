@@ -4,7 +4,9 @@ export type DistributionAssetType =
   | 'livestream'
   | 'x_post'
   | 'short'
-  | 'linkedin_post';
+  | 'instagram_reel'
+  | 'linkedin_post'
+  | 'linkedin_article';
 
 export const DISTRIBUTION_ASSET_TYPES: DistributionAssetType[] = [
   'flagship_video',
@@ -12,7 +14,9 @@ export const DISTRIBUTION_ASSET_TYPES: DistributionAssetType[] = [
   'livestream',
   'x_post',
   'short',
+  'instagram_reel',
   'linkedin_post',
+  'linkedin_article',
 ];
 
 export type DistributionAssetStatus = 'pending' | 'published' | 'skipped';
@@ -28,7 +32,12 @@ export const DISTRIBUTION_ASSET_STATUSES: DistributionAssetStatus[] = [
  * the platform tells a consumer which id to parse out of it (YouTube video id,
  * X status id, LinkedIn activity urn) and which API to ask.
  */
-export type DistributionPlatform = 'youtube' | 'x' | 'linkedin' | 'web';
+export type DistributionPlatform =
+  | 'youtube'
+  | 'x'
+  | 'linkedin'
+  | 'instagram'
+  | 'web';
 
 export interface DistributionAssetPlan {
   type: DistributionAssetType;
@@ -41,9 +50,8 @@ export interface DistributionAssetPlan {
 }
 
 /**
- * The weekly publish set agreed in the 2026-08-10 B2B pivot. Slot counts are
- * defaults: stored assets outside the plan are preserved, so the plan can grow
- * without rewriting saved episodes.
+ * Weekly publish set aligned with vault/production/publishing.md (Dec 2026).
+ * Slot counts are defaults: stored assets outside the plan are preserved.
  */
 export const DISTRIBUTION_PLAN: DistributionAssetPlan[] = [
   {
@@ -55,17 +63,24 @@ export const DISTRIBUTION_PLAN: DistributionAssetPlan[] = [
   },
   {
     isOptional: false,
-    label: 'Playbook',
-    platform: 'web',
-    slotCount: 1,
-    type: 'playbook',
-  },
-  {
-    isOptional: false,
     label: 'Livestream',
     platform: 'youtube',
     slotCount: 1,
     type: 'livestream',
+  },
+  {
+    isOptional: false,
+    label: 'Short',
+    platform: 'youtube',
+    slotCount: 5,
+    type: 'short',
+  },
+  {
+    isOptional: false,
+    label: 'Instagram Reel',
+    platform: 'instagram',
+    slotCount: 5,
+    type: 'instagram_reel',
   },
   {
     isOptional: false,
@@ -75,18 +90,25 @@ export const DISTRIBUTION_PLAN: DistributionAssetPlan[] = [
     type: 'x_post',
   },
   {
-    isOptional: true,
-    label: 'Short',
-    platform: 'youtube',
-    slotCount: 5,
-    type: 'short',
-  },
-  {
     isOptional: false,
     label: 'LinkedIn post',
     platform: 'linkedin',
     slotCount: 2,
     type: 'linkedin_post',
+  },
+  {
+    isOptional: true,
+    label: 'LinkedIn article',
+    platform: 'linkedin',
+    slotCount: 1,
+    type: 'linkedin_article',
+  },
+  {
+    isOptional: true,
+    label: 'Playbook',
+    platform: 'web',
+    slotCount: 1,
+    type: 'playbook',
   },
 ];
 

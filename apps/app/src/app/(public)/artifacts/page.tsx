@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArtifactCards } from '@/components/artifacts/ArtifactCards';
 import { BrandMark } from '@/components/BrandMark';
+import { PublicSubscribeCard } from '@/components/PublicSubscribeCard';
 import { buildDefaultMetadata } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -30,6 +31,9 @@ export default function ArtifactsPage() {
       </p>
       <div className="mt-10">
         <ArtifactCards />
+      </div>
+      <div className="mt-12">
+        <PublicSubscribeCard sourcePath="/artifacts" />
       </div>
     </main>
   );

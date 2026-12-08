@@ -3,7 +3,6 @@
   "references": [
     { "path": "./apps/app" },
     { "path": "./apps/desktop" },
-    { "path": "./apps/web" },
     { "path": "./packages/talking-points" },
     { "path": "./packages/types" },
     { "path": "./packages/ui" },

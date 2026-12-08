@@ -80,6 +80,9 @@ export function CommentsView() {
   const [draftsByComment, setDraftsByComment] = useState<DraftState>({});
   const [draftLoadingId, setDraftLoadingId] = useState<string | null>(null);
   const [sendingByComment, setSendingByComment] = useState<SendingState>({});
+  const [promotingState, setPromotingState] = useState<
+    Record<string, string | null>
+  >({});
   const [actionError, setActionError] = useState<ActionError | null>(null);
   const [page, setPage] = useState(0);
   const [mobileViewState, setMobileView] = useState<MobileView>('list');
@@ -299,6 +302,94 @@ export function CommentsView() {
     },
     [],
   );
+
+  const handlePromoteToBacklog = useCallback(
+    async (comment: YouTubeCommentThread) => {
+      setPromotingState((prev) => ({
+        ...prev,
+        [comment.commentId]: 'Adding to backlog…',
+      }));
+      setActionError(null);
+      try {
+        const d = new Date();
+        const delta = (2 - d.getDay() + 7) % 7;
+        d.setDate(d.getDate() + delta);
+        const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const snippet = comment.text.replace(/\s+/g, ' ').trim().slice(0, 72);
+        const slug = `comment-${comment.commentId.slice(-8).toLowerCase()}`;
+        const res = await fetch('/api/topics', {
+          body: JSON.stringify({
+            content: `## Viewer Question\n\n- Author: ${comment.authorDisplayName}\n- Video: [${comment.videoTitle}](${buildYouTubeCommentUrl(comment.videoId, comment.commentId)})\n\n> ${comment.text}`,
+            date,
+            slug,
+            source: 'YouTube Comment',
+            title: `Q: ${snippet}`,
+          }),
+          headers: { 'Content-Type': 'application/json' },
+          method: 'POST',
+        });
+        if (!res.ok) {
+          throw new Error(
+            (await readErrorResponse(res, 'Could not add topic')).error,
+          );
+        }
+        setPromotingState((prev) => ({
+          ...prev,
+          [comment.commentId]: `Added to ${date} backlog`,
+        }));
+      } catch (e) {
+        setPromotingState((prev) => ({ ...prev, [comment.commentId]: null }));
+        setActionError({
+          commentId: comment.commentId,
+          error: {
+            error: e instanceof Error ? e.message : 'Failed to promote comment',
+          },
+          kind: 'send',
+        });
+      }
+    },
+    [],
+  );
+
+  const handleLogAsLead = useCallback(async (comment: YouTubeCommentThread) => {
+    setPromotingState((prev) => ({
+      ...prev,
+      [comment.commentId]: 'Logging lead…',
+    }));
+    setActionError(null);
+    try {
+      const res = await fetch('/api/leads', {
+        body: JSON.stringify({
+          company: null,
+          episodeDate: null,
+          name: comment.authorDisplayName,
+          notes: `YouTube comment on "${comment.videoTitle}": ${comment.text.slice(0, 280)}`,
+          source: 'youtube',
+          status: 'new',
+        }),
+        headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+      });
+      if (!res.ok) {
+        throw new Error(
+          (await readErrorResponse(res, 'Could not log lead')).error,
+        );
+      }
+      setPromotingState((prev) => ({
+        ...prev,
+        [comment.commentId]: 'Logged in Audience > Leads',
+      }));
+    } catch (e) {
+      setPromotingState((prev) => ({ ...prev, [comment.commentId]: null }));
+      setActionError({
+        commentId: comment.commentId,
+        error: {
+          error: e instanceof Error ? e.message : 'Failed to log lead',
+        },
+        kind: 'send',
+      });
+    }
+  }, []);
 
   const isDraftUnavailable = draftCapability?.available === false;
   const selectedError =
@@ -556,27 +647,52 @@ export function CommentsView() {
                   Posted by the show, so it is excluded from Needs reply.
                 </p>
               )}
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="min-w-0 text-[10px] text-text-muted">
                   {selectedComment.authorDisplayName} ·{' '}
                   {formatPublishedAt(selectedComment.publishedAt)}
                 </div>
-                <Button
-                  onClick={() => handleGenerateDrafts(selectedComment)}
-                  disabled={
-                    isDraftUnavailable ||
-                    draftLoadingId === selectedComment.commentId
-                  }
-                  aria-describedby={
-                    isDraftUnavailable ? 'draft-unavailable' : undefined
-                  }
-                  className="text-xs bg-accent-red/10 text-text-primary hover:bg-accent-red/20 hover:text-text-primary"
-                >
-                  {draftLoadingId === selectedComment.commentId
-                    ? 'Generating...'
-                    : 'Generate drafts'}
-                </Button>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="default"
+                    onClick={() => handlePromoteToBacklog(selectedComment)}
+                    className="text-xs"
+                  >
+                    + Backlog
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="default"
+                    onClick={() => handleLogAsLead(selectedComment)}
+                    className="text-xs"
+                  >
+                    + Lead
+                  </Button>
+                  <Button
+                    onClick={() => handleGenerateDrafts(selectedComment)}
+                    disabled={
+                      isDraftUnavailable ||
+                      draftLoadingId === selectedComment.commentId
+                    }
+                    aria-describedby={
+                      isDraftUnavailable ? 'draft-unavailable' : undefined
+                    }
+                    className="text-xs bg-accent-red/10 text-text-primary hover:bg-accent-red/20 hover:text-text-primary"
+                  >
+                    {draftLoadingId === selectedComment.commentId
+                      ? 'Generating...'
+                      : 'Generate drafts'}
+                  </Button>
+                </div>
               </div>
+              {promotingState[selectedComment.commentId] && (
+                <p className="text-[11px] text-green-400">
+                  {promotingState[selectedComment.commentId]}
+                </p>
+              )}
             </div>
 
             {isDraftUnavailable && (

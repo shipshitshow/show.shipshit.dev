@@ -14,9 +14,14 @@
  * Channels that share an episode campaign. The campaign value identifies the
  * episode; `utm_source` identifies the channel it was published to.
  */
-export type UtmSource = 'linkedin' | 'x';
+export type UtmSource = 'linkedin' | 'x' | 'instagram' | 'youtube';
 
-export const UTM_SOURCES: UtmSource[] = ['linkedin', 'x'];
+export const UTM_SOURCES: UtmSource[] = [
+  'linkedin',
+  'x',
+  'instagram',
+  'youtube',
+];
 
 /** Every social link the show publishes uses the same medium. */
 export const UTM_MEDIUM = 'social';
@@ -64,9 +69,11 @@ export interface LinkedInPostEntry {
 }
 
 export interface UtmClickCounts {
+  instagram?: number;
   linkedin: number;
   total: number;
   x: number;
+  youtube?: number;
 }
 
 /**

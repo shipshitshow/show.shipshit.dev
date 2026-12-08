@@ -82,7 +82,19 @@ export type EditWordTuple = [
   number,
 ];
 
+export interface EditClip {
+  durationSeconds: number;
+  end: number;
+  fromIdx: number;
+  id: string;
+  start: number;
+  text: string;
+  title: string;
+  toIdx: number;
+}
+
 export interface EditCuts {
+  clips?: EditClip[];
   cutSeconds: number;
   cutWords: number;
   edited: true;
@@ -477,11 +489,13 @@ export function buildCuts(
   words: readonly EditWord[],
   cut: ReadonlySet<number>,
   now: Date = new Date(),
+  clips?: readonly EditClip[],
 ): EditCuts {
   const ranges = rangesFromCuts(words, cut);
   const known = new Set(words.map((word) => word.idx));
   const idx = [...cut].filter((id) => known.has(id)).sort((a, b) => a - b);
   return {
+    ...(clips && clips.length > 0 ? { clips: [...clips] } : {}),
     cutSeconds: Number(
       ranges.reduce((sum, range) => sum + (range.b - range.a), 0).toFixed(2),
     ),
@@ -492,6 +506,57 @@ export function buildCuts(
     updated: now.toISOString(),
     version: 1,
   };
+}
+
+/** Vault Shorts target duration range: 45 to 90 seconds (brand/editing.md). */
+export const SHORT_MIN_SECONDS = 45;
+export const SHORT_MAX_CLIP_SECONDS = 90;
+
+export function buildClipFromWordIds(
+  words: readonly EditWord[],
+  ids: readonly number[],
+  cut: ReadonlySet<number>,
+  title?: string,
+): EditClip | null {
+  if (ids.length === 0) return null;
+  const minIdx = Math.min(...ids);
+  const maxIdx = Math.max(...ids);
+  const span = words.filter(
+    (word) => word.idx >= minIdx && word.idx <= maxIdx && !cut.has(word.idx),
+  );
+  if (span.length === 0) return null;
+  const start = Number(span[0].t0.toFixed(3));
+  const end = Number(span[span.length - 1].t1.toFixed(3));
+  const durationSeconds = Number(Math.max(0, end - start).toFixed(1));
+  const preview = span
+    .slice(0, 18)
+    .map((w) => w.text)
+    .join(' ');
+  return {
+    durationSeconds,
+    end,
+    fromIdx: span[0].idx,
+    id: `clip-${span[0].idx}-${span[span.length - 1].idx}`,
+    start,
+    text: preview,
+    title:
+      title?.trim() ||
+      span
+        .slice(0, 6)
+        .map((w) => w.text)
+        .join(' '),
+    toIdx: span[span.length - 1].idx,
+  };
+}
+
+/** Formats saved clips as `editing/scripts/shorts/` `segs` payload. */
+export function clipsToShortsExport(clips: readonly EditClip[]) {
+  return clips.map((clip, index) => ({
+    durationSeconds: clip.durationSeconds,
+    index: index + 1,
+    segs: [[clip.start, clip.end]],
+    title: clip.title,
+  }));
 }
 
 export function isEditCuts(value: unknown): value is EditCuts {

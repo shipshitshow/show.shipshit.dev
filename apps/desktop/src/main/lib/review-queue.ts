@@ -81,7 +81,7 @@ async function fetchReviewQueueVideos(channelConfig: {
 
       return (videosRes.items ?? []).map((item): UnlistedVideo => {
         const durationSec = parseDuration(item.contentDetails?.duration);
-        const isShort = durationSec > 0 && durationSec <= 60;
+        const isShort = durationSec > 0 && durationSec <= 180;
 
         return {
           avg_view_duration_seconds: durationSec,

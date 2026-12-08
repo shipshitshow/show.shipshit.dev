@@ -1,8 +1,12 @@
 'use client';
 
 import {
+  buildSelectedTrendsResearchPrompt,
   dedupeTrendItems,
   extractTrendKeywords,
+  slugify,
+  sortTrendItemsBy,
+  type TrendSortMode,
 } from '@shipshitshow/talking-points';
 import type {
   TrendItem,
@@ -24,12 +28,18 @@ import { TrendActionBar } from './TrendActionBar';
 import { TrendCard } from './TrendCard';
 import { type FilterValue, TrendFilters } from './TrendFilters';
 
-function todayLocalDate(): string {
-  const d = new Date();
+function formatLocalDate(d: Date): string {
   const year = d.getFullYear();
   const month = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
+}
+
+function nextTuesdayDate(): string {
+  const d = new Date();
+  const delta = (2 - d.getDay() + 7) % 7;
+  d.setDate(d.getDate() + delta);
+  return formatLocalDate(d);
 }
 
 const PREVIEW_PANEL_ID = 'research-preview';
@@ -39,18 +49,61 @@ type AddFeedback =
   | { tone: 'success'; message: string };
 
 const SOURCE_STATUS_LABELS: Record<TrendSource, string> = {
+  github: 'GitHub',
   hackernews: 'Hacker News',
   reddit: 'Reddit',
+  watchlist: 'Watchlist',
   x: 'X',
   youtube: 'YouTube',
 };
 
 export function TrendsView() {
+  const [forceRefreshToken, setForceRefreshToken] = useState(0);
   const trendsQuery = useQuery({
     queryFn: ({ signal }) =>
-      fetchJson<TrendsResponse>('/api/trends', 'Failed to load trends', signal),
-    queryKey: ['trends'],
+      fetchJson<TrendsResponse>(
+        forceRefreshToken > 0 ? '/api/trends?refresh=1' : '/api/trends',
+        'Failed to load trends',
+        signal,
+      ),
+    queryKey: ['trends', forceRefreshToken],
   });
+  const datesQuery = useQuery({
+    queryFn: ({ signal }) =>
+      fetchJson<{ dates: string[] }>(
+        '/api/topics/dates',
+        'Failed to load dates',
+        signal,
+      ),
+    queryKey: ['trends', 'topic-dates'],
+  });
+
+  const today = formatLocalDate(new Date());
+  const defaultNextDate = useMemo(() => {
+    const upcoming = (datesQuery.data?.dates ?? [])
+      .filter((d) => d >= today)
+      .sort()[0];
+    return upcoming ?? nextTuesdayDate();
+  }, [datesQuery.data?.dates, today]);
+
+  const [chosenTargetDate, setTargetDate] = useState<string | null>(null);
+  const targetDate = chosenTargetDate ?? defaultNextDate;
+
+  const targetDateOptions = useMemo(() => {
+    const all = Array.from(
+      new Set([
+        defaultNextDate,
+        nextTuesdayDate(),
+        today,
+        ...(datesQuery.data?.dates ?? []).slice(0, 6),
+      ]),
+    ).sort((a, b) => b.localeCompare(a));
+    return all.map((d) => ({
+      label: d === defaultNextDate ? `${d} (Next show)` : d,
+      value: d,
+    }));
+  }, [datesQuery.data?.dates, defaultNextDate, today]);
+
   const items = useMemo(
     () => trendsQuery.data?.items ?? [],
     [trendsQuery.data],
@@ -59,24 +112,26 @@ export function TrendsView() {
   const sources = trendsQuery.data?.sources ?? null;
   const loading = trendsQuery.isFetching;
   const error = trendsQuery.error?.message ?? null;
-  const fetchTrends = () => trendsQuery.refetch();
   const [chosenItemId, setActiveItemId] = useState<string | null>(null);
-  // The previewed item falls back to the first one when the choice is gone.
   const activeItemId =
     chosenItemId && items.some((item) => item.id === chosenItemId)
       ? chosenItemId
       : (items[0]?.id ?? null);
   const [sourceFilter, setSourceFilter] = useState<FilterValue>('all');
+  const [sortMode, setSortMode] = useState<TrendSortMode>('recommended');
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [deepDiveItems, setDeepDiveItems] = useState<TrendItem[]>([]);
   const [deepDiveQuery, setDeepDiveQuery] = useState<string | null>(null);
   const [deepDiveLoading, setDeepDiveLoading] = useState(false);
   const [manualXLoading, setManualXLoading] = useState(false);
+  const [briefDraft, setBriefDraft] = useState<string | null>(null);
+  const [briefLoading, setBriefLoading] = useState(false);
+  const [briefError, setBriefError] = useState<string | null>(null);
+  const [savingBrief, setSavingBrief] = useState(false);
   const [addingToLivestream, setAddingToLivestream] = useState(false);
   const [addedIds, setAddedIds] = useState<Set<string>>(new Set());
   const [addFeedback, setAddFeedback] = useState<AddFeedback | null>(null);
   const [page, setPage] = useState(0);
-  // Below lg the feed and the preview share one column (master/detail).
   const [mobilePane, setMobilePane] = useState<'feed' | 'preview'>('feed');
   const backButtonRef = useRef<HTMLButtonElement>(null);
   const [focusRequest, setFocusRequest] = useState<{
@@ -84,9 +139,12 @@ export function TrendsView() {
   } | null>(null);
 
   const filteredItems = useMemo(() => {
-    if (sourceFilter === 'all') return items;
-    return items.filter((item) => item.source === sourceFilter);
-  }, [items, sourceFilter]);
+    const base =
+      sourceFilter === 'all'
+        ? items
+        : items.filter((item) => item.source === sourceFilter);
+    return sortTrendItemsBy(base, sortMode);
+  }, [items, sourceFilter, sortMode]);
 
   const PAGE_SIZE = 15;
   const totalPages = Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE));
@@ -99,7 +157,6 @@ export function TrendsView() {
   useEffect(() => {
     if (!focusRequest) return;
     if (focusRequest.pane === 'preview') {
-      // Only on the stacked layout; the desktop split keeps focus in the feed.
       const backButton = backButtonRef.current;
       if (backButton && backButton.offsetParent !== null) backButton.focus();
     } else if (activeItemId) {
@@ -114,13 +171,15 @@ export function TrendsView() {
   const counts = useMemo(() => {
     const nextCounts: Record<FilterValue, number> = {
       all: items.length,
+      github: 0,
       hackernews: 0,
       reddit: 0,
+      watchlist: 0,
+      x: 0,
       youtube: 0,
     };
 
     for (const item of items) {
-      if (item.source === 'x') continue;
       nextCounts[item.source]++;
     }
 
@@ -131,34 +190,34 @@ export function TrendsView() {
     if (!sources) return null;
 
     const failed: string[] = [];
-    const manual: string[] = [];
+    const unconfigured: string[] = [];
     for (const [source, status] of Object.entries(sources)) {
-      if (status === 'error')
-        failed.push(SOURCE_STATUS_LABELS[source as TrendSource]);
-      else if (status === 'manual')
-        manual.push(SOURCE_STATUS_LABELS[source as TrendSource]);
+      const label = SOURCE_STATUS_LABELS[source as TrendSource];
+      if (!label) continue;
+      if (status === 'error') failed.push(label);
+      else if (status === 'unconfigured') unconfigured.push(label);
     }
 
     const statusParts: string[] = [
-      failed.length === 0
-        ? 'Automatic sources live'
-        : `${failed.join(', ')} unavailable`,
+      failed.length === 0 ? 'Sources live' : `${failed.join(', ')} failed`,
     ];
 
-    if (manual.length > 0) {
-      statusParts.push(`${manual.join(', ')} manual`);
+    if (unconfigured.length > 0) {
+      statusParts.push(`${unconfigured.join(', ')} unconfigured`);
     }
 
     return statusParts.join(' · ');
   }, [sources]);
 
+  const getSelectedItems = useCallback(
+    () => items.filter((item) => selectedIds.has(item.id)),
+    [items, selectedIds],
+  );
+
   const getSelectedQuery = useCallback(() => {
-    const selectedTitles = items.reduce<string[]>((acc, item) => {
-      if (selectedIds.has(item.id)) acc.push(item.title);
-      return acc;
-    }, []);
+    const selectedTitles = getSelectedItems().map((item) => item.title);
     return extractTrendKeywords(selectedTitles);
-  }, [items, selectedIds]);
+  }, [getSelectedItems]);
 
   function toggleSelection(id: string) {
     setSelectedIds((prev) => {
@@ -228,15 +287,14 @@ export function TrendsView() {
     setDeepDiveQuery(query);
 
     try {
+      // Query X directly without burning HN/Reddit/YouTube quota.
       const res = await fetch(
-        `/api/trends/search?q=${encodeURIComponent(query)}`,
+        `/api/trends/search?q=${encodeURIComponent(query)}&source=x`,
       );
       if (!res.ok) throw new Error('X search failed');
       const data: TrendsSearchResponse = await res.json();
       const mainIds = new Set(items.map((item) => item.id));
-      const xItems = data.items.filter(
-        (item) => item.source === 'x' && !mainIds.has(item.id),
-      );
+      const xItems = data.items.filter((item) => !mainIds.has(item.id));
 
       setDeepDiveItems((prev) => {
         const baseItems = hasSameQuery
@@ -253,16 +311,96 @@ export function TrendsView() {
     }
   }
 
+  async function handleDraftBrief() {
+    const selected = getSelectedItems();
+    if (selected.length === 0 || briefLoading) return;
+    setMobilePane('preview');
+    setFocusRequest({ pane: 'preview' });
+    setBriefLoading(true);
+    setBriefError(null);
+    setBriefDraft(null);
+
+    try {
+      const prompt = [
+        buildSelectedTrendsResearchPrompt(selected),
+        '',
+        'Format strictly for Ship Sh*t Show:',
+        '- One founder question with a concrete business outcome (title <= 45 chars, Title Case)',
+        '- Cold open first sentence (20 words max, no preamble)',
+        '- Up to 3 segments with short bullet talking points only (no full sentences, no stage directions)',
+        '- 3 to 5 standalone Shorts angles (45–90s hot takes, claim + evidence + opposing view)',
+        '- One debatable question for Vincent and Mitchell',
+      ].join('\n');
+
+      const res = await fetch('/api/agent', {
+        body: JSON.stringify({
+          messages: [{ content: prompt, role: 'user' }],
+          path: '/prep/sources',
+        }),
+        headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+      });
+      const body = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        reply?: string;
+      };
+      if (!res.ok || !body.reply) {
+        throw new Error(body.error ?? 'Could not draft brief.');
+      }
+      setBriefDraft(body.reply);
+    } catch (e) {
+      setBriefError(e instanceof Error ? e.message : 'Could not draft brief.');
+    } finally {
+      setBriefLoading(false);
+    }
+  }
+
+  async function handleSaveBriefToShow() {
+    if (!briefDraft || savingBrief) return;
+    setSavingBrief(true);
+    setAddFeedback(null);
+    const selected = getSelectedItems();
+    const title = selected[0]?.title ?? `Show brief (${targetDate})`;
+    try {
+      const res = await fetch('/api/topics', {
+        body: JSON.stringify({
+          content: briefDraft,
+          date: targetDate,
+          slug: slugify(`brief-${title}`),
+          source: 'Trend Radar',
+          title: `Brief: ${title}`,
+        }),
+        headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error ?? `Save failed (${res.status})`);
+      }
+      setAddFeedback({
+        message: `Saved show prep brief to ${targetDate} backlog.`,
+        tone: 'success',
+      });
+    } catch (e) {
+      setAddFeedback({
+        message: e instanceof Error ? e.message : 'Could not save brief.',
+        retryItems: [],
+        tone: 'error',
+      });
+    } finally {
+      setSavingBrief(false);
+    }
+  }
+
   async function addToLivestream(trendsToAdd: TrendItem[]) {
     const pending = trendsToAdd.filter((item) => !addedIds.has(item.id));
     if (pending.length === 0 || addingToLivestream) return;
 
     setAddingToLivestream(true);
     setAddFeedback(null);
-    const date = todayLocalDate();
 
     try {
-      const result = await persistTrendTopics(pending, date);
+      const result = await persistTrendTopics(pending, targetDate);
       setAddedIds((prev) => new Set([...prev, ...result.addedIds]));
 
       const errorMessage = describeTopicPersistResult(result);
@@ -276,8 +414,8 @@ export function TrendsView() {
           : {
               message:
                 pending.length === 1
-                  ? `Added “${pending[0].title}” to the ${date} livestream backlog.`
-                  : `Added ${pending.length} topics to the ${date} livestream backlog.`,
+                  ? `Added “${pending[0].title}” to the ${targetDate} show backlog.`
+                  : `Added ${pending.length} topics to the ${targetDate} show backlog.`,
               tone: 'success',
             },
       );
@@ -287,7 +425,7 @@ export function TrendsView() {
   }
 
   function handleAddSelectedToLivestream() {
-    addToLivestream(items.filter((item) => selectedIds.has(item.id)));
+    addToLivestream(getSelectedItems());
   }
 
   function handleAddSingleToLivestream(item: TrendItem) {
@@ -300,8 +438,10 @@ export function TrendsView() {
     setDeepDiveItems([]);
     setDeepDiveQuery(null);
     setManualXLoading(false);
+    setBriefDraft(null);
+    setBriefError(null);
     setMobilePane('feed');
-    fetchTrends();
+    setForceRefreshToken((n) => n + 1);
   }
 
   if (error) {
@@ -332,17 +472,18 @@ export function TrendsView() {
         >
           <p className="min-w-0 flex-1 break-words">{addFeedback.message}</p>
           <div className="flex shrink-0 items-center gap-2">
-            {addFeedback.tone === 'error' && (
-              <Button
-                type="button"
-                size="sm"
-                variant="danger"
-                disabled={addingToLivestream}
-                onClick={() => addToLivestream(addFeedback.retryItems)}
-              >
-                {addingToLivestream ? 'Retrying...' : 'Retry'}
-              </Button>
-            )}
+            {addFeedback.tone === 'error' &&
+              addFeedback.retryItems.length > 0 && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="danger"
+                  disabled={addingToLivestream}
+                  onClick={() => addToLivestream(addFeedback.retryItems)}
+                >
+                  {addingToLivestream ? 'Retrying...' : 'Retry'}
+                </Button>
+              )}
             <Button
               type="button"
               size="sm"
@@ -368,6 +509,11 @@ export function TrendsView() {
                   setPage(0);
                 }}
                 counts={counts}
+                sort={sortMode}
+                onSortChange={(value) => {
+                  setSortMode(value);
+                  setPage(0);
+                }}
               />
               {(fetchedAt || sourceSummary) && (
                 <p className="text-[10px] text-text-muted mt-2">
@@ -431,11 +577,16 @@ export function TrendsView() {
 
           <TrendActionBar
             selectedCount={selectedIds.size}
+            targetDate={targetDate}
+            targetDateOptions={targetDateOptions}
+            onTargetDateChange={setTargetDate}
             onGoDeeper={handleGoDeeper}
             onCheckX={handleCheckX}
+            onDraftBrief={handleDraftBrief}
             onAddToLivestream={handleAddSelectedToLivestream}
             deepDiveLoading={deepDiveLoading}
             manualXLoading={manualXLoading}
+            briefLoading={briefLoading}
             addingToLivestream={addingToLivestream}
           />
         </div>
@@ -459,6 +610,11 @@ export function TrendsView() {
             activeSelected={!!activeItem && selectedIds.has(activeItem.id)}
             addedIds={addedIds}
             adding={addingToLivestream}
+            briefDraft={briefDraft}
+            briefError={briefError}
+            briefLoading={briefLoading}
+            onSaveBrief={handleSaveBriefToShow}
+            savingBrief={savingBrief}
             items={deepDiveItems}
             loading={deepDiveLoading}
             query={deepDiveQuery}

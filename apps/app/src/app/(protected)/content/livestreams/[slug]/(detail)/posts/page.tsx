@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { CopyButton } from '@/components/CopyButton';
+import { GenfeedDistributionPanel } from '@/components/livestreams/GenfeedDistributionPanel';
 import { LinkedInMeasurementPanel } from '@/components/livestreams/LinkedInMeasurementPanel';
 import { StreamDistributionPanel } from '@/components/livestreams/StreamDistributionPanel';
 import { StreamXPostsPanel } from '@/components/livestreams/StreamXPostsPanel';
 import { getEpisodeDistribution } from '@/lib/distribution-store';
+import { buildEpisodeReleasePack } from '@/lib/genfeed/release-pack';
 import { getEpisodeLinkedInMeasurement } from '@/lib/linkedin-measurement';
 import {
   isDateSlug,
@@ -88,10 +90,20 @@ export default async function PostsPage({
       .livestream_tweet ??
     null;
   const isWritable = isStorageWritable();
+  const episodeTitle = archive?.title ?? visible[0]?.title ?? date;
+  const releasePack = buildEpisodeReleasePack({
+    announcementTweet: announcement,
+    campaign: measurement.campaign,
+    date,
+    episodeTitle,
+    topicTitles: visible.map((topic) => topic.title),
+    youtubeUrl: archive?.youtubeUrl ?? null,
+  });
 
   return (
     <div className="space-y-10">
       <AnnouncementTweet text={announcement} />
+      <GenfeedDistributionPanel pack={releasePack} />
       <StreamXPostsPanel
         initialMetrics={metrics}
         isWritable={isWritable}

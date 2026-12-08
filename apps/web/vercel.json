@@ -1,5 +1,0 @@
-{
-  "buildCommand": "cd ../.. && bun turbo build --filter=@shipshitshow/web",
-  "installCommand": "cd ../.. && bun install",
-  "outputDirectory": ".next"
-}

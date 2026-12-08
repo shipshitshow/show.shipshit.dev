@@ -4,21 +4,38 @@ import type { TrendItem, TrendSource } from '@shipshitshow/types';
 import { Button } from '@shipshitshow/ui';
 import { formatDistanceToNow } from 'date-fns';
 import Image from 'next/image';
+import Link from 'next/link';
+import { CopyButton } from '@/components/CopyButton';
 import { SourceLogo } from './SourceLogo';
 import { TrendCard } from './TrendCard';
 
-const SOURCE_ORDER: TrendSource[] = ['hackernews', 'reddit', 'youtube', 'x'];
+const SOURCE_ORDER: TrendSource[] = [
+  'watchlist',
+  'hackernews',
+  'reddit',
+  'github',
+  'youtube',
+  'x',
+];
 const SOURCE_LABELS: Record<TrendSource, string> = {
+  github: 'GitHub',
   hackernews: 'Hacker News',
   reddit: 'Reddit',
+  watchlist: 'Watchlist',
   x: 'X',
   youtube: 'YouTube',
 };
+
 interface DeepDivePanelProps {
   activeItem: TrendItem | null;
   activeSelected: boolean;
   addedIds: ReadonlySet<string>;
   adding: boolean;
+  briefDraft?: string | null;
+  briefLoading?: boolean;
+  briefError?: string | null;
+  onSaveBrief?: () => void;
+  savingBrief?: boolean;
   items: TrendItem[];
   loading: boolean;
   query: string | null;
@@ -31,6 +48,11 @@ export function DeepDivePanel({
   activeSelected,
   addedIds,
   adding,
+  briefDraft,
+  briefLoading,
+  briefError,
+  onSaveBrief,
+  savingBrief,
   items,
   loading,
   query,
@@ -62,11 +84,48 @@ export function DeepDivePanel({
 
   return (
     <div className="space-y-6">
+      {(briefLoading || briefDraft || briefError) && (
+        <div className="rounded-xl border border-accent-red/30 bg-surface-card p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-text-secondary">
+              Show Prep Brief
+            </h3>
+            {briefDraft && (
+              <div className="flex items-center gap-2">
+                <CopyButton text={briefDraft} />
+                {onSaveBrief && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="accent"
+                    disabled={savingBrief}
+                    onClick={onSaveBrief}
+                  >
+                    {savingBrief ? 'Saving…' : 'Save to Show'}
+                  </Button>
+                )}
+              </div>
+            )}
+          </div>
+          {briefLoading ? (
+            <p className="text-xs text-text-muted">
+              Drafting show angles, hooks, and Shorts candidates…
+            </p>
+          ) : briefError ? (
+            <p className="text-xs text-accent-red">{briefError}</p>
+          ) : (
+            <pre className="max-h-80 overflow-y-auto whitespace-pre-wrap break-words rounded-lg border border-surface-border bg-surface p-3 text-xs leading-relaxed text-text-secondary">
+              {briefDraft}
+            </pre>
+          )}
+        </div>
+      )}
+
       {activeItem ? (
         <div className="bg-surface-card border border-surface-border rounded-xl overflow-hidden">
           <div className="flex items-center justify-between gap-3 p-4 border-b border-surface-border">
             <div className="min-w-0">
-              <div className="flex items-center gap-2 mb-1.5">
+              <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                 <SourceLogo source={activeItem.source} />
                 {activeItem.subreddit && (
                   <span className="text-[10px] font-mono text-text-muted">
@@ -104,19 +163,71 @@ export function DeepDivePanel({
                 alt=""
                 fill
                 className="object-cover"
+                unoptimized
               />
             </div>
           )}
 
           <div className="p-4 space-y-4">
-            <div className="flex items-center gap-3 text-[10px] text-text-muted font-mono">
+            <div className="flex flex-wrap items-center gap-3 text-[10px] text-text-muted font-mono">
               <span>
                 {activeItem.score.toLocaleString()}{' '}
-                {activeItem.source === 'youtube' ? 'views' : 'pts'}
+                {activeItem.source === 'youtube' ||
+                activeItem.source === 'watchlist'
+                  ? 'views'
+                  : activeItem.source === 'github'
+                    ? 'stars'
+                    : 'pts'}
               </span>
+              {typeof activeItem.velocityPerHour === 'number' &&
+                activeItem.velocityPerHour > 0 && (
+                  <span>
+                    {Math.round(activeItem.velocityPerHour).toLocaleString()}/hr
+                  </span>
+                )}
               <span>{activeItem.commentCount.toLocaleString()} comments</span>
+              {typeof activeItem.showScore === 'number' && (
+                <span>fit {activeItem.showScore}/100</span>
+              )}
               {activeItem.author && <span>by {activeItem.author}</span>}
             </div>
+
+            {activeItem.showReasons && activeItem.showReasons.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 text-[10px] font-mono">
+                {activeItem.showReasons.map((reason) => (
+                  <span
+                    key={reason}
+                    className="rounded border border-surface-border bg-surface-elevated px-2 py-0.5 text-text-secondary"
+                  >
+                    {reason}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {activeItem.clusterSources &&
+              activeItem.clusterSources.length >= 2 && (
+                <p className="text-xs text-text-secondary">
+                  Cross-platform convergence:{' '}
+                  <span className="font-mono text-text-primary">
+                    {activeItem.clusterSources
+                      .map((s) => SOURCE_LABELS[s])
+                      .join(' + ')}
+                  </span>
+                </p>
+              )}
+
+            {activeItem.coveredBy && (
+              <div className="rounded-lg border border-surface-border bg-surface-elevated/50 px-3 py-2 text-xs text-text-secondary">
+                Already covered on {activeItem.coveredBy.date}:{' '}
+                <Link
+                  href={activeItem.coveredBy.href}
+                  className="text-text-primary underline hover:text-accent-red"
+                >
+                  {activeItem.coveredBy.title}
+                </Link>
+              </div>
+            )}
 
             <div className="space-y-2">
               <h4 className="text-[10px] font-medium text-text-secondary uppercase tracking-widest">

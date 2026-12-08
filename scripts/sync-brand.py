@@ -48,7 +48,7 @@ if args.check:
         'apps/app/src/components/livestreams/TopicDrawingBoard.tsx': {'#000000'},
         'apps/app/src/app/(public)/home.module.scss': {'#0009'},
     }
-    for base in ('apps/app/src', 'apps/desktop/src', 'apps/web/src', 'packages/ui/src'):
+    for base in ('apps/app/src', 'apps/desktop/src', 'packages/ui/src'):
         for path in (root / base).rglob('*'):
             if path.suffix not in ('.tsx', '.ts', '.css', '.scss'):
                 continue

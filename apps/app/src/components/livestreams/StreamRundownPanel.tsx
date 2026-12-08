@@ -1,4 +1,6 @@
+import { LiveCueBar } from '@/components/livestreams/LiveCueBar';
 import { RundownSegments } from '@/components/livestreams/RundownSegments';
+import type { LiveMarker } from '@/lib/episode-production';
 import { getTalkingPoints } from '@/lib/livestream-sections';
 import type { LivestreamCard } from '@/lib/livestreams-ui';
 import { loadRundownSlides } from '@/lib/rundown-tweets';
@@ -9,8 +11,14 @@ import { loadRundownSlides } from '@/lib/rundown-tweets';
  */
 export async function StreamRundownPanel({
   cards,
+  initialMarkers,
+  isWritable,
+  slug,
 }: {
   cards: LivestreamCard[];
+  initialMarkers?: LiveMarker[];
+  isWritable?: boolean;
+  slug?: string;
 }) {
   const segments = getTalkingPoints(cards);
 
@@ -23,9 +31,18 @@ export async function StreamRundownPanel({
   }
 
   return (
-    <RundownSegments
-      segments={segments}
-      slides={await loadRundownSlides(segments)}
-    />
+    <div className="space-y-4">
+      {slug ? (
+        <LiveCueBar
+          initialMarkers={initialMarkers ?? []}
+          isWritable={Boolean(isWritable)}
+          slug={slug}
+        />
+      ) : null}
+      <RundownSegments
+        segments={segments}
+        slides={await loadRundownSlides(segments)}
+      />
+    </div>
   );
 }

@@ -2,7 +2,11 @@ import type { EpisodeLinkedInMeasurement, Topic } from '@shipshitshow/types';
 import { readLinkedInPosts } from '@/lib/linkedin-metrics-store';
 import { getTopicsForDate } from '@/lib/livestreams-store';
 import { fetchCampaignClicks } from '@/lib/posthog/client';
-import { buildEpisodeCampaign, extractEpisodeNumber } from '@/lib/utm';
+import {
+  buildDateEpisodeCampaign,
+  buildEpisodeCampaign,
+  extractEpisodeNumber,
+} from '@/lib/utm';
 
 /**
  * Joins the two halves of LinkedIn measurement for one episode (issue #20):
@@ -26,7 +30,10 @@ interface EpisodeIdentity {
  * topics exist, so anchoring on the slug keeps a campaign pointing at the same
  * episode after the rundown is edited.
  */
-function resolveEpisodeIdentity(topics: Topic[]): EpisodeIdentity {
+function resolveEpisodeIdentity(
+  topics: Topic[],
+  date: string,
+): EpisodeIdentity {
   for (const topic of topics) {
     const episodeNumber = extractEpisodeNumber(topic.content);
     if (episodeNumber === null) continue;
@@ -37,7 +44,13 @@ function resolveEpisodeIdentity(topics: Topic[]): EpisodeIdentity {
     };
   }
 
-  return { campaign: null, episodeNumber: null };
+  // Fallback to date-based campaign (`ep-YYMMDD-<slug>`) used by recent
+  // distribution packs when no numeric `#NN` marker is present.
+  const firstSlug = topics[0]?.slug ?? 'episode';
+  return {
+    campaign: buildDateEpisodeCampaign(date, firstSlug),
+    episodeNumber: null,
+  };
 }
 
 export async function getEpisodeLinkedInMeasurement(
@@ -48,7 +61,7 @@ export async function getEpisodeLinkedInMeasurement(
     readLinkedInPosts(date),
   ]);
 
-  const { campaign, episodeNumber } = resolveEpisodeIdentity(topics);
+  const { campaign, episodeNumber } = resolveEpisodeIdentity(topics, date);
 
   // No episode number means no campaign was ever minted, so there is nothing
   // for PostHog to have counted — a different fact from "counted, got zero".

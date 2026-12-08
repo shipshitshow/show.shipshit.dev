@@ -8,7 +8,6 @@ Read [github.com/shipshitshow/vault `AGENTS.md`](https://github.com/shipshitshow
 
 ## Apps
 - `apps/app` — public site and producer dashboard (Next.js 16, port 3001, deployed to show.shipshit.dev)
-- `apps/web` — retired marketing stub (Next.js 16, port 3000). Do not deploy it.
 - `apps/desktop` — local show management (Electron + Vite, local-only, no deployment)
 
 ## Packages
@@ -19,7 +18,6 @@ Read [github.com/shipshitshow/vault `AGENTS.md`](https://github.com/shipshitshow
 ```bash
 bun run dev           # all apps via turbo
 bun run dev:app       # producer dashboard only
-bun run dev:web       # landing page only
 bun run dev:desktop   # electron app only
 bun run check:types   # typecheck all packages
 bun run test          # bun test across packages

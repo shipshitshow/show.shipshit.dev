@@ -84,6 +84,7 @@ export type {
   XSurface,
 } from './rollup';
 export type {
+  TrendCoverageMatch,
   TrendItem,
   TrendSource,
   TrendSourceStatus,
@@ -110,7 +111,9 @@ export type {
   DateRange,
   MultiChannelReport,
   PerformancePlatform,
+  PeriodTotals,
   SocialPlatformStatus,
+  TrafficSourceMetric,
   VideoStats,
   VideoType,
   YouTubeCommentListResponse,
