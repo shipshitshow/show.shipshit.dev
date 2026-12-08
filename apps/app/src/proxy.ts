@@ -1,5 +1,6 @@
 import { clerkMiddleware } from '@clerk/nextjs/server';
 import { NextResponse } from 'next/server';
+import { resolveTalkingPointsMarkdownRewrite } from '@/lib/markdown-negotiation';
 import {
   classifyPath,
   evaluateProducerAccess,
@@ -9,7 +10,25 @@ import {
 } from '@/lib/producer-access';
 
 export default clerkMiddleware(async (auth, req) => {
-  if (classifyPath(req.nextUrl.pathname) === 'public') return;
+  if (classifyPath(req.nextUrl.pathname) === 'public') {
+    const isReadMethod = req.method === 'GET' || req.method === 'HEAD';
+    const isNextInternal =
+      req.headers.has('rsc') || req.headers.has('next-router-prefetch');
+    if (isReadMethod && !isNextInternal) {
+      const markdownPath = resolveTalkingPointsMarkdownRewrite(
+        req.nextUrl.pathname,
+        req.headers.get('accept'),
+      );
+      if (markdownPath) {
+        const rewriteUrl = req.nextUrl.clone();
+        rewriteUrl.pathname = markdownPath;
+        const response = NextResponse.rewrite(rewriteUrl);
+        response.headers.set('Vary', 'Accept');
+        return response;
+      }
+    }
+    return;
+  }
   const access = evaluateProducerAccess((await auth()).userId);
   if (access.ok) return;
 

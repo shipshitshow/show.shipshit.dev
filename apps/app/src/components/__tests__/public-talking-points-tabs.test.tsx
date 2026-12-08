@@ -1,8 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { StreamArtifactsPanel } from '@/components/artifacts/StreamArtifactsPanel';
+import { CoHostAgentHeaderActions } from '@/components/livestreams/CoHostAgentActions';
 import { PublicTalkingPointsTabs } from '@/components/livestreams/PublicTalkingPointsTabs';
+import { StreamPromptsPanel } from '@/components/livestreams/StreamPromptsPanel';
 import { ARTIFACTS } from '@/lib/artifacts/registry';
+import type { CoHostAgentBrief } from '@/lib/talking-points-llms';
 
 describe('public livestream notes', () => {
   test('offer an Artifacts tab next to the existing tabs', () => {
@@ -41,5 +44,39 @@ describe('public livestream notes', () => {
     );
     expect(markup).toContain('No artifacts are attached');
     expect(markup).not.toContain('href="/artifacts/');
+  });
+
+  test('renders header agent actions and the Co-Host Agent Prompt card in Prompts', () => {
+    const brief: CoHostAgentBrief = {
+      date: '2026-12-08',
+      llmsPath: '/talking-points/2026-12-08/llms.txt',
+      llmsText: '# Brief',
+      llmsUrl: 'https://show.shipshit.dev/talking-points/2026-12-08/llms.txt',
+      pageUrl: 'https://show.shipshit.dev/talking-points/2026-12-08',
+      prompt: 'Read the full talking points here.',
+      title: 'Did AI Just Break Encryption?',
+    };
+
+    const headerMarkup = renderToStaticMarkup(
+      <CoHostAgentHeaderActions
+        llmsPath={brief.llmsPath}
+        prompt={brief.prompt}
+      />,
+    );
+    expect(headerMarkup).toContain('Copy for Agent');
+    expect(headerMarkup).toContain(
+      'href="/talking-points/2026-12-08/llms.txt"',
+    );
+
+    const promptsMarkup = renderToStaticMarkup(
+      <StreamPromptsPanel brief={brief} cards={[]} />,
+    );
+    expect(promptsMarkup).toContain('Co-Host Agent Prompt');
+    expect(promptsMarkup).toContain('Copy prompt');
+    expect(promptsMarkup).toContain('Copy full brief (.md)');
+    expect(promptsMarkup).toContain(
+      'href="/talking-points/2026-12-08/llms.txt?download=1"',
+    );
+    expect(promptsMarkup).toContain('Read the full talking points here.');
   });
 });
