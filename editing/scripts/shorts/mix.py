@@ -152,10 +152,21 @@ def main():
     dur = float(subprocess.run([FP, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(pre)],
                                capture_output=True, text=True, check=True).stdout)
     frames = work / "bfr"
-    broll = frames.is_dir() and any(frames.glob("f*.png")) and cfg.get("mix", {}).get("broll_xy") is not None
+    broll_file = mix.get("broll_file")
+    broll_mov = None
+    if broll_file:
+        bp = Path(broll_file).expanduser()
+        broll_mov = bp if bp.is_absolute() else work / bp
+        if not broll_mov.is_file():
+            sys.exit(f"error: mix.broll_file not found: {broll_mov}")
+    broll_pngs = frames.is_dir() and any(frames.glob("f*.png"))
+    broll = (broll_mov is not None or broll_pngs) and cfg.get("mix", {}).get("broll_xy") is not None
     ins = ["-i", str(pre)]
     if broll:
-        ins += ["-framerate", "30", "-start_number", "0", "-i", str(frames / "f%05d.png")]
+        if broll_mov is not None:
+            ins += ["-i", str(broll_mov)]
+        else:
+            ins += ["-framerate", "30", "-start_number", "0", "-i", str(frames / "f%05d.png")]
     ins += ["-stream_loop", "-1", "-i", str(Path(a.assets) / mix["music"])]
     for _ in mix["whooshes_ms"]:
         ins += ["-i", str(Path(a.assets) / mix["whoosh"])]

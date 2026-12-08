@@ -2,10 +2,12 @@
 
 A chapter in chapters.json may carry an optional "motion" list. Four kinds of item, all declarative:
 
-  broll    video or image over the hosts: "mode": "cutaway" (full frame) or "overlay" (a "box" on the plate)
+  broll    video or image over/behind the hosts: "mode": "cutaway" (full frame), "overlay" (a "box" on the plate),
+           or "behind" (alpha animation behind the matted speaker over a blurred/dimmed room, 2 Dec 2026 rule)
   mascot   sprite or alpha video in a corner, sliding in and out (hard edges, no alpha fade)
   layout   switch the plate to a named layout for a window (hard cut in, hard cut out)
   pop      short text emphasis, white or red, timed from a spoken keyword or an explicit time
+  push_in  slow push-in on long single-speaker runs (template.PUSH_IN: <=0.0035/s, capped at <=1.10x)
 
 Times are SOURCE seconds (or MM:SS), the same clock as "start", "end" and "drop". They are mapped to the
 chapter clock through the kept segments, so a time inside a dropped span or outside the chapter is an error.
@@ -31,7 +33,7 @@ from typing import Callable
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import template as T  # noqa: E402  (the shared design template)
 
-MOTION_VERSION = 1          # part of the video cache key of a chapter that has motion; never of one without
+MOTION_VERSION = 2          # part of the video cache key of a chapter that has motion; never of one without
 W, H = 1920, 1080           # design coordinates: every rect in chapters.json is in 1920x1080 pixels
 FPS = 60
 SAFE = (96, 96, 1824, 984)  # 5% margin on every edge (brand/placement.md)
@@ -43,9 +45,13 @@ HOSTS_SHARE_MIN = 0.80      # hosts on screen at least 80% of the runtime (brand
 POP_MIN_S = 1.2             # a pop stays up at least this long (word end or this, whichever is later)
 POP_ANIM_S = 0.18           # pop scale-in: 70% to 100%, ease-out, then a hard cut away
 MASCOT_ANIM_S = 0.25        # mascot slide in / out
+BEHIND_BLUR_SIGMA = 18      # room Gaussian blur behind a matted speaker (2 Dec 2026 rule)
+BEHIND_ROOM_DIM = 0.55      # room brightness behind a matted speaker while animation plays
+PUSH_IN_MAX_RATE = T.PUSH_IN["rate"]   # 0.0035 / s (template.py)
+PUSH_IN_MAX_SCALE = T.PUSH_IN["max"]   # 1.10x cap (template.py)
 RED = T.RED                 # brand red #E83B3B (template.py)
 WHITE = (255, 255, 255)
-KINDS = ("broll", "mascot", "layout", "pop")
+KINDS = ("broll", "mascot", "layout", "pop", "push_in")
 OVERLAY_KINDS = ("mascot", "pop", "broll")
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp"}
 EPS = 1e-6
@@ -82,8 +88,9 @@ class Item:
     b: float = 0.0
     spec: dict = field(default_factory=dict)
     asset: Path | None = None       # file to read (for a pop: the rendered text PNG, set by the runner)
+    matte: Path | None = None       # host matte video for broll mode "behind" (set explicitly or by the runner)
     rect: Rect | None = None        # on-screen box in design pixels; None for a full-frame item
-    mode: str = ""                  # broll: cutaway | overlay
+    mode: str = ""                  # broll: cutaway | overlay | behind
     layout: str = ""                # layout: name
     text: str = ""                  # pop
     color: str = "white"            # pop
@@ -92,6 +99,8 @@ class Item:
     enter: float = 0.0              # mascot slide in / out, seconds
     exit: float = 0.0
     seek: float = 0.0               # start offset inside a video asset
+    rate: float = PUSH_IN_MAX_RATE  # push_in: scale per second
+    max_scale: float = PUSH_IN_MAX_SCALE  # push_in: maximum scale
     label: str = ""
 
     @property
@@ -355,6 +364,8 @@ def _parse_item(i: int, spec, ctx: Ctx, errors: list, warns: list) -> Item | Non
             _broll_item(it, spec, ctx, errors, warns)
         elif kind == "mascot":
             _mascot_item(it, spec, ctx, errors, warns)
+        elif kind == "push_in":
+            _push_in_item(it, spec, ctx, errors, warns)
         else:
             _pop_item(it, spec, ctx, errors, warns)
     except ValueError as e:
@@ -379,8 +390,8 @@ def _layout_item(it: Item, spec: dict, ctx: Ctx, errors: list, warns: list) -> N
 def _broll_item(it: Item, spec: dict, ctx: Ctx, errors: list, warns: list) -> None:
     it.asset = _asset(spec, ctx, errors)
     it.mode = spec.get("mode", "cutaway")
-    if it.mode not in ("cutaway", "overlay"):
-        errors.append("mode must be \"cutaway\" or \"overlay\"")
+    if it.mode not in ("cutaway", "overlay", "behind"):
+        errors.append("mode must be \"cutaway\", \"overlay\" or \"behind\"")
         return
     it.seek = time_value(spec.get("from", 0))
     if it.mode == "overlay":
@@ -388,11 +399,36 @@ def _broll_item(it: Item, spec: dict, ctx: Ctx, errors: list, warns: list) -> No
             errors.append("an overlay needs a \"box\": [x, y, w, h] in 1920x1080 pixels, away from the hosts' faces")
             return
         it.rect = xyxy(spec["box"], "box")
+    elif it.mode == "behind":
+        raw_matte = spec.get("matte")
+        if raw_matte:
+            mp = Path(str(raw_matte)).expanduser()
+            mp = mp if mp.is_absolute() else ctx.base_dir / mp
+            if not ctx.exists(mp):
+                errors.append(f"missing matte file: {raw_matte}")
+                return
+            it.matte = mp
     if it.asset and ctx.asset_dur and not it.is_image:
         d = ctx.asset_dur(it.asset)
         if d is not None and d - it.seek < it.b - it.a - 0.05:
             warns.append(f"motion[{it.idx}]: b-roll is {d - it.seek:.1f} s but the window is {it.b - it.a:.1f} s; the hosts show again after it ends")
     it.label = f"{it.mode} {Path(str(spec.get('asset', ''))).name}"
+
+
+def _push_in_item(it: Item, spec: dict, ctx: Ctx, errors: list, warns: list) -> None:
+    rate = float(spec.get("rate", PUSH_IN_MAX_RATE))
+    max_scale = float(spec.get("max", PUSH_IN_MAX_SCALE))
+    if rate <= 0 or rate > PUSH_IN_MAX_RATE + 1e-9:
+        errors.append(f"push_in rate {rate:g} must be in (0, {PUSH_IN_MAX_RATE:g}] (template.PUSH_IN)")
+        return
+    if max_scale <= 1.0 or max_scale > PUSH_IN_MAX_SCALE + 1e-9:
+        errors.append(f"push_in max {max_scale:g} must be in (1.0, {PUSH_IN_MAX_SCALE:g}] (template.PUSH_IN)")
+        return
+    if it.b - it.a < MERGE_S:
+        warns.append(f"motion[{it.idx}]: push_in window {it.b - it.a:.1f} s is short; reserve push_in for long single-speaker runs")
+    it.rate = rate
+    it.max_scale = max_scale
+    it.label = f"push_in {rate:g}/s max {max_scale:g}x"
 
 
 def _mascot_item(it: Item, spec: dict, ctx: Ctx, errors: list, warns: list) -> None:
@@ -453,7 +489,7 @@ def check(items: list[Item], ctx: Ctx, errors: list, warns: list) -> None:
                 errors.append(f"motion[{it.idx}]: only {gap:.2f} s back on the plate between two layouts (under {MIN_WINDOW_S} s)")
             elif MIN_WINDOW_S <= gap < MERGE_S and gap > 0:
                 warns.append(f"motion[{it.idx}]: {gap:.1f} s back on the plate between two layouts (under {MERGE_S:g} s: merge)")
-    for kind in ("broll", "mascot", "pop"):
+    for kind in ("broll", "mascot", "pop", "push_in"):
         same = sorted((x for x in items if x.kind == kind), key=lambda x: x.a)
         for p, q in zip(same, same[1:]):
             if overlap_s(p, q):
@@ -515,7 +551,8 @@ def key_payload(base: dict, items: list[Item], stat_key: Callable) -> dict:
     for x in items:
         spec = {k: v for k, v in x.spec.items() if k != "_def"}
         sig.append({"k": x.kind, "a": round(x.a, 4), "b": round(x.b, 4), "spec": spec, "rect": x.rect,
-                    "def": x.spec.get("_def"), "asset": stat_key(x.asset) if x.asset and x.kind != "pop" else None})
+                    "def": x.spec.get("_def"), "asset": stat_key(x.asset) if x.asset and x.kind != "pop" else None,
+                    "matte": stat_key(x.matte) if x.matte else None})
     return {**base, "motion": {"v": MOTION_VERSION, "items": sig}}
 
 
@@ -559,10 +596,11 @@ def input_args(it: Item, fps: int) -> list:
     return (["-ss", f"{it.seek:.4f}"] if it.seek else []) + ["-t", d, "-i", it.asset]
 
 
-def motion_parts(segs: list, a0: float, h: int, fps: int, items: list[Item]) -> tuple[list[list], list[str]]:
+def motion_parts(segs: list, a0: float, h: int, fps: int, items: list[Item],
+                 asterisk: Path | None = None) -> tuple[list[list], list[str]]:
     """(extra ffmpeg inputs, filter parts). Input 0 is the source; the graph ends in [v] like the plain graph.
-    Layer order: plate, layouts, b-roll, mascot, pop. Every overlay is gated by `enable`, so frames outside the
-    windows are the plate's own, untouched."""
+    Layer order: plate, layouts, push_in, b-roll (cutaway / overlay / behind-matted-host), mascot, pop, asterisk.
+    Every overlay is gated by `enable`, so frames outside the windows are the plate's own, untouched."""
     k = h / H
     wo = _even(W * k)
     parts, labels = base_parts(segs, a0, h, fps)
@@ -601,8 +639,34 @@ def motion_parts(segs: list, a0: float, h: int, fps: int, items: list[Item]) -> 
             ls.append(f"[l{j}s{q}]")
         parts.append(concat_part(ls, f"lay{j}"))
         overlay(f"lay{j}", f"0:0:enable='{'+'.join(_window(x) for x in its)}':eof_action=pass")
+    for j, it in enumerate(x for x in items if x.kind == "push_in"):
+        # Slow push-in on long single-speaker runs (template.PUSH_IN): dynamic scale + center crop, no zoompan
+        sc = f"min({_ev(it.max_scale)},1+{_ev(it.rate)}*max(0,t-{_ev(it.a)}))"
+        parts.append(f"[{cur}]split=2[pi_base{j}][pi_src{j}]")
+        parts.append(f"[pi_src{j}]scale=w='trunc(iw*{sc}/2)*2':h='trunc(ih*{sc}/2)*2':eval=frame:flags=bicubic,"
+                     f"crop={wo}:{h}:(iw-{wo})/2:(ih-{h})*0.42,setsar=1,format=yuv420p[pi_z{j}]")
+        cur = f"pi_base{j}"
+        overlay(f"pi_z{j}", f"0:0:enable='{_window(it)}':eof_action=pass")
     for j, it in enumerate(x for x in items if x.kind == "broll"):
         i = add_input(it)
+        if it.mode == "behind":
+            if it.matte is None:
+                raise ValueError(f"motion[{it.idx}]: broll mode 'behind' needs a host matte file")
+            inputs.append(["-i", it.matte])
+            mi = len(inputs)
+            parts.append(f"[{cur}]split=3[bh_o{j}][bh_r{j}][bh_h{j}]")
+            parts.append(f"[bh_r{j}]gblur=sigma={BEHIND_BLUR_SIGMA},"
+                         f"colorchannelmixer=rr={BEHIND_ROOM_DIM}:gg={BEHIND_ROOM_DIM}:bb={BEHIND_ROOM_DIM}[bh_bg{j}]")
+            parts.append(f"[{i}:v]format=rgba,scale={wo}:{h}:force_original_aspect_ratio=decrease:flags=lanczos,"
+                         f"pad={wo}:{h}:(ow-iw)/2:(oh-ih)/2:color=0x00000000,setsar=1,format=yuva420p,fps={fps},"
+                         f"setpts=PTS-STARTPTS+{_ev(it.a)}/TB[bh_a{j}]")
+            parts.append(f"[bh_bg{j}][bh_a{j}]overlay=0:0:enable='{_window(it)}':eof_action=pass[bh_comp{j}]")
+            parts.append(f"[{mi}:v]scale={wo}:{h}:flags=bicubic,format=gray,fps={fps}[bh_m{j}]")
+            parts.append(f"[bh_h{j}][bh_m{j}]alphamerge[bh_fg{j}]")
+            parts.append(f"[bh_comp{j}][bh_fg{j}]overlay=0:0:enable='{_window(it)}':eof_action=pass[bh_out{j}]")
+            cur = f"bh_o{j}"
+            overlay(f"bh_out{j}", f"0:0:enable='{_window(it)}':eof_action=pass")
+            continue
         if it.mode == "cutaway":
             bw, bh, ox, oy = wo, h, 0, 0
         else:
@@ -632,6 +696,13 @@ def motion_parts(segs: list, a0: float, h: int, fps: int, items: list[Item]) -> 
         parts.append(f"[{i}:v]format=rgba,setpts=PTS-STARTPTS+{_ev(it.a)}/TB,"
                      f"scale=w='trunc(iw*(0.7+0.3*{e})/2)*2':h='trunc(ih*(0.7+0.3*{e})/2)*2':eval=frame:flags=bicubic,format=yuva420p[p{j}]")
         overlay(f"p{j}", f"x='{cx}-overlay_w/2':y='{cy}-overlay_h/2':enable='{_window(it)}':eof_action=pass")
+    if asterisk is not None:
+        inputs.append(["-i", asterisk])
+        ai = len(inputs)
+        ax, ay = round(ASTERISK[0] * k), round(ASTERISK[1] * k)
+        aw, ah = _even((ASTERISK[2] - ASTERISK[0]) * k), _even((ASTERISK[3] - ASTERISK[1]) * k)
+        parts.append(f"[{ai}:v]format=rgba,scale={aw}:{ah}:flags=lanczos[ast]")
+        overlay("ast", f"{ax}:{ay}:enable='1':eof_action=pass")
     if cur == "base":
         parts.append("[base]null[v]")
     else:

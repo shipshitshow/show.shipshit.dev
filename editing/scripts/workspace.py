@@ -23,7 +23,7 @@ REPO = Path(__file__).resolve().parents[2]
 ROOT = Path(os.environ.get("SHIPSHITSHOW_CONTENT_ROOT", "~/content/brands/shipshitshow")).expanduser().resolve()
 LABS = Path(os.environ["SHIPSHITSHOW_LABS_ROOT"]).expanduser().resolve() if os.environ.get("SHIPSHITSHOW_LABS_ROOT") else ROOT.parent.parent / "_labs" / ROOT.name
 FOLDERS = ("raws", "assets", "outputs", "versions", "final")
-EPISODE_FOLDERS = ("raw", "out", "prompts")
+EPISODE_FOLDERS = ("raw", "out", "prompts", "final", "work")
 # An episode is projects/<YYYY-MM-DD>_<YYMMDD> with episode.json and the shared
 # recording in raw/. Each deliverable inside it is a project under out/:
 # out/video or out/shorts/<slug>. Project ids stay <YYMMDD>/video,
@@ -45,16 +45,37 @@ def episode_dir(episode_id: str, create: bool = False) -> Path:
     return ROOT / "projects" / f"20{episode_id[:2]}-{episode_id[2:4]}-{episode_id[4:]}_{episode_id}"
 
 
-def graded_source(path: Path) -> Path:
+def _grade_guard_state(raw_path: Path) -> dict | None:
+    """Read out/grade/guard.json for the episode owning `raw_path`, if present."""
+    guard = raw_path.parent.parent / "out" / "grade" / "guard.json"
+    if not guard.is_file():
+        return None
+    try:
+        return json.loads(guard.read_text())
+    except (ValueError, OSError):
+        return None
+
+
+def graded_source(path: Path, require_approved: bool = False) -> Path:
     """Colour-corrected sibling of a recording (<stem>.graded<suffix>, written by grade/grade.py) when it is current.
 
     A corrected file older than the recording is stale: the recording is returned and a note goes to stderr.
+    If out/grade/guard.json records a failed skin-tone guard (4 Dec 2026 rule), the graded copy is rejected.
+    When `require_approved` is True (recap default until one episode passes owner review), only a guard-passed
+    and owner-approved grade is used; otherwise the ungraded raw is returned.
     """
     graded = path.with_name(f"{path.stem}.graded{path.suffix}")
     if not (graded.exists() and path.exists()):
         return path
     if graded.stat().st_mtime < path.stat().st_mtime:
         print(f"note: {graded.name} is older than {path.name}; using the uncorrected recording", file=sys.stderr)
+        return path
+    guard = _grade_guard_state(path)
+    if guard is not None and not guard.get("passed"):
+        print(f"note: {graded.name} failed the skin-tone guard; using the uncorrected recording", file=sys.stderr)
+        return path
+    if require_approved and not (guard and guard.get("passed") and guard.get("owner_approved")):
+        print(f"note: {graded.name} is not skin-guard owner-approved; using the uncorrected recording", file=sys.stderr)
         return path
     return graded
 
@@ -101,16 +122,21 @@ def episode_of(project: Path) -> Path | None:
 
 
 def ensure_episode(episode_id: str) -> Path:
-    """Create projects/<date>_<YYMMDD> with raw/, out/ and episode.json unless it already exists."""
+    """Create projects/<date>_<YYMMDD> with raw/, final/, work/, out/, project.md and episode.json (3 Dec layout)."""
     episode = episode_dir(episode_id, create=True)
     if (episode / "episode.json").exists():
         return episode
     date = f"20{episode_id[:2]}-{episode_id[2:4]}-{episode_id[4:]}"
     show_data = f"apps/app/data/livestream/{date}"
     (episode / "raw").mkdir(parents=True, exist_ok=True)
+    (episode / "final").mkdir(exist_ok=True)
+    (episode / "work").mkdir(exist_ok=True)
     (episode / "out").mkdir(exist_ok=True)
+    proj_md = episode / "project.md"
+    if not proj_md.exists():
+        proj_md.write_text(f"# Episode {episode_id} ({date})\n\n- Recording: `raw/{episode_id}.mp4`\n- Finals (1920x1080 / 1080x1920 only): `final/`\n- Work intermediates (purged after publish): `work/`\n")
     write_json(episode / "episode.json", {
-        "schema_version": 1,
+        "schema_version": 2,
         "id": episode_id,
         "recording_date": date,
         "show_data": show_data if (REPO / show_data).is_dir() else None,
@@ -381,8 +407,15 @@ def promote(slug: str) -> None:
     sources = artifact_sources(project, manifest)
     check_delivery(project, manifest, sources)
     media = probe(sources["video.mp4"])
-    if not any(s.get("codec_type") == "video" for s in media["streams"]):
+    vstreams = [s for s in media["streams"] if s.get("codec_type") == "video"]
+    if not vstreams:
         raise ValueError("video.mp4 has no video stream.")
+    proj_kind = json.loads((project / "project.json").read_text()).get("kind")
+    vw, vh = int(vstreams[0].get("width", 0)), int(vstreams[0].get("height", 0))
+    if proj_kind == "recap" and (vw, vh) != (1920, 1080):
+        raise ValueError(f"Recap final must be 1920x1080 (vault 3 Dec rule), got {vw}x{vh}.")
+    if proj_kind == "short" and (vw, vh) != (1080, 1920):
+        raise ValueError(f"Short final must be 1080x1920, got {vw}x{vh}.")
     for absolute in manifest.get("external_artifacts", {}).values():
         if not Path(absolute).is_file():
             raise ValueError("External artifact is missing.")
@@ -441,6 +474,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, epilog=f"Media root: {ROOT} (SHIPSHITSHOW_CONTENT_ROOT); labs: {LABS} (SHIPSHITSHOW_LABS_ROOT).")
     sub = parser.add_subparsers(dest="command", required=True)
     create = sub.add_parser("init"); create.add_argument("project"); create.add_argument("--kind", choices=("recap", "short", "branding", "design"))
+    ep_init = sub.add_parser("init-episode", help="Create the 3 Dec episode folder (raw/, final/, work/, project.md, episode.json).")
+    ep_init.add_argument("episode_id", help="Episode id YYMMDD (e.g. 261208)")
     inspect = sub.add_parser("audit"); inspect.add_argument("--project")
     review = sub.add_parser("sign-off", help="Record explicit approval after a human watches and listens.")
     review.add_argument("project")
@@ -453,6 +488,10 @@ def main() -> None:
     try:
         if args.command == "init":
             initialize(args.project, args.kind)
+        elif args.command == "init-episode":
+            if not EPISODE.fullmatch(args.episode_id):
+                raise ValueError("Use a 6-digit episode id YYMMDD, e.g. 261208.")
+            print(ensure_episode(args.episode_id))
         elif args.command == "sign-off":
             sign_off(args.project, args.reviewer, args.evidence, args.sha256, args.approved_at)
         elif args.command == "promote":

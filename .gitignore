@@ -138,7 +138,15 @@ editing/scripts/matte/*
 !editing/scripts/grade/
 editing/scripts/grade/*
 !editing/scripts/grade/grade.py
+!editing/scripts/grade/test_grade.py
 !editing/scripts/grade/README.md
+!editing/scripts/motion_kit/
+editing/scripts/motion_kit/*
+!editing/scripts/motion_kit/kit.html
+!editing/scripts/motion_kit/kit.js
+!editing/scripts/motion_kit/render_motion.mjs
+!editing/scripts/motion_kit/validate_motion.py
+!editing/scripts/motion_kit/test_motion_kit.py
 __pycache__/
 
 # Private thumbnail catalogue and local image drafts

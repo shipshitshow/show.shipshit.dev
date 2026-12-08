@@ -296,6 +296,33 @@ class KeyAndGraphTests(unittest.TestCase):
         vid = m.Item("broll", 0, 0, 1, a=2.0, b=5.0, asset=Path("a.mp4"), seek=1.5)
         self.assertEqual(m.input_args(vid, 60)[:2], ["-ss", "1.5000"])
 
+    def test_behind_mode_composites_animation_behind_matted_host(self):
+        items, errs, warns = build([
+            {"type": "broll", "mode": "behind", "asset": "anim.mov", "matte": "matte.mp4", "at": 102, "dur": 15},
+        ], asset_dur=lambda p: 15.0)
+        self.assertEqual(errs, [])
+        self.assertEqual(warns, [])  # behind-host never counts against 80% hosts-on-screen rule
+        inputs, parts = m.motion_parts(SEGS, 100.0, 1080, 60, items, asterisk=Path("ast.png"))
+        g = ";".join(parts)
+        self.assertEqual(len(inputs), 3)  # anim, matte, asterisk
+        self.assertIn("gblur=sigma=18", g)
+        self.assertIn("alphamerge", g)
+        self.assertIn("overlay=1680:96", g)
+        for banned in ("fade", "zoompan", "xfade", "blend"):
+            self.assertNotIn(banned, g)
+
+    def test_push_in_enforces_template_limits_and_avoids_zoompan(self):
+        bad_rate = joined(build([{"type": "push_in", "at": 102, "dur": 12, "rate": 0.02}])[1])
+        self.assertIn("template.PUSH_IN", bad_rate)
+        bad_max = joined(build([{"type": "push_in", "at": 102, "dur": 12, "max": 1.25}])[1])
+        self.assertIn("template.PUSH_IN", bad_max)
+        items, errs, warns = build([{"type": "push_in", "at": 102, "dur": 15}])
+        self.assertEqual((errs, warns), ([], []))
+        _, parts = m.motion_parts(SEGS, 100.0, 1080, 60, items)
+        g = ";".join(parts)
+        self.assertIn("min(1.1,1+0.0035*max(0,t-2))", g)
+        self.assertNotIn("zoompan", g)
+
 
 if __name__ == "__main__":
     unittest.main()

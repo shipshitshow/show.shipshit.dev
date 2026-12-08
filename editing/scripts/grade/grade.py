@@ -29,7 +29,10 @@ import time
 from fractions import Fraction
 from pathlib import Path
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # stdlib-only unit tests (CI) test the pure skin-tone guard without numpy
+    np = None
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import workspace  # noqa: E402  (shared content-root and episode lookup)
@@ -59,6 +62,92 @@ HOSTS = ("V", "M")
 CURVES = re.compile(r"[0-9./ ]+")
 BALANCE = re.compile(r"[a-z]{2}=-?[0-9.]+(:[a-z]{2}=-?[0-9.]+)*")
 
+# Numeric skin-tone drift guard (vault brand/editing.md, 4 Dec 2026: 261124 grade turned Mitchell orange).
+# Compares the same sampled frames in raw vs graded; rejects and renames .graded.mp4 if either host drifts.
+GUARD_MAX_HUE_DRIFT_DEG = 8.0      # max HSV hue shift between raw and graded skin
+GUARD_MAX_SAT_DRIFT = 0.12         # max HSV saturation shift (catches orange oversaturation)
+GUARD_MAX_RG = 1.52                # hard r/g ceiling (orange skin guard)
+GUARD_MIN_RG = 1.24                # hard r/g floor (sickly green/cyan guard)
+GUARD_LUMA_PAD = 4.0               # margin outside LUMA_BAND after grading
+GUARD_INBAND_LUMA_DRIFT = 4.0      # max luma drift for a host already inside the bands in raw
+GUARD_INBAND_RG_DRIFT = 0.025      # max r/g drift for a host already inside the bands in raw
+GUARD_INBAND_HUE_DRIFT = 3.0       # max hue drift (deg) for a host already inside the bands in raw
+
+
+def rgb_to_hsv_deg(rgb) -> tuple[float, float, float]:
+    """(hue_deg 0..360, sat 0..1, val 0..1) from an sRGB triplet 0..255. Pure Python."""
+    r, g, b = (float(c) / 255.0 for c in rgb)
+    mx, mn = max(r, g, b), min(r, g, b)
+    d = mx - mn
+    if d <= 1e-9:
+        h = 0.0
+    elif mx == r:
+        h = (60.0 * ((g - b) / d)) % 360.0
+    elif mx == g:
+        h = (60.0 * ((b - r) / d) + 120.0) % 360.0
+    else:
+        h = (60.0 * ((r - g) / d) + 240.0) % 360.0
+    s = 0.0 if mx <= 1e-9 else d / mx
+    return h, s, mx
+
+
+def hue_diff_deg(a: float, b: float) -> float:
+    """Smallest angular distance (0..180 deg) between two hues."""
+    d = abs(a - b) % 360.0
+    return 360.0 - d if d > 180.0 else d
+
+
+def evaluate_skin_guard(raw_hosts: dict, graded_hosts: dict) -> dict:
+    """Compare raw vs graded skin stats per host measured on the same timestamps.
+
+    Returns {"passed": bool, "reasons": [str, ...], "hosts": {host: {...}}}. Pure Python (unit-tested in CI).
+    """
+    reasons: list[str] = []
+    hosts_out: dict = {}
+    for host in HOSTS:
+        r, g = raw_hosts.get(host), graded_hosts.get(host)
+        if not r:
+            hosts_out[host] = {"status": "skipped", "reason": "no skin found in raw"}
+            continue
+        if not g:
+            msg = f"{host}: skin mask lost after grading"
+            reasons.append(msg)
+            hosts_out[host] = {"status": "fail", "reason": msg}
+            continue
+        rh, rs, _ = rgb_to_hsv_deg(r["rgb"])
+        gh, gs, _ = rgb_to_hsv_deg(g["rgb"])
+        dhue = round(hue_diff_deg(rh, gh), 2)
+        dsat = round(abs(gs - rs), 3)
+        dluma = round(abs(g["luma"] - r["luma"]), 2)
+        drg = round(abs(g["rg"] - r["rg"]), 3)
+        host_errs: list[str] = []
+        if g["rg"] > GUARD_MAX_RG:
+            host_errs.append(f"{host}: graded r/g {g['rg']:.3f} exceeds orange ceiling {GUARD_MAX_RG}")
+        if g["rg"] < GUARD_MIN_RG:
+            host_errs.append(f"{host}: graded r/g {g['rg']:.3f} below cool floor {GUARD_MIN_RG}")
+        if not (LUMA_BAND[0] - GUARD_LUMA_PAD <= g["luma"] <= LUMA_BAND[1] + GUARD_LUMA_PAD):
+            host_errs.append(f"{host}: graded luma {g['luma']:.1f} outside band {LUMA_BAND[0]}-{LUMA_BAND[1]} (±{GUARD_LUMA_PAD:g})")
+        if dhue > GUARD_MAX_HUE_DRIFT_DEG:
+            host_errs.append(f"{host}: skin hue drifted {dhue:.1f} deg (limit {GUARD_MAX_HUE_DRIFT_DEG:g} deg)")
+        if dsat > GUARD_MAX_SAT_DRIFT:
+            host_errs.append(f"{host}: skin saturation drifted {dsat:.3f} (limit {GUARD_MAX_SAT_DRIFT:g})")
+        if in_band(r):
+            if dluma > GUARD_INBAND_LUMA_DRIFT:
+                host_errs.append(f"{host}: raw was already in band, luma drifted {dluma:.1f} (limit {GUARD_INBAND_LUMA_DRIFT:g})")
+            if drg > GUARD_INBAND_RG_DRIFT:
+                host_errs.append(f"{host}: raw was already in band, r/g drifted {drg:.3f} (limit {GUARD_INBAND_RG_DRIFT:g})")
+            if dhue > GUARD_INBAND_HUE_DRIFT:
+                host_errs.append(f"{host}: raw was already in band, hue drifted {dhue:.1f} deg (limit {GUARD_INBAND_HUE_DRIFT:g} deg)")
+        reasons.extend(host_errs)
+        hosts_out[host] = {
+            "status": "fail" if host_errs else "pass",
+            "raw": {"luma": r["luma"], "rg": r["rg"], "rgb": r["rgb"], "hue": round(rh, 2), "sat": round(rs, 3)},
+            "graded": {"luma": g["luma"], "rg": g["rg"], "rgb": g["rgb"], "hue": round(gh, 2), "sat": round(gs, 3)},
+            "delta": {"luma": dluma, "rg": drg, "hue_deg": dhue, "sat": dsat},
+            "reasons": host_errs,
+        }
+    return {"passed": not reasons, "reasons": reasons, "hosts": hosts_out}
+
 
 def die(msg: str) -> None:
     sys.exit(f"error: {msg}")
@@ -71,7 +160,22 @@ def find_bin(name: str) -> str:
     return shutil.which(name) or die(f"{name} not found (set ${name.upper()})")
 
 
-FFMPEG, FFPROBE = find_bin("ffmpeg"), find_bin("ffprobe")
+FFMPEG: str | None = None
+FFPROBE: str | None = None
+
+
+def _ffmpeg() -> str:
+    global FFMPEG
+    if not FFMPEG:
+        FFMPEG = find_bin("ffmpeg")
+    return FFMPEG
+
+
+def _ffprobe() -> str:
+    global FFPROBE
+    if not FFPROBE:
+        FFPROBE = find_bin("ffprobe")
+    return FFPROBE
 
 
 def run(cmd: list, **kw) -> subprocess.CompletedProcess:
@@ -82,7 +186,7 @@ def run(cmd: list, **kw) -> subprocess.CompletedProcess:
 
 
 def ffm(*args) -> subprocess.CompletedProcess:
-    return run([FFMPEG, "-hide_banner", "-nostdin", "-y", "-v", "error", *args])
+    return run([_ffmpeg(), "-hide_banner", "-nostdin", "-y", "-v", "error", *args])
 
 
 def stat_key(path: Path) -> list:
@@ -111,7 +215,7 @@ class Episode:
             die(f"source video not found: {self.source}")
 
     def probe(self, path: Path) -> dict:
-        s = json.loads(run([FFPROBE, "-v", "error", "-select_streams", "v:0", "-of", "json", "-show_entries",
+        s = json.loads(run([_ffprobe(), "-v", "error", "-select_streams", "v:0", "-of", "json", "-show_entries",
                             "stream=width,height,r_frame_rate,nb_frames", path]).stdout)["streams"][0]
         if (s["width"], s["height"]) != (W, H):
             die(f"{path.name} is {s['width']}x{s['height']}; the layout boxes are defined for {W}x{H}")
@@ -135,7 +239,7 @@ def scan(src: Path) -> np.ndarray:
     hw = ["-hwaccel", "videotoolbox"] if sys.platform == "darwin" else []
     size, feats, n, t0 = SCAN_W * SCAN_H, [], 0, time.time()
     with tempfile.TemporaryFile() as err:
-        p = subprocess.Popen([FFMPEG, "-hide_banner", "-nostdin", "-v", "error", *hw, "-i", str(src), "-an", "-vf",
+        p = subprocess.Popen([_ffmpeg(), "-hide_banner", "-nostdin", "-v", "error", *hw, "-i", str(src), "-an", "-vf",
                               f"scale={SCAN_W}:{SCAN_H}:flags=area,format=gray", "-fps_mode", "passthrough",
                               "-f", "rawvideo", "-"], stdout=subprocess.PIPE, stderr=err, bufsize=size * CHUNK)
         while True:
@@ -200,7 +304,7 @@ def cmd_layouts(ep: Episode, args) -> None:
 # ---------------------------------------------------------------- measure
 
 def grab(src: Path, t: float) -> np.ndarray:
-    p = subprocess.run([FFMPEG, "-hide_banner", "-nostdin", "-v", "error", "-ss", f"{t:.4f}", "-i", str(src),
+    p = subprocess.run([_ffmpeg(), "-hide_banner", "-nostdin", "-v", "error", "-ss", f"{t:.4f}", "-i", str(src),
                         "-frames:v", "1", "-vf", "scale=in_color_matrix=bt709:in_range=tv,format=rgb24",
                         "-f", "rawvideo", "-"], capture_output=True)
     if p.returncode or len(p.stdout) != W * H * 3:
@@ -316,7 +420,7 @@ def apply_look(frames: np.ndarray, look: dict) -> np.ndarray:
     n, h, w, _ = frames.shape
     vf = f"scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,{look_chain(look)}," \
          "scale=in_color_matrix=bt709:in_range=tv,format=rgb24"
-    p = subprocess.run([FFMPEG, "-hide_banner", "-nostdin", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+    p = subprocess.run([_ffmpeg(), "-hide_banner", "-nostdin", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                         "-s", f"{w}x{h}", "-i", "-", "-vf", vf, "-fps_mode", "passthrough", "-f", "rawvideo", "-"],
                        input=frames.tobytes(), capture_output=True)
     if p.returncode or len(p.stdout) != frames.size:
@@ -468,6 +572,61 @@ def cmd_render(ep: Episode, args, replace: bool = False) -> bool:
     return True
 
 
+def sample_hosts_at(src: Path, lay: dict, frame_map: dict[str, list[int]]) -> dict:
+    """Measure skin stats on an explicit {layout: [frame_idx, ...]} map so raw and graded use identical timestamps."""
+    stats = {host: [] for host in HOSTS}
+    for layout, indices in frame_map.items():
+        boxes = LAYOUTS[layout]
+        for i in indices:
+            rgb = grab(src, (i + 0.5) / lay["fps"])
+            for host, box in boxes.items():
+                s = skin_stats(rgb, box)
+                if s:
+                    stats[host].append(s)
+    return {host: summarise(v) for host, v in stats.items()}
+
+
+def cmd_guard(ep: Episode, args) -> bool:
+    """Compare raw vs graded on identical timestamps; rename .graded.mp4 to .graded.rejected.mp4 on failure."""
+    lay = ep.layouts(strict=False)
+    if not ep.graded.exists():
+        die(f"{ep.graded} not found; run: grade.py render {ep.id}")
+    ep.probe(ep.source)
+    ep.probe(ep.graded)
+    frame_map = {layout: sample_frames(lay["runs"], layout, args.samples) for layout in LAYOUTS}
+    raw_hosts = sample_hosts_at(ep.source, lay, frame_map)
+    graded_hosts = sample_hosts_at(ep.graded, lay, frame_map)
+    res = evaluate_skin_guard(raw_hosts, graded_hosts)
+    guard_path = ep.out / "guard.json"
+    existing = json.loads(guard_path.read_text()) if guard_path.exists() else {}
+    approved = bool(existing.get("owner_approved", False)) if res["passed"] and existing.get("graded") == stat_key(ep.graded) else False
+    payload = {
+        "source": stat_key(ep.source),
+        "graded": stat_key(ep.graded),
+        "frames": frame_map,
+        "passed": res["passed"],
+        "owner_approved": approved,
+        "reasons": res["reasons"],
+        "hosts": res["hosts"],
+    }
+    if not res["passed"]:
+        rejected = ep.graded.with_name(f"{ep.source.stem}.graded.rejected{ep.source.suffix}")
+        ep.graded.replace(rejected)
+        payload["rejected_to"] = str(rejected)
+        write_json(guard_path, payload)
+        print(f"SKIN GUARD FAILED for {ep.graded.name}; renamed to {rejected.name} so build scripts stay on raw:", file=sys.stderr)
+        for reason in res["reasons"]:
+            print(f"  - {reason}", file=sys.stderr)
+        return False
+    write_json(guard_path, payload)
+    print(f"skin guard PASSED for {ep.graded.name} (owner_approved={approved}; wrote {guard_path})")
+    for host, info in res["hosts"].items():
+        if info["status"] == "pass":
+            d = info["delta"]
+            print(f"  {host}: dluma={d['luma']} dr/g={d['rg']} dhue={d['hue_deg']}deg dsat={d['sat']}")
+    return True
+
+
 def cmd_run(ep: Episode, args) -> None:
     path = ep.out / "layouts.json"
     if not path.exists() or json.loads(path.read_text())["source"] != stat_key(ep.source):
@@ -476,12 +635,14 @@ def cmd_run(ep: Episode, args) -> None:
     if cmd_render(ep, args, replace=True):
         args.graded = True
         cmd_measure(ep, args)
+        if not cmd_guard(ep, args):
+            sys.exit(1)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    cmds = {"run": cmd_run, "layouts": cmd_layouts, "measure": cmd_measure, "solve": cmd_solve, "render": cmd_render}
+    cmds = {"run": cmd_run, "layouts": cmd_layouts, "measure": cmd_measure, "solve": cmd_solve, "render": cmd_render, "guard": cmd_guard}
     for name, fn in cmds.items():
         sp = sub.add_parser(name)
         sp.add_argument("episode", help="episode id (261111) or episode folder")
@@ -489,13 +650,15 @@ def main() -> None:
         sp.set_defaults(fn=fn)
         if name == "measure":
             sp.add_argument("--graded", action="store_true", help="measure raw/<id>.graded.mp4 instead of the original")
-        if name in ("run", "measure", "solve"):
+        if name in ("run", "measure", "solve", "guard"):
             sp.add_argument("--samples", type=int, default=SAMPLES, help="frames measured per layout")
         if name in ("run", "render"):
             sp.add_argument("--crf", type=int, default=16)
             sp.add_argument("--force", action="store_true", help="render again even when the graded file is up to date")
     args = ap.parse_args()
-    args.fn(Episode(args.episode, args.source), args)
+    res = args.fn(Episode(args.episode, args.source), args)
+    if args.cmd == "guard" and res is False:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
