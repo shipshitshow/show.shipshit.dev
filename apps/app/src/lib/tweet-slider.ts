@@ -8,6 +8,8 @@ const NOTE_MAX_LENGTH = 220;
 /** One tweet the hosts plan to show, in run-of-show order. */
 export interface TweetDeckEntry {
   handle: string;
+  /** 'link' marks a non-X source (e.g. an official press release): shown as a card, never fetched. */
+  kind?: 'link';
   id: string;
   /** Producer-only context taken from the markdown line that links it. */
   note: string;
@@ -247,6 +249,7 @@ export async function loadTweetSlides(
 ): Promise<TweetSlide[]> {
   return Promise.all(
     deck.map(async (entry) => {
+      if (entry.kind === 'link') return { ...entry, quoted: null, tweet: null };
       try {
         const tweet = await fetchTweet(entry.id);
         if (!tweet) return { ...entry, quoted: null, tweet: null };

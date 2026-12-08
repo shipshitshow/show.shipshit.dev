@@ -143,18 +143,27 @@ describe('model showdown tweet deck', () => {
 });
 
 describe('encryption tweet deck', () => {
-  test('entries are unique X status links in posting order', () => {
-    const ids = ENCRYPTION_TWEET_DECK.map(({ id }) => id);
+  test('opens with the NSA release on nsa.gov', () => {
+    const [first] = ENCRYPTION_TWEET_DECK;
+    expect(first.kind).toBe('link');
+    expect(first.url).toStartWith('https://www.nsa.gov/');
+  });
+
+  test('tweets are unique X status links in posting order', () => {
+    const tweets = ENCRYPTION_TWEET_DECK.filter(({ kind }) => kind !== 'link');
+    const ids = tweets.map(({ id }) => id);
     expect(ids.length).toBe(7);
     expect(new Set(ids).size).toBe(ids.length);
     expect([...ids].sort((a, b) => (BigInt(a) < BigInt(b) ? -1 : 1))).toEqual(
       ids,
     );
-    for (const entry of ENCRYPTION_TWEET_DECK) {
+    for (const entry of tweets) {
       expect(entry.id).toMatch(/^\d+$/);
       expect(entry.url).toBe(
         `https://x.com/${entry.handle}/status/${entry.id}`,
       );
+    }
+    for (const entry of ENCRYPTION_TWEET_DECK) {
       expect(entry.note.length).toBeGreaterThan(0);
     }
   });

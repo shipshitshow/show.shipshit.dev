@@ -277,13 +277,33 @@ function SourceLink({ slide }: { slide: TweetSlide }) {
       className="inline-flex items-center gap-2 hover:text-text-primary"
     >
       <ExternalLink className="size-[1em]" />
-      x.com/{slide.tweet?.author.handle ?? slide.handle}
+      {slide.kind === 'link'
+        ? new URL(slide.url).hostname
+        : `x.com/${slide.tweet?.author.handle ?? slide.handle}`}
     </a>
   );
 }
 
 function SlideCard({ slide }: { slide: TweetSlide }) {
   const { quoted, tweet } = slide;
+
+  if (slide.kind === 'link') {
+    return (
+      <article className="w-full max-w-5xl space-y-[3vh] rounded-3xl border border-surface-border bg-surface-card p-[3vw]">
+        <p className="text-[clamp(1.5rem,2.6vw,3rem)] font-bold text-text-primary">
+          {slide.handle}
+        </p>
+        {slide.note && (
+          <p className="text-[clamp(1.25rem,2.2vw,2.5rem)] leading-snug text-text-secondary">
+            {slide.note}
+          </p>
+        )}
+        <p className="flex flex-wrap items-center gap-x-[2vw] gap-y-2 text-[clamp(0.875rem,1.2vw,1.25rem)] text-text-muted">
+          <SourceLink slide={slide} />
+        </p>
+      </article>
+    );
+  }
 
   if (!tweet) {
     return (
