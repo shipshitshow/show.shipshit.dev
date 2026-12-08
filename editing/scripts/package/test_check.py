@@ -31,7 +31,7 @@ def good_package(base):
         "tweet": {"text": "Editing is not dead, the timeline is. 20 prompts of fix it and I opened the tool.",
                   "first_reply": "Full episode: https://youtu.be/abc?utm_source=x&utm_medium=social"},
         "thumbnails": ["t1.png", "t2.png", "t3.png"],
-        "shorts": [{"id": f"short-0{i}", "title": f"Short {i}", "file": "a.mp4", "duration_s": 60,
+        "shorts": [{"id": f"short-0{i}", "title": f"AI Breaks Stack {i}", "file": "a.mp4", "duration_s": 60,
                     "layout": "stacked", "captions": {"cap_h": 62, "cy": 960, "width": 760}} for i in range(1, 6)],
         "x_copy": {"file": "x.mp4", "profile": "landscape", "cap_h": 48, "cy": 872, "width": 1500},
     }
@@ -205,9 +205,13 @@ class Package(unittest.TestCase):
         pkg["shorts"][0]["duration_s"] = 30
         pkg["shorts"][1]["duration_s"] = None
         pkg["shorts"][2]["title"] = "x" * 101
+        pkg["shorts"][3]["title"] = "Too Short"
+        pkg["shorts"][4]["title"] = "AI breaks your stack"
         rep = K.run_checks(pkg, self.base)
         self.assertEqual(levels(rep["checks"], "short.duration")[:2], [K.WARN, K.WARN])
         self.assertIn(K.FAIL, levels(rep["checks"], "short.title"))
+        self.assertIn(K.WARN, levels(rep["checks"], "short.title"))
+        self.assertIn(K.FAIL, levels(rep["checks"], "short.title_case"))
 
     def test_caption_zone_failures_and_missing_spec(self):
         pkg = good_package(self.base)

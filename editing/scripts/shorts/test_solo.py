@@ -178,5 +178,20 @@ class TruePeakGuard(unittest.TestCase):
             self.assertAlmostEqual(float(tp) + trim, F.TP_MAX - F.TP_MARGIN_DB, places=2)
 
 
+class RunShortPlan(unittest.TestCase):
+    def test_plan_chains_align_solo_mix_finalize_and_audit(self):
+        import run_short as R
+        steps = R.plan_steps("01-test", Path("/tmp/ep"), py="python3")
+        names = [n for n, _ in steps]
+        self.assertEqual(names[:4], ["align", "solo", "mix", "finalize"])
+        self.assertIn("cutaudit", names)
+
+    def test_still_mode_stops_after_solo(self):
+        import run_short as R
+        steps = R.plan_steps("01-test", Path("/tmp/ep"), still="5.0", skip_align=True, py="python3")
+        self.assertEqual([n for n, _ in steps], ["solo-still"])
+        self.assertIn("--still", steps[0][1])
+
+
 if __name__ == "__main__":
     unittest.main()

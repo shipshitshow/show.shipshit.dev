@@ -229,11 +229,11 @@ def edge_px(h: int) -> int:
     return max(2, int(round(h / 540)))
 
 
-def chunk_cut_frame(a, b, wallpaper, field, p, frame, cell, with_wall, seed):
+def chunk_cut_frame(a, b, wallpaper, field, p, frame, cell, with_wall, seed, fps: float = 30.0):
     """Outgoing shot a breaks into wallpaper chunks that re-form as b. Without the wall, a flips straight to b."""
     h, w = a.shape[:2]
     gap = 0.2 if with_wall else 0.0
-    rng = np.random.default_rng(seed + 100 + frame // 2)
+    rng = np.random.default_rng(seed + 100 + W.jitter_step(frame, fps))
     amp = 0.05 * float(np.sin(np.pi * min(max(p, 0.0), 1.0)))
     jit = (rng.random(field.shape) - 0.5) * 2 * amp
     f = field + jit
@@ -251,9 +251,9 @@ def chunk_cut_frame(a, b, wallpaper, field, p, frame, cell, with_wall, seed):
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
-def chunk_open_frame(foot, wallpaper, field, p, frame, cell, seed):
+def chunk_open_frame(foot, wallpaper, field, p, frame, cell, seed, fps: float = 30.0):
     h, w = foot.shape[:2]
-    opened = W.to_px(W.reveal_mask(field, p, frame, seed), cell, h, w)
+    opened = W.to_px(W.reveal_mask(field, p, frame, seed, fps=fps), cell, h, w)
     out = np.where(opened[..., None], foot.astype(np.float32), wallpaper.astype(np.float32))
     W.paint_edges(out, opened, edge_px(h))
     return np.clip(out, 0, 255).astype(np.uint8)
@@ -332,7 +332,7 @@ def make_cut_segment(a: Path, b: Path, style: str, dur: float, accent: str, seed
         fb = b_head[i - nh] if i >= nh else b_head[0]
         if chunk:
             p = float(0.5 * x + 0.5 * smoothstep(x))
-            frames.append(chunk_cut_frame(fa, fb, wallpaper, field, p, i, cell, style == "chunks", seed))
+            frames.append(chunk_cut_frame(fa, fb, wallpaper, field, p, i, cell, style == "chunks", seed, fps=fps))
         else:
             frames.append(cut_frame(fa, fb, float(smoothstep(x)), v, cell, style, accent, seed))
     return frames, w, h, pa["fps_str"], nh / fps, (n - nh) / fps, pa
@@ -390,7 +390,7 @@ def cmd_open(args) -> None:
         for i in range(n):
             x = (i + 0.5) / n
             p = float(0.5 * x + 0.5 * smoothstep(x))
-            frames.append(chunk_open_frame(live[i], wallpaper, field, p, i, cell, args.seed))
+            frames.append(chunk_open_frame(live[i], wallpaper, field, p, i, cell, args.seed, fps=fps))
     else:
         cell = args.cell or cell_size(w, h)
         v = block_values(args.style, w, h, cell, args.seed)

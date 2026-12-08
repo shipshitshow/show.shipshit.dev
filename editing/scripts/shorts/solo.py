@@ -277,19 +277,32 @@ def main():
     sol = cfg.get("solo") or {}
     cut = sol.get("cutaways")
     if cut:
-        cdir = work / cut
-        if not (cdir / "f00000.png").exists():
-            C.die(f"solo.cutaways: {cdir}/f00000.png missing: render the full-screen b-roll frames first")
+        cpath = Path(cut).expanduser()
+        if not cpath.is_absolute():
+            cpath = work / cut
         style = sol.get("cutaway_bg", C.T.CUTAWAY)
-        inputs += ["-framerate", str(FPS), "-start_number", "0", "-i", f"{cdir}/f%05d.png"]
-        art, mask = len(capi) + nseg + 1, None
+        if cpath.is_file():
+            # Alpha video (.mov from motion_kit/render_motion.mjs): zero PNG sequence bloat
+            inputs += ["-i", str(cpath)]
+            art, mask = len(capi) + nseg + 1, None
+            wins_spec = sol.get("cutaway_windows")
+            if wins_spec:
+                wins = [(float(a), float(b)) for a, b in wins_spec]
+            else:
+                win_json = cpath.with_suffix(".windows.json")
+                wins = [(float(a), float(b)) for a, b in json.loads(win_json.read_text())] if win_json.exists() else []
+        else:
+            if not (cpath / "f00000.png").exists():
+                C.die(f"solo.cutaways: {cpath} missing (expected alpha .mov or {cpath}/f00000.png)")
+            inputs += ["-framerate", str(FPS), "-start_number", "0", "-i", f"{cpath}/f%05d.png"]
+            art, mask = len(capi) + nseg + 1, None
+            wins = cutaway_windows(frames_on(cpath)) if style != "charcoal" else []
         if style == "behind":
             mdir = work / sol.get("cutaway_masks", "masks")
             if not (mdir / "f00000.png").exists():
                 C.die(f"solo.cutaway_masks: {mdir}/f00000.png missing: run solo.py --speaker-only, then person_mask.swift")
             inputs += ["-framerate", str(FPS), "-start_number", "0", "-i", f"{mdir}/f%05d.png"]
             mask = art + 1
-        wins = cutaway_windows(frames_on(cdir)) if style != "charcoal" else []
         try:
             frag, VC = cutaway_filter(VC, art, style, wins, mask)
         except ValueError as e:

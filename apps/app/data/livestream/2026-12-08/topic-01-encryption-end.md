@@ -1,20 +1,22 @@
 ---
 title: "Did AI Just Break Encryption?"
 slug: "encryption-end"
-source: "Vincent's brief (6 and 7 Dec 2026) and press and primary statements read 6 Dec 2026; sources listed below"
+source: "Vincent's brief (6 and 7 Dec 2026), press and primary statements (6 Dec), and 8 Dec morning refresh (NYT ECC report, BTC/ETF, Fed, NIST)"
 status: "in_progress"
 date: "2026-12-08"
-announcement_tweet: null
+announcement_tweet: "The NSA told agencies to accelerate post-quantum encryption, the NYT says AI labs found an elliptic-curve flaw, and Bitcoin dropped 40%. Live at 15:00 Paris to separate what broke from who is selling panic."
 thumbnail_prompt: null
 ---
 
+## Cold Open
+
+- "The NSA just told everyone to accelerate post-quantum encryption, the New York Times says AI labs found an elliptic-curve flaw, and Bitcoin dropped 40%. Did AI break encryption—or is half of Silicon Valley selling panic? That's what we're going to talk about this week on the Ship Sh*t Show. Let's go!"
+
 ## Sources — Livestream Notes
 
-- **Ship Sh*t Show — Tue 8 December 2026, 15:00 Paris (14:00 UTC), live on YouTube.** Hosts: Vincent and Mitchell.
-- **The question:** if AI can find holes in the math that protects money and data, what does a founder change this month, and what is panic?
-- **Say it up front:** we use Claude every day and Anthropic is in this story.
-- **Say it plainly:** no one has shown that today's encryption (RSA, elliptic curves) is broken. The 5 Dec weaknesses are not named.
-- **Re-pull on the morning:** Bitcoin price, spot ETF flows, the Fed (8 to 9 Dec), any new NSA, CISA, NIST, Anthropic or OpenAI statement.
+- **Live:** Tue 8 Dec 2026, 15:00 Paris (14:00 UTC) · Vincent & Mitchell.
+- **Disclosure:** we pay for Claude daily; Anthropic is in this story.
+- **Guardrail:** no break of RSA shown; attribute NYT elliptic-curve report to NYT (labs have not confirmed).
 
 ### Open these first
 
@@ -24,48 +26,30 @@ thumbnail_prompt: null
 4. [CNBC: NSA post-quantum warning, 2 Dec](https://www.cnbc.com/2026/12/02/nsa-post-quantum-cryptography-ai-risk.html)
 5. [TechCrunch: not an immediate threat, 5 Dec](https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/)
 
-## Segment 1 — What actually happened
+## Segment 1 — What Broke vs. Who's Selling Panic
 
-- 30 Nov: Anthropic's lattice papers.
-- 1 to 2 Dec: NSA tells national security systems to move faster.
-- 3 Dec: Cloudflare moves its deadline from 2029 to 2027.
-- 4 Dec: Bitcoin below $50k.
-- 5 Dec: OpenAI and Anthropic joint statement.
-- Three different things, not one break.
+- Three separate events: Anthropic lattice papers (30 Nov) · NSA advisory (1–2 Dec) · secret 5 Dec flaws.
+- NYT (7 Dec) reports the secret flaw is in elliptic-curve crypto (Anthropic Oct, OpenAI Nov); labs haven't confirmed.
+- RSA still not broken (Rob Joyce, FT); NIST backs FIPS 203/204/205, reviewing faster RSA/ECC phase-out.
+- **Debate:** private labs found flaws in public math, briefed US gov, hid details from founders. Responsible or unacceptable?
+- **Follow the money:** ANT +15.86% (30 Nov) · cyber stocks +13–14% (3 Dec) · Cloudflare moves 2029 → 2027.
+- **Host check:** what did we actually change this week?
 
-## Segment 2 — Is it broken?
+## Segment 2 — Did AI Crash Bitcoin, or Is That a Cover Story?
 
-- What is affected, what is not.
-- What the experts say.
-- What nobody has said: the 5 Dec weaknesses.
-- One-line verdict each.
+- BTC ~$47k today (~40% off Nov; ~$41k weekend low); $9B realized losses in 2 days (Glassnode).
+- NYT ECC link: ~2M BTC with exposed public keys (Standard Chartered); upgrade needs consensus (BIP-360).
+- **Counter-receipt:** $6.2B Nov + $1.8B weekly ETF outflows (IBIT >$1.5B); **Fed 94%+ odds of 25 bp hike tomorrow**.
+- **Founder take:** migrating a network nobody owns (Bitcoin) vs. migrating your own stack. *(Not financial advice.)*
 
-## Segment 3 — Crypto and markets
+## Segment 3 — What Actually Gets You Hacked This Month
 
-- Bitcoin about 40% off its November level on 8 Dec (about 50% at the 5 Dec low).
-- ETF outflows and liquidations.
-- Security stocks up 13% to 14% on 3 Dec.
-- Story or flows?
-
-## Segment 4 — Follow the incentives
-
-- Who gains from the fear.
-- The disclosure fight: should labs decide what stays secret?
-- The skeptics.
-
-## Segment 5 — The business angle
-
-- Deadlines drive the money, not a break.
-- Who gets paid.
-- Five steps this month: data lifetimes, vendor plans in writing, switch on hybrid, no hard-coded algorithms, put it in contracts.
-- Our idea, untested: a fixed-price readiness check for small firms.
-
-## Segment 6 — Beyond the math
-
-- AI agents exploiting zero-days.
-- Patching speed, credentials, vendors.
+- **Hot take:** Q-day isn't hacking you—AI agents exploiting zero-days in **11 minutes** (MONAI Label, CISA KEV) are.
+- Deadlines drive spend, not a break: NSA 2027 · labs H1 2027 · US federal 2030–2035.
+- 5 steps this month: 10-year data audit · vendor PQC plan in writing · flip hybrid toggles · crypto-agility · contract questionnaires.
+- **Business debate:** fixed-price SMB post-quantum readiness check—real service or Cloudflare checkbox?
 
 ## Close
 
-- Panic, prudence or PR? One line each.
+- Panic, prudence, or PR? One sentence each on what we change Monday.
 - Chat poll: what did you change this week?

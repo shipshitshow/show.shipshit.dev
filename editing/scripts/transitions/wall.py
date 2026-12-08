@@ -6,8 +6,11 @@ three 20x88 bars in a 96 box, rotated 0, 60 and 120 degrees about the centre). N
 """
 from __future__ import annotations
 
+import hashlib
 import math
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +22,18 @@ import template as T  # noqa: E402  (the shared design template)
 INK = (13, 13, 13)           # tokens ink #0D0D0D
 RED = T.RED                  # tokens accent_red #E83B3B (template.py)
 WHITE = (255, 255, 255)
+WALLPAPER_VERSION = 1
+_WALLPAPER_MEM: dict[tuple[int, int, int, bool], np.ndarray] = {}
+
+
+def _cache_dir() -> Path:
+    base = os.environ.get("SHIPSHITSHOW_WALLPAPER_CACHE")
+    return Path(base).expanduser() if base else Path(tempfile.gettempdir()) / "shipshitshow-wallpaper-cache"
+
+
+def jitter_step(frame: int, fps: float = 30.0) -> int:
+    """Discrete edge-flicker step at ~15 Hz regardless of frame rate (matches 30 fps frame//2 at 60 fps too)."""
+    return int(frame * 15.0 / max(float(fps), 1.0))
 
 
 def asterisk_mask(size: int, supersample: int = 4) -> np.ndarray:
@@ -44,8 +59,23 @@ def _smooth_noise(w: int, h: int, scale: int, rng) -> np.ndarray:
     return np.asarray(im, np.float32) / 255.0
 
 
-def wallpaper(w: int, h: int, seed: int = 261124, mark: bool = True) -> np.ndarray:
+def wallpaper(w: int, h: int, seed: int = 261124, mark: bool = True, use_cache: bool = True) -> np.ndarray:
     """The branded frame, uint8 (h, w, 3): cloudy charcoal, crosshair grid, outline boxes, red hairlines, mark."""
+    key = (w, h, seed, bool(mark))
+    if use_cache and key in _WALLPAPER_MEM:
+        return _WALLPAPER_MEM[key].copy()
+    cache_path = None
+    if use_cache:
+        tag = hashlib.sha256(f"v{WALLPAPER_VERSION}:{w}x{h}:{seed}:{int(mark)}".encode()).hexdigest()[:16]
+        cache_path = _cache_dir() / f"wall-{w}x{h}-{seed}-{int(mark)}-{tag}.png"
+        if cache_path.is_file():
+            try:
+                arr = np.asarray(Image.open(cache_path).convert("RGB"), np.uint8)
+                if arr.shape == (h, w, 3):
+                    _WALLPAPER_MEM[key] = arr
+                    return arr.copy()
+            except OSError:
+                pass
     rng = np.random.default_rng(seed)
     u = max(1.0, min(w, h) / 1080)                                  # line weights scale with the frame
     cloud = 0.6 * _smooth_noise(w, h, int(150 * u), rng) + 0.4 * _smooth_noise(w, h, int(48 * u), rng)
@@ -97,7 +127,19 @@ def wallpaper(w: int, h: int, seed: int = 261124, mark: bool = True) -> np.ndarr
         a = (m * grain)[..., None]
         reg = img[y0:y0 + size, x0:x0 + size]
         reg[:] = reg * (1 - a) + np.array(RED, np.float32) * a
-    return np.clip(img, 0, 255).astype(np.uint8)
+    out = np.clip(img, 0, 255).astype(np.uint8)
+    if use_cache:
+        _WALLPAPER_MEM[key] = out
+        if cache_path is not None:
+            try:
+                cache_path.parent.mkdir(parents=True, exist_ok=True)
+                tmp = cache_path.with_suffix(f".{os.getpid()}.tmp.png")
+                Image.fromarray(out, "RGB").save(tmp, compress_level=1)
+                tmp.replace(cache_path)
+            except OSError:
+                pass
+        return out.copy()
+    return out
 
 
 def cell_for(w: int, h: int) -> int:
@@ -123,9 +165,9 @@ def chunk_field(w: int, h: int, cell: int, direction: str = "right", seed: int =
     return (order / f.size).astype(np.float32)
 
 
-def reveal_mask(field: np.ndarray, p: float, frame: int, seed: int = 261124) -> np.ndarray:
-    """Bool per cell: True once the chunk is open at progress p (0..1). Edge cells flicker a little frame to frame."""
-    rng = np.random.default_rng(seed + 100 + frame // 2)
+def reveal_mask(field: np.ndarray, p: float, frame: int, seed: int = 261124, fps: float = 30.0) -> np.ndarray:
+    """Bool per cell: True once the chunk is open at progress p (0..1). Edge cells flicker at ~15 Hz."""
+    rng = np.random.default_rng(seed + 100 + jitter_step(frame, fps))
     amp = 0.06 * math.sin(math.pi * min(max(p, 0.0), 1.0))
     jitter = (rng.random(field.shape) - 0.5) * 2 * amp
     return (field + jitter) < p * 1.12

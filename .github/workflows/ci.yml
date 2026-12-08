@@ -78,6 +78,12 @@ jobs:
       - name: Chapter runner tests
         run: python3 -m unittest discover -s editing/scripts/chapters -p 'test_*.py'
 
+      - name: Colour grade guard tests
+        run: python3 -m unittest discover -s editing/scripts/grade -p 'test_*.py'
+
+      - name: Motion kit validator tests
+        run: python3 -m unittest discover -s editing/scripts/motion_kit -p 'test_*.py'
+
       - name: Package check tests
         run: python3 -m unittest discover -s editing/scripts/package -p 'test_*.py'
 

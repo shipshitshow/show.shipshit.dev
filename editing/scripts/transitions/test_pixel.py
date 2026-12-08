@@ -72,6 +72,20 @@ class Chunks(unittest.TestCase):
         self.assertTrue((start == a).all())
         self.assertTrue((end[3:-3, 3:-3] == b[3:-3, 3:-3]).all() or (end == b).mean() > 0.97)
 
+    def test_jitter_rate_is_consistent_across_30_and_60_fps(self):
+        self.assertEqual(W.jitter_step(2, fps=30.0), W.jitter_step(4, fps=60.0))
+        self.assertEqual(W.jitter_step(10, fps=30.0), W.jitter_step(20, fps=60.0))
+        f = W.chunk_field(320, 180, 12, "right")
+        m30 = W.reveal_mask(f, 0.5, frame=6, seed=7, fps=30.0)
+        m60 = W.reveal_mask(f, 0.5, frame=12, seed=7, fps=60.0)
+        self.assertTrue((m30 == m60).all())
+
+    def test_wallpaper_cache_returns_independent_copies(self):
+        a = W.wallpaper(160, 90, seed=99, mark=True)
+        a[0, 0] = [1, 2, 3]
+        b = W.wallpaper(160, 90, seed=99, mark=True)
+        self.assertFalse((b[0, 0] == np.array([1, 2, 3], np.uint8)).all())
+
 
 if __name__ == "__main__":
     unittest.main()

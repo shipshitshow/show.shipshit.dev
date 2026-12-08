@@ -38,7 +38,7 @@ import template as T  # noqa: E402  (the shared design template: music bed and l
 import motion  # noqa: E402  (optional per-chapter motion layer: b-roll, mascot, layouts, keyword pops)
 import workspace  # noqa: E402  (shared content-root and episode lookup)
 
-VERSION = 4  # bump when the render recipe changes; it is part of every cache key
+VERSION = 5  # bump when the render recipe changes; it is part of every cache key
 
 _LN = dict(kv.split("=") for kv in T.LOUDNORM.split(":"))  # "I=-14:TP=-1.5:LRA=11"
 
@@ -147,7 +147,9 @@ class Project:
         ep = self.dir / "episode.json"
         self.episode_id = json.loads(ep.read_text()).get("id") if ep.exists() else self.dir.name.split("_")[-1]
         src = self.cfg.get("source") or f"raw/{self.episode_id}.mp4"
-        self.source = workspace.graded_source(self.dir / src).resolve()
+        raw_src = (self.dir / src).resolve()
+        use_graded = bool(self.cfg.get("source_graded", False))
+        self.source = workspace.graded_source(raw_src, require_approved=not use_graded).resolve()
         self.out = self.dir / "out" / "chapters"
         self.work = self.out / ".work"
         self.errors: list[str] = []
@@ -200,6 +202,8 @@ class Project:
             chapters.append({
                 "n": i, "id": cid, "title": c.get("title", cid), "notes": c.get("notes", ""),
                 "approved": bool(c.get("approved", False)), "denoise": bool(c.get("denoise", False)),
+                "asterisk": bool(c.get("asterisk", self.cfg.get("asterisk", True))),
+                "matte_layout": str(c.get("matte_layout", self.cfg.get("matte_layout", "S"))),
                 "start": a, "end": b, "segs": segs, "dur": dur, "recap_start": recap_t,
                 "slug": f"{i:02d}-{cid}", "motion": items,
             })
@@ -262,21 +266,112 @@ class Project:
 
 def assets() -> dict:
     root = workspace.ROOT / "_assets"
+    scripts = Path(__file__).resolve().parents[1]
+    repo = scripts.parents[1]
     a = {
         "music": root / T.MUSIC["track"],
         "outro_src": root / "outro" / "src" / "build_outro.py",
+        "pixel": scripts / "transitions" / "pixel.py",
+        "asterisk_svg": repo / "apps" / "app" / "public" / "brand" / T.asterisk_file("16x9"),
+        "vmatte_src": scripts / "matte" / "vmatte.swift",
+        "matte_post": scripts / "matte" / "matte_post.py",
     }
-    a["pixel"] = Path(__file__).resolve().parents[1] / "transitions" / "pixel.py"  # the template's only transition
     for k, p in a.items():
         if not p.exists():
             die(f"asset missing: {k} -> {p}")
     return a
 
 
+def render_asterisk_png(a: dict, work: Path, h: int) -> Path:
+    """Rasterise the locked 16:9 white asterisk SVG master to a transparent PNG sized for height `h`."""
+    size = motion._even((T.AST_16x9[2] - T.AST_16x9[0]) * h / motion.H)
+    out = work / f"asterisk-16x9-{h}p.png"
+    if out.exists():
+        return out
+    work.mkdir(parents=True, exist_ok=True)
+    rsvg = shutil.which("rsvg-convert")
+    if rsvg:
+        run([rsvg, "-w", str(size), "-h", str(size), "-o", out, a["asterisk_svg"]])
+        return out
+    # Fallback: draw exact canonical six-arm asterisk geometry from wall.py (white master for 16:9)
+    try:
+        import numpy as np
+        from PIL import Image
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "transitions"))
+        import wall as W_wall
+        mask = (W_wall.asterisk_mask(size) * 255.0 + 0.5).clip(0, 255).astype(np.uint8)
+        rgba = np.zeros((size, size, 4), np.uint8)
+        rgba[..., :3] = 255
+        rgba[..., 3] = mask
+        Image.fromarray(rgba, "RGBA").save(out)
+        return out
+    except ImportError:
+        die("rendering the 16:9 white asterisk needs rsvg-convert or numpy+Pillow")
+
+
+def build_chapter_matte(pr: Project, ch: dict, h: int, a: dict) -> Path:
+    """Build (and cache) the Apple Vision host matte video for a chapter that uses behind-speaker animations."""
+    pr.work.mkdir(parents=True, exist_ok=True)
+    key = digest([stat_key(pr.source), ch["segs"], ch["matte_layout"], VERSION])
+    matte_mp4 = pr.work / f"{ch['slug']}-matte-{key}.mp4"
+    if matte_mp4.exists():
+        return matte_mp4
+    if sys.platform != "darwin":
+        die("auto host matting (vmatte.swift) requires macOS with Apple Vision; supply an explicit 'matte' path")
+    vmatte_bin = pr.work / "vmatte"
+    if not vmatte_bin.exists():
+        swiftc = shutil.which("swiftc") or die("swiftc not found (install Xcode Command Line Tools for vmatte)")
+        run([swiftc, "-O", a["vmatte_src"], "-o", vmatte_bin])
+    plate = pr.work / f"{ch['slug']}-matte-plate.mp4"
+    a0 = ch["segs"][0][0]
+    span = ch["segs"][-1][1] - a0
+    parts, labels = motion.base_parts(ch["segs"], a0, motion.H, RULES["fps"])
+    parts.append(motion.concat_part(labels, "v"))
+    ffm("-ss", f"{a0:.4f}", "-t", f"{span:.4f}", "-i", pr.source, "-filter_complex", ";".join(parts), "-map", "[v]",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-an", plate)
+    raw_mask = pr.work / f"{ch['slug']}-vmatte.raw"
+    run([vmatte_bin, plate, raw_mask])
+    py = "/usr/local/bin/python3" if os.path.exists("/usr/local/bin/python3") else sys.executable
+    post = subprocess.Popen([py, str(a["matte_post"]), str(raw_mask), ch["matte_layout"]], stdout=subprocess.PIPE)
+    enc = subprocess.Popen(
+        [FFMPEG, "-hide_banner", "-nostdin", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "gray",
+         "-s", f"{motion.W}x{motion.H}", "-r", str(RULES["fps"]), "-i", "-",
+         "-c:v", "ffv1", "-pix_fmt", "gray", str(matte_mp4)],
+        stdin=post.stdout, stderr=subprocess.PIPE, text=True,
+    )
+    post.stdout.close()
+    _, err = enc.communicate()
+    if post.wait() or enc.returncode:
+        matte_mp4.unlink(missing_ok=True)
+        die(f"host matte build failed:\n{err[-1200:]}")
+    plate.unlink(missing_ok=True)
+    raw_mask.unlink(missing_ok=True)
+    raw_mask.with_suffix(".raw.json").unlink(missing_ok=True)
+    return matte_mp4
+
+
+def make_opening(pr: Project, a: dict, first_clip: Path) -> tuple[Path, float, float]:
+    """Template pixel opening (wall hold 0.2 s + 0.5 s pixel reveal, direction right) for the stitched recap."""
+    o = T.OPEN
+    out = pr.work / f"open-{digest([stat_key(first_clip), stat_key(a['pixel']), o, VERSION])}.mp4"
+    if not out.exists():
+        run([sys.executable, a["pixel"], "open", first_clip, "-o", out, "--segment-only",
+             "--style", o["style"], "--hold", str(o["hold"]), "--dur", str(o["dur"]),
+             "--seed", str(o["seed"]), "--direction", "right",
+             "--mark" if o["mark"] else "--no-mark"])
+    st = probe(out, "stream=nb_frames,r_frame_rate")["streams"][0]
+    num, den = st["r_frame_rate"].split("/")
+    fps = int(num) / int(den)
+    total_n = int(st["nb_frames"])
+    hold_n = int(round(o["hold"] * fps))
+    return out, hold_n / fps, (total_n - hold_n) / fps
+
+
 # --- keys: what makes a chapter clip stale ----------------------------------------------------------------
 def video_key(pr: Project, ch, h) -> str:
-    base = {"v": VERSION, "src": stat_key(pr.source), "segs": ch["segs"], "h": h, "fps": RULES["fps"]}
-    return digest(motion.key_payload(base, ch["motion"], stat_key))  # no motion: the payload is `base`, the key is unchanged
+    base = {"v": VERSION, "src": stat_key(pr.source), "segs": ch["segs"], "h": h, "fps": RULES["fps"],
+            "asterisk": ch["asterisk"]}
+    return digest(motion.key_payload(base, ch["motion"], stat_key))  # no motion: the payload is `base`
 
 
 def audio_key(pr: Project, ch, h, a) -> str:
@@ -306,8 +401,8 @@ def clip_state(pr: Project, ch, h, a) -> str:
 
 
 # --- chapter render ---------------------------------------------------------------------------------------
-def motion_graph(pr: Project, ch, h, a0: float, extra: list) -> list:
-    """Filter parts for a chapter with motion; appends the extra ffmpeg inputs (assets, pop PNGs) to `extra`."""
+def motion_graph(pr: Project, ch, h, a0: float, extra: list, a: dict) -> list:
+    """Filter parts for a chapter with motion/asterisk; appends extra ffmpeg inputs (assets, mattes, pops) to `extra`."""
     pr.work.mkdir(parents=True, exist_ok=True)
     for j, it in enumerate(x for x in ch["motion"] if x.kind == "pop"):
         png = pr.work / f"{ch['slug']}-{h}p.pop{j}.png"
@@ -316,18 +411,25 @@ def motion_graph(pr: Project, ch, h, a0: float, extra: list) -> list:
         except ImportError:
             die("keyword pops draw their text with Pillow; run the runner with a Python that has it installed")
         it.asset = png
-    inputs, parts = motion.motion_parts(ch["segs"], a0, h, RULES["fps"], ch["motion"])
+    auto_matte = None
+    for it in ch["motion"]:
+        if it.kind == "broll" and it.mode == "behind" and it.matte is None:
+            if auto_matte is None:
+                auto_matte = build_chapter_matte(pr, ch, h, a)
+            it.matte = auto_matte
+    ast_png = render_asterisk_png(a, pr.work, h) if ch["asterisk"] else None
+    inputs, parts = motion.motion_parts(ch["segs"], a0, h, RULES["fps"], ch["motion"], asterisk=ast_png)
     for args in inputs:
         extra += args
     return parts
 
 
-def render_video(pr: Project, ch, h, out: Path) -> None:
+def render_video(pr: Project, ch, h, out: Path, a: dict) -> None:
     a0 = ch["segs"][0][0]
     span = ch["segs"][-1][1] - a0
     extra: list = []
-    if ch["motion"]:
-        parts = motion_graph(pr, ch, h, a0, extra)
+    if ch["motion"] or ch["asterisk"]:
+        parts = motion_graph(pr, ch, h, a0, extra, a)
     else:
         parts, labels = motion.base_parts(ch["segs"], a0, h, RULES["fps"])
         parts.append(motion.concat_part(labels, "v"))
@@ -472,7 +574,7 @@ def build_chapter(pr: Project, ch, h, a, force: bool) -> str:
     vid, dlg, mas = pr.work / f"{slug}.video.mp4", pr.work / f"{slug}.dialog.wav", pr.work / f"{slug}.master.wav"
     ran = []
     if force or old.get("keys", {}).get("video") != want["video"] or not vid.exists():
-        render_video(pr, ch, h, vid)
+        render_video(pr, ch, h, vid, a)
         ran.append("video")
     dur = duration(vid)
     if force or old.get("keys", {}).get("audio") != want["audio"] or not mas.exists():
@@ -537,7 +639,18 @@ def build_outro(pr: Project, h, a) -> Path | None:
     return out
 
 
-def stitch(pr: Project, h, draft: bool, no_outro: bool) -> None:
+def assert_final_resolution(path: Path) -> tuple[int, int]:
+    """Vault 3 Dec 2026 rule: finals are always 1920x1080; 720p is for review only and never delivered."""
+    st = probe(path, "stream=width,height")["streams"][0]
+    w, h = int(st["width"]), int(st["height"])
+    if (w, h) != (1920, 1080):
+        die(f"final export {path.name} is {w}x{h}, expected 1920x1080 (vault rule: 720p is for review only)")
+    return w, h
+
+
+def stitch(pr: Project, h, draft: bool, no_outro: bool, use_open: bool = True, final: bool = False) -> None:
+    if final and h != 1080:
+        die("--final requires --height 1080 (vault 3 Dec 2026 rule: finals are always 1920x1080)")
     a = assets()
     chs = pr.chapters
     pending = [c for c in chs if not c["approved"]]
@@ -556,9 +669,16 @@ def stitch(pr: Project, h, draft: bool, no_outro: bool) -> None:
     n_st = len(chs) - 1
     cut_t = [sum(durs[:k + 1]) for k in range(n_st)]
     segs = [pixel_cut(pr, a, clips[k], clips[k + 1]) for k in range(n_st)]
+    open_seg, hold_s, reveal_s = make_opening(pr, a, clips[0]) if use_open else (None, 0.0, 0.0)
     ins: list = []
     for p in clips + [s for s, _ in segs]:
         ins += ["-i", p]
+    if open_seg:
+        open_idx = len(clips) + len(segs)
+        ins += ["-i", open_seg]
+        bed_wav, _, _ = bed_loop(a, pr.work)
+        bed_idx = open_idx + 1
+        ins += ["-i", bed_wav]
     fc = []
     for k in range(len(clips)):
         fc.append(f"[{k}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[a{k}]")
@@ -573,15 +693,34 @@ def stitch(pr: Project, h, draft: bool, no_outro: bool) -> None:
         fc.append(f"[{si}:v]fps={RULES['fps']},setsar=1,setpts=PTS-STARTPTS+{f0}[s{k}]")
         fc.append(f"{cur}[s{k}]overlay=eof_action=pass[o{k}]")
         cur = f"[o{k}]"
-    fc.append(f"{cur}format=yuv420p[v]")
-    fc.append(f"[ca]alimiter=limit={10 ** ((RULES['true_peak'] - 0.3) / 20):.4f}:level=disabled[a]")
-    out = pr.dir / "out" / f"recap{'-draft' if draft else ''}-{h}p.mp4"
+    if open_seg:
+        # Template pixel opening: wallpaper hold + pixel break replaces the first reveal_s of picture;
+        # voice delays by hold_s while the -40 dB bed plays from 0 s under the plate.
+        fc.append(f"{cur}trim=start={reveal_s:.4f},setpts=PTS-STARTPTS,fps={RULES['fps']},setsar=1,format=yuv420p[body]")
+        fc.append(f"[{open_idx}:v]fps={RULES['fps']},setsar=1,format=yuv420p[op]")
+        fc.append("[op][body]concat=n=2:v=1:a=0[v]")
+        hold_ms = int(round(hold_s * 1000))
+        fc.append(f"[ca]adelay={hold_ms}|{hold_ms}[cad]")
+        fc.append(f"[{bed_idx}:a]atrim=0:{hold_s + 0.05:.4f},asetpts=PTS-STARTPTS,aresample=48000,"
+                  f"aformat=sample_fmts=fltp:channel_layouts=stereo,volume={RULES['bed_db']:.2f}dB,"
+                  f"afade=t=in:d={min(RULES['bed_fade_in_s'], hold_s):.4f}[openbed]")
+        fc.append(f"[cad][openbed]amix=inputs=2:duration=first:weights='1 1':normalize=0:dropout_transition=0,"
+                  f"alimiter=limit={10 ** ((RULES['true_peak'] - 0.3) / 20):.4f}:level=disabled[a]")
+    else:
+        fc.append(f"{cur}format=yuv420p[v]")
+        fc.append(f"[ca]alimiter=limit={10 ** ((RULES['true_peak'] - 0.3) / 20):.4f}:level=disabled[a]")
+    if final:
+        out = pr.dir / "final" / f"recap-{h}p.mp4"
+    else:
+        out = pr.dir / "out" / f"recap{'-draft' if draft else ''}-{h}p.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
     ffm(*ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium",
         "-crf", "20" if h <= 720 else "16", "-profile:v", "high", "-pix_fmt", "yuv420p", "-colorspace", "bt709",
         "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-r", str(RULES["fps"]),
         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out)
-    cues, off = [], 0.0
+    if final:
+        assert_final_resolution(out)
+    cues, off = [], hold_s
     for c in chs:
         cues += srt_shift(pr.srt(c, h).read_text(), off)
         off += duration(pr.clip(c, h))
@@ -589,17 +728,19 @@ def stitch(pr: Project, h, draft: bool, no_outro: bool) -> None:
     srt.write_text("\n".join(f"{i}\n{fmt_t(s)} --> {fmt_t(e)}\n{t}\n" for i, (s, e, t) in enumerate(cues, 1)))
     v = probe(out, "stream=codec_name,width,height,r_frame_rate,sample_aspect_ratio,display_aspect_ratio,pix_fmt")
     loud = loudness(out)
-    expect = sum(durs)
+    expect = sum(durs) + hold_s
     got = duration(out)
+    ch_starts = [0.0 if k == 0 else round(sum(durs[:k]) + hold_s, 3) for k in range(len(chs))]
     report = {"out": str(out), "srt": str(srt), "duration_s": round(got, 3), "expected_s": round(expect, 3),
               "size_mb": round(out.stat().st_size / 1e6, 1), "streams": v["streams"], "loudness": loud,
-              "chapter_starts_s": [round(sum(durs[:k]), 3) for k in range(len(chs))],
-              "outro": str(outro) if outro else None, "draft": draft, "approved": [c["id"] for c in chs if c["approved"]]}
+              "opening_hold_s": round(hold_s, 3), "chapter_starts_s": ch_starts,
+              "outro": str(outro) if outro else None, "draft": draft, "final": final,
+              "approved": [c["id"] for c in chs if c["approved"]]}
     (pr.work / f"stitch-{h}p.json").write_text(json.dumps(report, indent=1))
     print(json.dumps(report, indent=1))
     if abs(got - expect) > 0.1:
         print(f"WARNING: duration {got:.2f}s differs from the sum of the clips {expect:.2f}s")
-    if report["size_mb"] > 90:
+    if report["size_mb"] > 90 and not final:
         print("WARNING: over 90 MB, too big to post to the thread")
     print("not checked: caption sync of the joined SRT (cues are shifted by clip length, not re-transcribed), and nobody has listened.")
 
@@ -667,6 +808,8 @@ def main() -> None:
         if name == "stitch":
             sp.add_argument("--draft", action="store_true", help="join unapproved chapters into a review copy")
             sp.add_argument("--no-outro", action="store_true")
+            sp.add_argument("--no-open", action="store_true", help="skip the template pixel opening")
+            sp.add_argument("--final", action="store_true", help="write 1920x1080 final to final/ (refuses 720p)")
     args = ap.parse_args()
     pr = Project(args.episode)
     if args.cmd == "plan":
@@ -681,7 +824,7 @@ def main() -> None:
         for c in todo:
             print(f"chapter {c['n']} ({c['id']}): {build_chapter(pr, c, args.height, a, args.force)}", flush=True)
     else:
-        stitch(pr, args.height, args.draft, args.no_outro)
+        stitch(pr, args.height, args.draft, args.no_outro, use_open=not args.no_open, final=args.final)
 
 
 if __name__ == "__main__":

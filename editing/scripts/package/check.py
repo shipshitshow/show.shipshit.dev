@@ -30,11 +30,12 @@ MAX_HASHTAGS = 2
 N_SHORTS, N_THUMBS = 5, 3
 SHORT_MIN_S, SHORT_MAX_S = 45, 90
 SHORT_TITLE_MAX = 100                      # YouTube's own title limit
+SHORT_TITLE_MIN_WORDS, SHORT_TITLE_MAX_WORDS = 3, 5   # 3-4 Dec 2026 rule: 3 to 5 words, radical, Title Case
 SMALL_WORDS = {"a", "an", "the", "and", "but", "or", "nor", "for", "on", "in", "at", "to", "of", "by", "vs", "as", "if"}
 
 R_TITLE = "vault brand/editing.md, title row (about 45 characters at most, Title Case: every word capitalised, 13 Nov; no [LIVE])"
 R_TWEET = "vault brand/editing.md, tweet standard (take first, one real receipt, link in the first reply, three checks); skills/x"
-R_SHORTS = "vault brand/editing.md, Shorts row (5 Shorts, 45 to 90 s); shorts/stacked.py and shorts/build.py (locked caption layout)"
+R_SHORTS = "vault brand/editing.md, Shorts row (5 Shorts, 45 to 90 s; titles 3 to 5 words, Title Case, 3-4 Dec); shorts/solo.py and shorts/stacked.py"
 R_THUMBS = "vault _admin/docs/audits/2026-11-14/editing-automation-audit.md, gap 5 (three thumbnails per episode); brand/editing.md thumbnails row"
 R_XCOPY = "vault brand/editing.md, X copy (burned captions, full quality, not recompressed or downscaled to fit)"
 
@@ -43,7 +44,6 @@ UNSPECIFIED = [
     "Title under 40 characters: the vault sets only an upper bound (about 45), so a short title passes; skills/metadata aims for 40 or fewer.",
     "Tweet length: the vault sets none; the 240 (warn) and 280 (fail) limits come from skills/x and X's own limit.",
     "Tweet link: the vault and skills/x put the link in the first reply and not in the tweet, so a link in the tweet FAILs here.",
-    "Title Case for Shorts titles: not specified, so it is not checked.",
     "Three thumbnails: an audit gap (gap 5), not a rule in brand/editing.md; a different count WARNs.",
     "Thumbnail content (hosts at the edges, no title text) and size: not checked; the check only counts files.",
     "X/LinkedIn copy caption style and zone: brand/editing.md lists it as an open gap; the landscape zone in safezone.py is a measured house default, not a vault rule.",
@@ -215,7 +215,21 @@ def check_shorts(shorts, base, do_probe, ffprobe="ffprobe"):
         elif len(title) > SHORT_TITLE_MAX:
             out.append(item(FAIL, "short.title", s, f"title is {len(title)} characters (YouTube limit {SHORT_TITLE_MAX})", R_SHORTS))
         else:
-            out.append(item(PASS, "short.title", s, f"title present ({len(title)} characters)", R_SHORTS))
+            words = title.split()
+            n_words = len(words)
+            if SHORT_TITLE_MIN_WORDS <= n_words <= SHORT_TITLE_MAX_WORDS:
+                out.append(item(PASS, "short.title", s, f"{n_words} words, {len(title)} characters (rule: {SHORT_TITLE_MIN_WORDS} to {SHORT_TITLE_MAX_WORDS} words)", R_SHORTS))
+            elif n_words > 8:
+                out.append(item(FAIL, "short.title", s, f"{n_words} words, looks like a full sentence (rule: {SHORT_TITLE_MIN_WORDS} to {SHORT_TITLE_MAX_WORDS} words)", R_SHORTS))
+            else:
+                out.append(item(WARN, "short.title", s, f"{n_words} words (rule: {SHORT_TITLE_MIN_WORDS} to {SHORT_TITLE_MAX_WORDS} words)", R_SHORTS))
+            hard, soft = title_case_issues(title)
+            if hard:
+                out.append(item(FAIL, "short.title_case", s, "not Title Case, lowercase start: " + ", ".join(hard), R_SHORTS))
+            elif soft:
+                out.append(item(WARN, "short.title_case", s, "small words left lowercase (Title Case rule): " + ", ".join(soft), R_SHORTS))
+            else:
+                out.append(item(PASS, "short.title_case", s, "every word capitalised", R_SHORTS))
         dur, f = sh.get("duration_s"), sh.get("file")
         if not f:
             out.append(item(FAIL, "short.file", s, "no file", R_SHORTS))
