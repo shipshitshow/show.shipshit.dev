@@ -11,6 +11,9 @@
  *   --privacy private|unlisted|public   Default: private
  *   --confirm-public       Required together with --privacy public, or publishAt
  *   --thumbnail <png|jpg>  Custom thumbnail (overrides meta.thumbnail)
+ *   --captions <srt|vtt>   Caption track to upload via captions.insert (overrides meta.captions)
+ *   --captions-lang <code> Caption language BCP-47 code (default: en)
+ *   --captions-name <name> Caption track label (default: English)
  *   --dry-run              Validate inputs and auth, print the request, upload nothing
  *
  * meta.json:
@@ -21,6 +24,9 @@
  *     "tags": ["ai", "founders"],
  *     "categoryId": "28",                   // default: 28 (Science & Technology)
  *     "thumbnail": "thumb.png",             // relative to meta.json
+ *     "captions": "video.srt",              // optional SRT/VTT track, relative to meta.json
+ *     "captionsLanguage": "en",             // default: en
+ *     "captionsName": "English",            // default: English
  *     "publishAt": "2026-10-30T16:00:00Z",  // schedule; needs --confirm-public
  *     "madeForKids": false
  *   }
@@ -53,6 +59,9 @@ interface Chapter {
 }
 
 interface Meta {
+  captions?: string;
+  captionsLanguage?: string;
+  captionsName?: string;
   categoryId?: string;
   chapters?: Chapter[];
   description?: string;
@@ -64,6 +73,9 @@ interface Meta {
 }
 
 interface CliArgs {
+  captions?: string;
+  captionsLanguage?: string;
+  captionsName?: string;
   channel: Channel;
   confirmPublic: boolean;
   dryRun: boolean;
@@ -115,6 +127,15 @@ function parseArgs(argv: string[]): CliArgs {
         break;
       case '--thumbnail':
         args.thumbnail = next();
+        break;
+      case '--captions':
+        args.captions = next();
+        break;
+      case '--captions-lang':
+        args.captionsLanguage = next();
+        break;
+      case '--captions-name':
+        args.captionsName = next();
         break;
       case '--channel': {
         const value = next();
@@ -458,6 +479,72 @@ async function setThumbnail(
   console.log('🖼️  Thumbnail set');
 }
 
+export function buildCaptionMultipartBody(
+  videoId: string,
+  captionBytes: Uint8Array,
+  language = 'en',
+  name = 'English',
+  boundary = '-------shipshitshow_caption_boundary',
+): { body: Buffer; contentType: string } {
+  const metadata = JSON.stringify({
+    snippet: {
+      isDraft: false,
+      language,
+      name,
+      videoId,
+    },
+  });
+  const parts = [
+    Buffer.from(
+      `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${metadata}\r\n` +
+        `--${boundary}\r\nContent-Type: application/octet-stream\r\n\r\n`,
+      'utf8',
+    ),
+    Buffer.from(captionBytes),
+    Buffer.from(`\r\n--${boundary}--\r\n`, 'utf8'),
+  ];
+  return {
+    body: Buffer.concat(parts),
+    contentType: `multipart/related; boundary=${boundary}`,
+  };
+}
+
+export async function uploadCaptions(
+  accessToken: string,
+  videoId: string,
+  path: string,
+  language = 'en',
+  name = 'English',
+) {
+  const captionBytes = readFileSync(path);
+  const { body, contentType } = buildCaptionMultipartBody(
+    videoId,
+    captionBytes,
+    language,
+    name,
+  );
+  const res = await fetch(
+    'https://www.googleapis.com/upload/youtube/v3/captions?part=snippet&uploadType=multipart',
+    {
+      body: new Blob([new Uint8Array(body)]),
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Length': String(body.length),
+        'Content-Type': contentType,
+      },
+      method: 'POST',
+    },
+  );
+  if (!res.ok) {
+    console.warn(`⚠️  Captions not uploaded: ${res.status} ${await res.text()}`);
+    return;
+  }
+  const created = (await res.json()) as { id?: string };
+  console.log(
+    `💬 Captions uploaded (${language} "${name}", id ${created.id ?? 'ok'})`,
+  );
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help) usage();
@@ -477,6 +564,17 @@ async function main() {
       : undefined;
   if (thumbnail && !existsSync(thumbnail))
     fail(`Thumbnail not found: ${thumbnail}`);
+
+  const captions = args.captions
+    ? resolve(args.captions)
+    : meta.captions
+      ? resolve(baseDir, meta.captions)
+      : undefined;
+  if (captions && !existsSync(captions))
+    fail(`Captions file not found: ${captions}`);
+  const captionsLanguage =
+    args.captionsLanguage ?? meta.captionsLanguage ?? 'en';
+  const captionsName = args.captionsName ?? meta.captionsName ?? 'English';
 
   // Going public, now or on a schedule, needs an explicit second flag.
   const goesPublic = args.privacy === 'public' || Boolean(meta.publishAt);
@@ -513,7 +611,19 @@ async function main() {
   await verifyChannel(accessToken, args.channel);
 
   if (args.dryRun) {
-    console.log(JSON.stringify({ ...body, thumbnail }, null, 2));
+    console.log(
+      JSON.stringify(
+        {
+          ...body,
+          captions: captions
+            ? { language: captionsLanguage, name: captionsName, path: captions }
+            : undefined,
+          thumbnail,
+        },
+        null,
+        2,
+      ),
+    );
     console.log('\n🧪 Dry run: nothing uploaded');
     return;
   }
@@ -530,6 +640,15 @@ async function main() {
   console.log(`   Studio:   https://studio.youtube.com/video/${videoId}/edit`);
 
   if (thumbnail) await setThumbnail(accessToken, videoId, thumbnail);
+  if (captions) {
+    await uploadCaptions(
+      accessToken,
+      videoId,
+      captions,
+      captionsLanguage,
+      captionsName,
+    );
+  }
 }
 
 if (import.meta.main) await main();
