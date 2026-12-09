@@ -1,12 +1,16 @@
 """The one design template for every edited piece: Shorts (9:16) and recaps / edited videos (16:9).
 
-Locked 2 Dec 2026 (vault brand/editing.md, "Shared template"). Both pipelines read these values from here; never copy
-them into a script. Change a value here, in the vault section and in its change log, in the same pull request.
+Locked 2 Dec 2026; cutaways and behind-host room rules updated 9 Dec 2026 (vault brand/editing.md, "Shared template").
+Both pipelines read these values from here; never copy them into a script. Change a value here, in the vault section
+and in its change log, in the same pull request.
 
   opening     the asterisk wallpaper plate (no text) held OPEN["hold"] s, then the pixel break (transitions/pixel.py open)
   transitions hard cuts within a speaker; the pixel break is the only transition (no red slash, no sweeps, no title cards)
-  cutaways    Shorts (T1): the animation art over the speaker's own shot, Gaussian-blurred (sigma BLUR_SIGMA), no dark
-              layer. Recaps: the animation plays behind the speaker (vault brand/editing.md, "Animations, recap")
+  cutaways    Shorts and Recaps: full-size brand-charcoal grid animation (CUTAWAY = "charcoal"), hard cut in and hard
+              cut straight back to the sharp speaker (snappy CUTAWAY_PACE: 1.5–3.0 s max, <0.5 s reveal; karaoke
+              captions + asterisk stay on top in Shorts). T1 sigma=28 blur is retired (BLUR_SIGMA = 0).
+  behind-host Recaps: 100% sharp live room behind matted hosts (BEHIND_BLUR_SIGMA = 0, BEHIND_ROOM_DIM = 1.0); dark-glass
+              B-roll cards + drop shadow provide all separation (vault brand/editing.md, "Animations, recap")
   captions    chunks of at most CAP_MAX_WORDS words, white with the current word in RED (where a piece has captions)
   asterisk    top right (AST_9x16 / AST_16x9); the colour is set per format in AST_COLOR: red on Shorts, white on recaps
   music       MUSIC["track"] from 0 s at MUSIC["db"], a flat bed (no ducking), its own track offset per piece (music_offset)
@@ -21,8 +25,11 @@ RED_HEX = "#E83B3B"
 # Opening: transitions/pixel.py `open` with these values. Its direction is topright on 9:16 and right on 16:9.
 OPEN = {"style": "wall", "hold": 0.2, "dur": 0.5, "seed": 261124, "mark": True}
 
-CUTAWAY = "blur"                          # T1 plain blur, Shorts (shorts/solo.py cutaway_bg)
-BLUR_SIGMA = 28                           # gblur sigma of the ground under the art; no colorchannelmixer darkening
+CUTAWAY = "charcoal"                      # Full-size brand-charcoal grid animation, hard cut in/out (owner, 9 Dec 2026)
+CUTAWAY_PACE = {"min_s": 1.5, "max_s": 3.0, "reveal_max_s": 0.5}  # snappy beats: instant payoff, hard cut back to speaker
+BLUR_SIGMA = 0                            # retired T1 sigma=28 blur (9 Dec 2026); 0 = sharp speaker, no blur pass
+BEHIND_BLUR_SIGMA = 0                     # Recap behind-host room blur: 0 = 100% sharp live room (owner, 9 Dec 2026)
+BEHIND_ROOM_DIM = 1.0                     # Recap behind-host room brightness: 1.0 = no dim (owner, 9 Dec 2026)
 
 CAP_MAX_WORDS = 3
 

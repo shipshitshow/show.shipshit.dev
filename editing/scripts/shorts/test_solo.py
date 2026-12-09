@@ -193,5 +193,29 @@ class RunShortPlan(unittest.TestCase):
         self.assertIn("--still", steps[0][1])
 
 
+class Cutaways(unittest.TestCase):
+    def test_template_defaults_to_snappy_fullsize_charcoal_and_zero_blur(self):
+        self.assertEqual(S.C.T.CUTAWAY, "charcoal")
+        self.assertEqual(S.BLUR_SIGMA, 0)
+        self.assertEqual(S.CUTAWAY_MAX_S, 3.0)
+
+    def test_charcoal_cutaway_overlays_directly_without_blur_or_dim(self):
+        fc, label = S.cutaway_filter("vc", 5, "charcoal", [(16.38, 18.70)])
+        self.assertEqual(label, "vcut")
+        self.assertEqual(fc, ";[vc][5:v]overlay=0:0:eof_action=pass[vcut]")
+        self.assertNotIn("gblur", fc)
+        self.assertNotIn("colorchannelmixer", fc)
+
+    def test_legacy_blur_skips_gblur_when_sigma_is_zero(self):
+        fc, label = S.cutaway_filter("vc", 5, "blur", [(16.38, 18.70)])
+        self.assertEqual(label, "vcut")
+        self.assertNotIn("gblur", fc)
+
+    def test_cutaway_pace_warnings_flags_lingering_cutaways(self):
+        self.assertEqual(S.cutaway_pace_warnings([(16.38, 18.70)]), [])
+        warns = S.cutaway_pace_warnings([(16.30, 22.60)])
+        self.assertEqual(warns, [(16.30, 22.60, 6.3)])
+
+
 if __name__ == "__main__":
     unittest.main()

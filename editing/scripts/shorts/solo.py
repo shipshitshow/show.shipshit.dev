@@ -25,7 +25,7 @@ short.json "solo" block (all optional):
     "full": {"tiles": {"M": [x, y]}},   # per-layout overrides of w, h, y0, cap_cy, broll_xy, ast, tiles
     "cutaways": "bfr-full",             # full-screen b-roll: 1080x1920 RGBA frames f%05d.png in <work>/<dir>,
                                         # laid over the speaker under the asterisk and captions
-    "cutaway_bg": "blur",               # ground under the cutaway art (CUTAWAY_BG below; template.CUTAWAY)
+    "cutaway_bg": "charcoal",           # ground under the cutaway art (CUTAWAY_BG below; template.CUTAWAY)
     "cutaway_masks": "masks"            # "behind" only: person mattes f%05d.png in <work>/<dir> (person_mask.swift)
   }
 The red asterisk is top right in every layout (build.AST, cx 820 cy 460) unless a layout or short sets "ast".
@@ -33,11 +33,12 @@ Per-seg "spk": "V" | "M" | "J" overrides the default speaker for that seg.
 
 Cutaway grounds (solo.cutaway_bg). The art frames carry their own ground for "charcoal"; the others want art rendered on
 a transparent page, and switch on only while an art frame has any visible pixel:
-  charcoal  the frames as rendered (art on a brand-charcoal page), laid straight over the speaker
-  blur      the speaker's own shot, Gaussian-blurred, under the art: camera colours unchanged (the template default, T1)
-  dark      the same blur at 55 % brightness, so the art reads better
-  behind    the dark blur, then the art, then the speaker cut out by a person matte on top: the art sits in the room
-            behind the speaker instead of covering them. Make the mattes from the speaker-only cut:
+  charcoal  full-size brand-charcoal grid animation laid straight over the speaker, hard cut in/out, with karaoke
+            captions and red asterisk on top (the template default, 9 Dec 2026; keep beats snappy at 1.5–3.0 s)
+  blur      legacy: the speaker's own shot under the art (Gaussian-blurred only if template.BLUR_SIGMA > 0)
+  dark      legacy: the same shot at 55 % brightness, so the art reads better
+  behind    legacy: dimmed ground, then the art, then the speaker cut out by a person matte on top: the art sits in the
+            room behind the speaker instead of covering them. Make the mattes from the speaker-only cut:
               solo.py <slug> --episode $EP --speaker-only            # writes <work>/speaker.mp4
               swift person_mask.swift <work>/speaker.mp4 <work>/masks
 
@@ -138,8 +139,14 @@ def piece_filter(i, spec, spk, frames):
 
 
 CUTAWAY_BG = ("charcoal", "blur", "dark", "behind")
-BLUR_SIGMA = C.T.BLUR_SIGMA   # template.py
+BLUR_SIGMA = C.T.BLUR_SIGMA   # template.py (0 = sharp speaker, retired sigma=28 blur on 9 Dec 2026)
+CUTAWAY_MAX_S = C.T.CUTAWAY_PACE["max_s"]
 DARK = 0.55
+
+
+def cutaway_pace_warnings(wins, max_s=CUTAWAY_MAX_S):
+    """Return [(a, b, dur)] for any cutaway window longer than max_s (9 Dec 2026: snappy 1.5–3.0 s beats)."""
+    return [(a, b, round(b - a, 2)) for a, b in wins if (b - a) > max_s + 1e-6]
 
 
 def cutaway_windows(on, fps=FPS):
@@ -162,8 +169,8 @@ def frames_on(cdir):
 
 def cutaway_filter(vc, art, style, wins, mask=None):
     """Filter graph fragment (leading ';') laying the cutaway art input `art` over label `vc`; returns (fc, label).
-    charcoal: plain overlay. blur/dark/behind: the ground is built from the speaker shot and the composite replaces the
-    shot only inside wins. behind needs the person-matte input `mask`."""
+    charcoal: full-size direct hard-cut overlay (default, 9 Dec 2026). blur/dark/behind: legacy grounds built from the
+    speaker shot inside wins. behind needs the person-matte input `mask`."""
     if style not in CUTAWAY_BG:
         raise ValueError(f"solo.cutaway_bg {style!r}: use one of {', '.join(CUTAWAY_BG)}")
     if style == "charcoal":
@@ -173,9 +180,14 @@ def cutaway_filter(vc, art, style, wins, mask=None):
     if not wins:
         return "", vc
     on = "+".join(f"between(t,{a:.3f},{b - 1e-3:.3f})" for a, b in wins)
-    dark = f",colorchannelmixer=rr={DARK}:gg={DARK}:bb={DARK}" if style in ("dark", "behind") else ""
+    fx = []
+    if BLUR_SIGMA > 0:
+        fx.append(f"gblur=sigma={BLUR_SIGMA}")
+    if style in ("dark", "behind"):
+        fx.append(f"colorchannelmixer=rr={DARK}:gg={DARK}:bb={DARK}")
+    bg_chain = ",".join(fx) if fx else "null"
     n = 3 if style == "behind" else 2
-    fc = f";[{vc}]split={n}[cm][cb]{'[cp]' if n == 3 else ''};[cb]gblur=sigma={BLUR_SIGMA}{dark}[cg]"
+    fc = f";[{vc}]split={n}[cm][cb]{'[cp]' if n == 3 else ''};[cb]{bg_chain}[cg]"
     fc += f";[cg][{art}:v]overlay=0:0:eof_action=pass[ca]"
     top = "ca"
     if style == "behind":
@@ -310,6 +322,8 @@ def main():
         fc += frag
         if wins:
             print("cutaways", style, " ".join(f"{a:.2f}-{b:.2f}" for a, b in wins))
+            for a, b, d in cutaway_pace_warnings(wins):
+                print(f"WARN: cutaway {a:.2f}-{b:.2f}s is {d:.2f}s (target <= {CUTAWAY_MAX_S:.1f}s snappy beat)", file=sys.stderr)
     fc += f";[{VC}][{ovi}:v]overlay=0:0[o0]"
     last = "o0"
     for k, (a, b, _) in enumerate(capinfo):
