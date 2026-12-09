@@ -1,8 +1,13 @@
 import { afterEach, beforeEach, expect, mock, test } from 'bun:test';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import {
+  buildCaptionMultipartBody,
   expectedChannelId,
   getAccessToken,
   refreshTokenCandidates,
+  uploadCaptions,
 } from './youtube-upload.ts';
 
 const ENV = [
@@ -104,4 +109,50 @@ test('the channel check is never skipped', () => {
   expect(() => expectedChannelId('clips')).toThrow('exit 1');
   process.env.YOUTUBE_CHANNEL_ID_CLIPS = 'UCclips';
   expect(expectedChannelId('clips')).toBe('UCclips');
+});
+
+test('caption multipart body carries snippet metadata and raw SRT bytes', () => {
+  const srt = Buffer.from('1\n00:00:00,000 --> 00:00:02,000\nHello world\n');
+  const { body, contentType } = buildCaptionMultipartBody(
+    'vid123',
+    srt,
+    'en',
+    'English',
+    'test_boundary',
+  );
+  expect(contentType).toBe('multipart/related; boundary=test_boundary');
+  const text = body.toString('utf8');
+  expect(text).toContain('"videoId":"vid123"');
+  expect(text).toContain('"language":"en"');
+  expect(text).toContain('"name":"English"');
+  expect(text).toContain('"isDraft":false');
+  expect(text).toContain('Hello world');
+});
+
+test('uploadCaptions posts multipart SRT to captions.insert without failing on HTTP error', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'yt-cap-'));
+  const tmpSrt = join(dir, 'test.srt');
+  try {
+    await Bun.write(tmpSrt, '1\n00:00:00,000 --> 00:00:01,000\nTest line\n');
+    const calls: Array<{ url: string; contentType: string | null }> = [];
+    globalThis.fetch = mock(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        const headers = new Headers(init?.headers);
+        calls.push({
+          contentType: headers.get('content-type'),
+          url: String(input),
+        });
+        return Response.json({ id: 'cap-1' });
+      },
+    ) as unknown as typeof fetch;
+
+    await uploadCaptions('tok', 'vid123', tmpSrt, 'en', 'English');
+    expect(calls).toHaveLength(1);
+    expect(calls[0]?.url).toBe(
+      'https://www.googleapis.com/upload/youtube/v3/captions?part=snippet&uploadType=multipart',
+    );
+    expect(calls[0]?.contentType).toStartWith('multipart/related; boundary=');
+  } finally {
+    rmSync(dir, { force: true, recursive: true });
+  }
 });
