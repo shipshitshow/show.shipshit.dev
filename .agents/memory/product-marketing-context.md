@@ -80,14 +80,16 @@ A demo like the install walkthrough can still go to LinkedIn as is.
   (approved 2026-11-12) and the split solo layouts with a charcoal card band; the
   red asterisk (top right, x820/y460) and the white captions with the spoken
   word in red stay.
-- Shared template (Vincent, 2026-12-02): Shorts and recaps use one design
-  template, the vault `brand/editing.md` "Shared template" section, with every
-  value in `editing/scripts/template.py` (both pipelines import it, never copy).
-  Pixel opening (asterisk plate, then the `pixel.py open` break), T1 blur
-  cutaways (sigma 28, no dark layer), captions of at most 3 words in white with
-  the spoken word red, asterisk top right (red on Shorts, white on recaps), music a flat
-  -40 dB bed from 0 s with a per-piece offset, hard cuts, the pixel break as the
-  only transition (no red slash, no sweeps, no title cards), slow push-in on long
+- Shared template (Vincent, 2026-12-02; cutaways & behind-host room updated 2026-12-09):
+  Shorts and recaps use one design template, the vault `brand/editing.md` "Shared template"
+  section, with every value in `editing/scripts/template.py` (both pipelines import it, never
+  copy). Pixel opening (asterisk plate, then the `pixel.py open` break), snappy full-size
+  brand-charcoal grid cutaways (`CUTAWAY = "charcoal"`, 1.5–3.0 s max, <0.5 s reveal, hard cut
+  straight back to the sharp speaker; karaoke subtitles + asterisk on top in Shorts; T1 sigma 28
+  blur retired), 100% sharp live room behind matted hosts in Recaps (0 blur / 0 dim), captions of
+  at most 3 words in white with the spoken word red, asterisk top right (red on Shorts, white on
+  recaps), music a flat -40 dB bed from 0 s with a per-piece offset, hard cuts, the pixel break as
+  the only transition (no red slash, no sweeps, no title cards), slow push-in on long
   single-speaker runs in recaps.
 - Send a plan with candidate takes and source ranges, plus one layout example,
   before recutting a batch.

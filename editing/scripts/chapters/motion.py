@@ -45,8 +45,8 @@ HOSTS_SHARE_MIN = 0.80      # hosts on screen at least 80% of the runtime (brand
 POP_MIN_S = 1.2             # a pop stays up at least this long (word end or this, whichever is later)
 POP_ANIM_S = 0.18           # pop scale-in: 70% to 100%, ease-out, then a hard cut away
 MASCOT_ANIM_S = 0.25        # mascot slide in / out
-BEHIND_BLUR_SIGMA = 18      # room Gaussian blur behind a matted speaker (2 Dec 2026 rule)
-BEHIND_ROOM_DIM = 0.55      # room brightness behind a matted speaker while animation plays
+BEHIND_BLUR_SIGMA = T.BEHIND_BLUR_SIGMA   # 0 = 100% sharp live room behind matted hosts (owner, 9 Dec 2026)
+BEHIND_ROOM_DIM = T.BEHIND_ROOM_DIM       # 1.0 = no dim behind matted hosts (owner, 9 Dec 2026)
 PUSH_IN_MAX_RATE = T.PUSH_IN["rate"]   # 0.0035 / s (template.py)
 PUSH_IN_MAX_SCALE = T.PUSH_IN["max"]   # 1.10x cap (template.py)
 RED = T.RED                 # brand red #E83B3B (template.py)
@@ -655,12 +655,19 @@ def motion_parts(segs: list, a0: float, h: int, fps: int, items: list[Item],
             inputs.append(["-i", it.matte])
             mi = len(inputs)
             parts.append(f"[{cur}]split=3[bh_o{j}][bh_r{j}][bh_h{j}]")
-            parts.append(f"[bh_r{j}]gblur=sigma={BEHIND_BLUR_SIGMA},"
-                         f"colorchannelmixer=rr={BEHIND_ROOM_DIM}:gg={BEHIND_ROOM_DIM}:bb={BEHIND_ROOM_DIM}[bh_bg{j}]")
+            room_fx = []
+            if BEHIND_BLUR_SIGMA > 0:
+                room_fx.append(f"gblur=sigma={BEHIND_BLUR_SIGMA}")
+            if BEHIND_ROOM_DIM < 1.0:
+                room_fx.append(f"colorchannelmixer=rr={BEHIND_ROOM_DIM}:gg={BEHIND_ROOM_DIM}:bb={BEHIND_ROOM_DIM}")
+            bg_lbl = f"bh_r{j}"
+            if room_fx:
+                parts.append(f"[bh_r{j}]{','.join(room_fx)}[bh_bg{j}]")
+                bg_lbl = f"bh_bg{j}"
             parts.append(f"[{i}:v]format=rgba,scale={wo}:{h}:force_original_aspect_ratio=decrease:flags=lanczos,"
                          f"pad={wo}:{h}:(ow-iw)/2:(oh-ih)/2:color=0x00000000,setsar=1,format=yuva420p,fps={fps},"
                          f"setpts=PTS-STARTPTS+{_ev(it.a)}/TB[bh_a{j}]")
-            parts.append(f"[bh_bg{j}][bh_a{j}]overlay=0:0:enable='{_window(it)}':eof_action=pass[bh_comp{j}]")
+            parts.append(f"[{bg_lbl}][bh_a{j}]overlay=0:0:enable='{_window(it)}':eof_action=pass[bh_comp{j}]")
             parts.append(f"[{mi}:v]scale={wo}:{h}:flags=bicubic,format=gray,fps={fps}[bh_m{j}]")
             parts.append(f"[bh_h{j}][bh_m{j}]alphamerge[bh_fg{j}]")
             parts.append(f"[bh_comp{j}][bh_fg{j}]overlay=0:0:enable='{_window(it)}':eof_action=pass[bh_out{j}]")

@@ -305,7 +305,8 @@ class KeyAndGraphTests(unittest.TestCase):
         inputs, parts = m.motion_parts(SEGS, 100.0, 1080, 60, items, asterisk=Path("ast.png"))
         g = ";".join(parts)
         self.assertEqual(len(inputs), 3)  # anim, matte, asterisk
-        self.assertIn("gblur=sigma=18", g)
+        self.assertNotIn("gblur", g)
+        self.assertNotIn("colorchannelmixer", g)
         self.assertIn("alphamerge", g)
         self.assertIn("overlay=1680:96", g)
         for banned in ("fade", "zoompan", "xfade", "blend"):

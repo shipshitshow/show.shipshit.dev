@@ -19,8 +19,8 @@ the older 261103 single-speaker render, `finalize.py` for loudness (see its
 README). Reuse them instead of re-deriving values. Which scripts exist and which
 261111 build scripts live only in the content tree is in `editing/scripts/README.md`.
 
-Shared template (Shorts and recaps, locked 2 Dec 2026): every shared value (pixel
-opening, T1 blur, captions, asterisk, music, loudness, push-in) lives in
+Shared template (Shorts and recaps, locked 2 Dec 2026; cutaways and behind-host room updated 9 Dec 2026): every shared value (pixel
+opening, full-size charcoal cutaways, sharp behind-host room, captions, asterisk, music, loudness, push-in) lives in
 `editing/scripts/template.py` and the vault `brand/editing.md` "Shared template"
 section. Both pipelines import it; never copy a value into a script.
 
