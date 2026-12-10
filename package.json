@@ -20,6 +20,7 @@
     "dev": "turbo dev",
     "dev:app": "turbo dev --filter=@shipshitshow/app",
     "dev:desktop": "turbo dev --filter=@shipshitshow/desktop",
+    "edit": "python3 editing/scripts/edit.py",
     "edits:push": "bun run --cwd apps/app edits:push",
     "episode:push": "bun run --cwd apps/app episode:push",
     "genfeed:stage": "bun run --cwd apps/app genfeed:stage",

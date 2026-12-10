@@ -6,6 +6,9 @@ Only a small part of the edit pipeline lives in this repository (the repo is pub
 
 | Path | What it is |
 |---|---|
+| `edit.py` | unified show editing CLI (`bun run edit`): `init`, `motion` (validate/check/render), `short` (full 9:16 pipeline + 720p review + check), `recap` (chapters, behind-host motion, dual render), and `check` (unit tests run in CI) |
+| `check.py` | unified automated quality gate: vault template rules, motion spec & live Playwright DOM audit (safe zones, WCAG AA contrast, mobile type floor), caption rules, Apple Vision matte overlap (`<=15%`), ffprobe/loudness/decode, and `cutaudit` |
+| `motion_kit/` | zero-framework SVG kinetic motion engine (`kit.html`, `kit.js`, multi-worker `render_motion.mjs`, Playwright DOM `check_motion.mjs`, `validate_motion.py`) supporting 16:9 transparent ProRes 4444/WebM overlays and 9:16 snappy charcoal-grid cutaways & cards |
 | `workspace.py` | resolves the content/labs roots; runs from any checkout |
 | `shorts/` | Shorts build scripts (own README) |
 | `chapters/` | chapter-by-chapter runner: `plan`, `chapter`, `all`, `stitch` from an episode's `chapters.json`, with an optional per-chapter `motion` layer (b-roll, mascot, layouts, keyword pops; own README, unit tests run in CI) |

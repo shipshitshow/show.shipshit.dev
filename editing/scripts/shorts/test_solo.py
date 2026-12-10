@@ -93,6 +93,23 @@ class SoloSpec(unittest.TestCase):
         self.assertIn(f"pad=1080:1920:0:{spec['y0']}", f)
         self.assertIn("trim=end_frame=90", f)
 
+    def test_two_host_tile_boxes_and_per_speaker_rect(self):
+        cfg = {
+            "solo": {
+                "tile_boxes": "2host",
+                "full": {
+                    "w": 540,
+                    "h": 960,
+                    "tiles": {"V": [176, 0], "M": [1038, 24], "VS": [80, 0, 292, 520]},
+                },
+            }
+        }
+        spec = S.solo_spec(cfg)
+        self.assertEqual(spec["ph"], 1920)
+        self.assertEqual(S.label_warnings(spec), [])
+        self.assertIn("crop=292:520:80:0", S.piece_filter(0, spec, "VS", 30))
+        self.assertIn("crop=540:960:176:0", S.piece_filter(1, spec, "V", 30))
+
 
 class MusicBed(unittest.TestCase):
     def _trim(self, dur, **mix):
