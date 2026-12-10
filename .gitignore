@@ -74,6 +74,9 @@ editing/*
 editing/scripts/*
 !editing/scripts/workspace.py
 !editing/scripts/template.py
+!editing/scripts/edit.py
+!editing/scripts/check.py
+!editing/scripts/test_edit_cli.py
 !editing/scripts/shorts/
 !editing/scripts/shorts/*.py
 !editing/scripts/shorts/README.md
@@ -145,6 +148,7 @@ editing/scripts/motion_kit/*
 !editing/scripts/motion_kit/kit.html
 !editing/scripts/motion_kit/kit.js
 !editing/scripts/motion_kit/render_motion.mjs
+!editing/scripts/motion_kit/check_motion.mjs
 !editing/scripts/motion_kit/validate_motion.py
 !editing/scripts/motion_kit/test_motion_kit.py
 __pycache__/

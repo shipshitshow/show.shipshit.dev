@@ -64,6 +64,7 @@ CHARCOAL = "0x1B1B1B"
 PAD_S = 0.2
 LABEL_STRIP = {"V": (52, 240, 465, 528), "M": (972, 1115, 448, 528), "J": (512, 805, 1000, 1056)}   # x0 x1 y0 y1
 TILE_BOX = {"V": (52, 24, 948, 528), "M": (972, 24, 1868, 528), "J": (512, 552, 1408, 1056)}
+TILE_BOX_2HOST = {"V": (0, 0, 960, 1080), "M": (960, 0, 1920, 1080), "VS": (0, 0, 480, 540), "MS": (0, 540, 480, 1080)}
 # One layout per b-roll card zone. The panel is the speaker's crop scaled to 1080 wide (1080*h/w tall) at y0; any rest of
 # the 1920 frame is brand charcoal.
 #   full:   279x496 is exactly 9:16, so the panel is the whole 1920 frame (Vincent, 2026-12-02: speaker full screen, no
@@ -93,32 +94,49 @@ def solo_spec(cfg, src_size=(1920, 1080)):
     if card not in LAYOUTS:
         raise ValueError(f"card must be one of {sorted(LAYOUTS)}, got {card!r}")
     lay = {**LAYOUTS[card], **(user.get(card) or {})}
-    top = {k: v for k, v in user.items() if k in DEFAULTS or k == "ast"}
+    top = {k: v for k, v in user.items() if k in DEFAULTS or k in ("ast", "tile_boxes")}
+    tb_opt = top.get("tile_boxes")
+    if tb_opt == "2host":
+        boxes = TILE_BOX_2HOST
+        default_tiles = {"V": [176, 0], "M": [1038, 24]}
+    elif isinstance(tb_opt, dict):
+        boxes = {k: tuple(v) for k, v in tb_opt.items()}
+        default_tiles = {}
+    else:
+        boxes = TILE_BOX
+        default_tiles = LAYOUTS[card]["tiles"]
     # defaults, then the short's top-level keys, then the layout's own values (its built-ins and the short's per-layout block)
-    spec = {**DEFAULTS, **top, **lay, "card": card, "tiles": {**LAYOUTS[card]["tiles"], **lay.get("tiles", {})}}
+    spec = {**DEFAULTS, **top, **lay, "card": card, "tiles": {**default_tiles, **lay.get("tiles", {})}, "_boxes": boxes}
     w, h = spec["w"], spec["h"]
     if not (isinstance(w, int) and isinstance(h, int) and w > 0 and h > 0):
         raise ValueError(f"crop size must be positive integers, got {w}x{h}")
     spec["ph"] = round(W * h / w)
     if spec["y0"] < 0 or spec["y0"] + spec["ph"] > H:
         raise ValueError(f"panel {W}x{spec['ph']} at y{spec['y0']} does not fit the {W}x{H} frame")
-    for k, (x, y) in spec["tiles"].items():
-        if k not in TILE_BOX:
-            raise ValueError(f"unknown speaker {k!r}; use V, M or J")
-        if x < 0 or y < 0 or x + w > src_size[0] or y + h > src_size[1]:
-            raise ValueError(f"window {k} [{x}, {y}] {w}x{h} falls outside the {src_size[0]}x{src_size[1]} source")
-        bx0, by0, bx1, by1 = TILE_BOX[k]
-        if x < bx0 or y < by0 or x + w > bx1 or y + h > by1:
-            raise ValueError(f"window {k} [{x}, {y}] {w}x{h} leaves the {k} tile {TILE_BOX[k]} (it would show a neighbour)")
+    for k, coords in spec["tiles"].items():
+        if k not in boxes:
+            raise ValueError(f"unknown speaker {k!r}; use {', '.join(boxes)}")
+        x, y, cw, ch = (coords[0], coords[1], coords[2], coords[3]) if len(coords) == 4 else (coords[0], coords[1], w, h)
+        if x < 0 or y < 0 or x + cw > src_size[0] or y + ch > src_size[1]:
+            raise ValueError(f"window {k} [{x}, {y}] {cw}x{ch} falls outside the {src_size[0]}x{src_size[1]} source")
+        bx0, by0, bx1, by1 = boxes[k]
+        if x < bx0 or y < by0 or x + cw > bx1 or y + ch > by1:
+            raise ValueError(f"window {k} [{x}, {y}] {cw}x{ch} leaves the {k} tile {boxes[k]} (it would show a neighbour)")
     return spec
 
 
 def label_warnings(spec):
     """Speakers whose window overlaps their own name label."""
+    if spec.get("tile_boxes"):
+        return []
     out = []
-    for k, (x, y) in spec["tiles"].items():
+    for k, coords in spec["tiles"].items():
+        if k not in LABEL_STRIP:
+            continue
+        x, y = coords[0], coords[1]
+        cw, ch = (coords[2], coords[3]) if len(coords) == 4 else (spec["w"], spec["h"])
         lx0, lx1, ly0, ly1 = LABEL_STRIP[k]
-        if x < lx1 and x + spec["w"] > lx0 and y < ly1 and y + spec["h"] > ly0:
+        if x < lx1 and x + cw > lx0 and y < ly1 and y + ch > ly0:
             out.append(k)
     return out
 
@@ -132,8 +150,9 @@ def seg_speakers(cfg):
 def piece_filter(i, spec, spk, frames):
     """Filter text for piece i: crop the speaker's window, scale to the panel, set it on the charcoal frame, cut to
     exactly `frames` frames (same constant-fps / clone-pad / trim recipe as stacked.piece_filter)."""
-    x, y = spec["tiles"][spk]
-    return (f"[{i}:v]crop={spec['w']}:{spec['h']}:{x}:{y},scale={W}:{spec['ph']}:flags=lanczos,{UNSHARP},"
+    coords = spec["tiles"][spk]
+    x, y, cw, ch = (coords[0], coords[1], coords[2], coords[3]) if len(coords) == 4 else (coords[0], coords[1], spec["w"], spec["h"])
+    return (f"[{i}:v]crop={cw}:{ch}:{x}:{y},scale={W}:{spec['ph']}:flags=lanczos,{UNSHARP},"
             f"pad={W}:{H}:0:{spec['y0']}:color={CHARCOAL},setsar=1,fps={FPS}:start_time=0,"
             f"tpad=stop_mode=clone:stop_duration={PAD_S},trim=end_frame={frames},setpts=PTS-STARTPTS[l{i}];")
 
