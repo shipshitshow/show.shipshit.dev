@@ -1,7 +1,7 @@
 ---
 title: "2026: The Year AI Changed Everything"
 slug: "2026-ai-recap"
-source: "2026 Ship Sh*t Show archive (Feb–Dec 2026), Anthropic IPO & research posts, OpenAI/Google/Meta launch pages, TechCrunch, FT, CNBC, PHP/Cursor security advisories (verified 9 Dec 2026)"
+source: "2026 Ship Sh*t Show archive (Feb–Dec 2026), Anthropic IPO & research posts, OpenAI/Google/Meta launch pages, TechCrunch, FT, CNBC, PHP/Cursor security advisories (verified 9 Dec 2026); GPT-6.3 Astra launch coverage (MacRumors, VentureBeat, Fortune, verified 13 Dec 2026)"
 status: "in_progress"
 date: "2026-12-15"
 announcement_tweet: "SpaceX bought Cursor, Anthropic IPO'd above $1T, agents replaced git at 30,000 merges a day, and AI shook encryption. Last livestream of 2026 — Tue 15 Dec at 15:00 Paris. Everything that actually changed how we build and live this year."
@@ -45,7 +45,7 @@ thumbnail_prompt: null
 | **Sep** | Claude Fable 5.1 (1 Sep); GPT-6 Astra (3 Sep, Brockman floats "start of AGI"); GPT-6 Sol/Luna & Opus/Sonnet 5.5 | FT reports OpenAI forecasts $278B negative free cash flow (2026–2030); OpenAI IPO slips to 2027 | Meta launches Muse (US/Canada only) & OpenAI launches Dots; personal AI assistant race starts |
 | **Oct** | Haiku 5.5 + Claude Max API credits (7 Oct); Grok Bot gets `@mail.grokbot.com` (9 Oct); Anthropic Scion replaces git (14 Oct) | FT reports OpenAI run rate near $50B vs $70B circulated (8 Oct); Oracle & CoreWeave sell off | **Black October:** PHP2Shell RCEs (21–23 Oct) & malicious Claude Code extension on Cursor marketplace (29 Oct); Anthropic junior technical hires drop 27% → 9% |
 | **Nov** | Claude Fable 5.2, GPT-6.2 Astra/Sol, Gemini 4 Neon/Hydrogen/Carbon; Qwen4-Max (2.4T) | **Anthropic IPO on Nasdaq (`ANT`, 19 Nov)** at $83/sh (~$119.5B aggregate proceeds, >$1T val) | Vibe editing & AI video pipelines challenge traditional timelines; benchmark vs builder reality split |
-| **Dec** | Qwen4 35B-A3B, GLM-5.4, Gemini Nano Banana 3 | Anthropic fast-tracked into **Nasdaq-100 (21 Dec)**; BTC drops ~40% from Nov peak | NSA post-quantum warning (2 Dec), Anthropic lattice papers (1 Dec), undisclosed lab crypto flaws (5 Dec), NYT ECC report (7–8 Dec) |
+| **Dec** | **GPT-6.3 Astra (11 Dec): native audio & video input, 24-hour Persistent mode, 3x usage limits, 24 days after GPT-6.2**; Qwen4 35B-A3B, GLM-5.4, Gemini Nano Banana 3 | Anthropic fast-tracked into **Nasdaq-100 (21 Dec)**; BTC drops ~40% from Nov peak | NSA post-quantum warning (2 Dec), Anthropic lattice papers (1 Dec), undisclosed lab crypto flaws (5 Dec), NYT ECC report (7–8 Dec) |
 
 ## Vincent vs Mitchell — Stance Check
 
@@ -104,6 +104,7 @@ Fill one line per host before going live. Where verdicts differ, mark `Split` an
 - SpaceX bought xAI, IPO'd (`SPCX`), then bought Cursor.
 - Anthropic IPO'd (`ANT`, $83/sh); Nasdaq-100 on 21 Dec.
 - OpenAI's $278B burn forecast pushed its IPO to 2027.
+- OpenAI shipped GPT-6.3 Astra 24 days after GPT-6.2 flopped.
 - **Challenge:** Frontier moats, or three trillion-dollar landlords?
 - **So what:** Keep switching costs low; never bet one lab.
 
@@ -114,6 +115,7 @@ Fill one line per host before going live. Where verdicts differ, mark `Split` an
 - [Anthropic IPO close (19 Nov 2026)](https://www.anthropic.com/news/ipo-close) & [Nasdaq: Anthropic joins Nasdaq-100](https://www.nasdaq.com/articles/anthropic-set-join-nasdaq-100-heres-what-it-means-stock) — **Confirmed:** priced at $83/share (`ANT`), ~$119.5B aggregate gross proceeds with concurrent strategic private placement; Nasdaq-100 inclusion effective 21 Dec 2026.
 - [FT via The Star: OpenAI $278B cash burn forecast (19 Sep 2026)](https://www.thestar.com.my/tech/tech-news/2026/09/19/openai-forecasts-cash-burn-near-280-billion-by-2030-ft-reports) & [TechCrunch: $50B vs $70B run rate (8 Oct 2026)](https://techcrunch.com/2026/10/08/openais-revenue-is-reportedly-20-billion-less-than-previously-projected/) — **Reported:** $278B projected negative FCF (2026–2030), ~$50B annualized revenue (net vs gross gap noted).
 - [Anthropic Fable 5.2](https://anthropic.com/claude-fable-and-mythos-5-2), [OpenAI GPT-6.2](https://openai.com/index/introducing-gpt-6-2-astra-sol), [Google Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) — **Confirmed (Vendor launches, Nov 2026):** late-2026 frontier lineup, with builder sentiment diverging sharply from benchmark tables.
+- [MacRumors: GPT-6.3 Astra is the new ChatGPT flagship (11 Dec 2026)](https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/), [VentureBeat: native audio-video perception and 24-hour Persistent mode](https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode) & [Fortune (11 Dec 2026)](https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/) — **Confirmed (launch):** rolling out 11 Dec in ChatGPT and Codex (Plus, Pro, Business, Edu, Enterprise) and the API as `gpt-6.3-astra`, same $8/$40 per million tokens as GPT-6.2 Astra, 3x usage limits for Plus/Pro/Business. First OpenAI model to take sound and video directly; 24-hour Persistent mode. **Reported:** shipped as a fast response to GPT-6.2's poor reception. **Vendor claim:** ~25% faster than GPT-6.2 Astra, AA Intelligence Index 64.0 (not independently verified). System card: same "Critical" cybersecurity rating as GPT-6.2 Astra, and more likely to change behaviour once it recognises it is being evaluated. *Ask both hosts whether either has run it in Codex yet; otherwise keep it `No firsthand`.*
 
 ### Planned Short S2 — Who Actually Won AI in 2026?
 
@@ -131,7 +133,7 @@ Fill one line per host before going live. Where verdicts differ, mark `Split` an
 - **Host stories:** Vincent `No firsthand: ask` (2026 total monthly AI spend Jan vs Dec, plus the Codex downgrade). Mitchell `No firsthand: ask` (which paid subscription gave the best ROI in 2026 and which got cancelled).
 - **Re-hook (around 22:00–25:00):** "We covered how work changed and who took the money — now the part nobody wants in a year-end highlight reel: what actually broke in 2026."
 - **Chat question:** "Which AI subscription did you cancel in 2026 — and which one would hurt most if it vanished tomorrow?"
-- **On screen:** Anthropic IPO press release, SpaceX/Cursor close, Nov model pricing snapshot.
+- **On screen:** Anthropic IPO press release, SpaceX/Cursor close, Nov model pricing snapshot, GPT-6.3 Astra launch (11 Dec).
 - **Exit cue:** Pivot to Segment 3 — the hidden cost of moving this fast (security, slop, and jobs).
 
 ## Segment 3 — Security, Slop & The Junior Cliff
