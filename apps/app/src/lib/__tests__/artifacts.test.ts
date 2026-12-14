@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import {
   CVE_INDEX,
-  STATUS_LABELS,
   TIMELINE_EVENTS,
   TRACK_LABELS,
   TWEET_DECK,
@@ -13,6 +12,11 @@ import {
   getArtifact,
   getArtifactsForStream,
 } from '@/lib/artifacts/registry';
+import {
+  REWIND_TIMELINE,
+  REWIND_TWEET_DECK,
+} from '@/lib/artifacts/rewind-2026-12';
+import { STATUS_LABELS } from '@/lib/artifacts/timeline';
 import { TIMELINE_DEAD_TWEET_DECK } from '@/lib/artifacts/timeline-dead-2026-11';
 import { VIBE_EDITING_TWEET_DECK } from '@/lib/artifacts/vibe-editing-2026-11';
 
@@ -37,12 +41,14 @@ describe('artifacts registry', () => {
     expect(getArtifactsForStream('2020-01-07')).toEqual([]);
   });
 
-  test('has the security timeline plus one tweet slideshow per story', () => {
+  test('has the timelines plus one tweet slideshow per story', () => {
     expect(ARTIFACTS.map(({ slug }) => slug).sort()).toEqual([
       'agent-security-timeline',
       'agent-security-tweets',
       'encryption-tweets',
       'model-showdown-tweets',
+      'rewind-2026-timeline',
+      'rewind-2026-tweets',
       'timeline-dead-tweets',
       'vibe-editing-tweets',
     ]);
@@ -165,6 +171,50 @@ describe('encryption tweet deck', () => {
     }
     for (const entry of ENCRYPTION_TWEET_DECK) {
       expect(entry.note.length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('2026 rewind', () => {
+  test('timeline events are dated, ordered, sourced and use known tracks', () => {
+    const { events, tracks } = REWIND_TIMELINE;
+    const dates = events.map(({ date }) => date);
+    expect([...dates].sort()).toEqual(dates);
+    const ids = events.map(({ id }) => id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const event of events) {
+      expect(Object.keys(tracks)).toContain(event.track);
+      expect(Object.keys(STATUS_LABELS)).toContain(event.status);
+      expect(event.sources.length).toBeGreaterThan(0);
+      for (const source of event.sources) {
+        expect(source.url.startsWith('https://')).toBe(true);
+      }
+      if (event.status === 'confirmed') {
+        expect(event.sources.some(({ kind }) => kind === 'vendor')).toBe(true);
+      }
+    }
+  });
+
+  test('the timeline links to a registered slideshow', () => {
+    expect(REWIND_TIMELINE.slideshowSlug).toBe('rewind-2026-tweets');
+    expect(
+      ARTIFACTS.some(({ slug }) => slug === REWIND_TIMELINE.slideshowSlug),
+    ).toBe(true);
+  });
+
+  test('deck entries are unique, and X entries match their id and handle', () => {
+    const ids = REWIND_TWEET_DECK.map(({ id }) => id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const entry of REWIND_TWEET_DECK) {
+      expect(entry.note.length).toBeGreaterThan(0);
+      if (entry.kind === 'link') {
+        expect(entry.url.startsWith('https://')).toBe(true);
+        continue;
+      }
+      expect(entry.id).toMatch(/^\d+$/);
+      expect(entry.url).toBe(
+        `https://x.com/${entry.handle}/status/${entry.id}`,
+      );
     }
   });
 });

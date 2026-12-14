@@ -1,64 +1,16 @@
+import {
+  type CveEntry,
+  type TimelineDoc,
+  type TimelineEvent,
+} from '@/lib/artifacts/timeline';
 import type { TweetDeckEntry } from '@/lib/tweet-slider';
 
 export type TimelineTrack = 'agent' | 'extension' | 'php';
-
-/**
- * How far a claim was checked when the timeline was compiled on 2026-11-02.
- * - confirmed: stated in the vendor or project's own notice.
- * - reported: from a news or security-firm page, not checked against a
- *   primary advisory.
- * - unverified: seen only in a search snippet or an aggregator, or the
- *   sources disagree.
- */
-export type TimelineStatus = 'confirmed' | 'reported' | 'unverified';
-
-export type SourceKind = 'news' | 'vendor' | 'x';
-
-export interface TimelineSource {
-  kind: SourceKind;
-  label: string;
-  url: string;
-}
-
-export interface TimelineEvent {
-  body: string;
-  /** Sort key, `YYYY-MM-DD`. */
-  date: string;
-  dateLabel: string;
-  id: string;
-  sources: TimelineSource[];
-  status: TimelineStatus;
-  subLabel: string;
-  title: string;
-  track: TimelineTrack;
-}
-
-export interface CveEntry {
-  id: string;
-  score: string;
-  state: string;
-  summary: string;
-  unverified?: boolean;
-}
 
 export const TRACK_LABELS: Record<TimelineTrack, string> = {
   agent: 'AI-agent intrusions',
   extension: 'Extension trojan',
   php: 'PHP2Shell',
-};
-
-export const STATUS_LABELS: Record<TimelineStatus, string> = {
-  confirmed: 'Confirmed',
-  reported: 'Reported',
-  unverified: 'Unverified',
-};
-
-export const STATUS_HELP: Record<TimelineStatus, string> = {
-  confirmed: "Stated in the vendor or project's own notice.",
-  reported:
-    'From a news or security-firm page. Not checked against a primary advisory.',
-  unverified:
-    'Seen only in a search snippet or an aggregator, or the sources disagree.',
 };
 
 const WIKI = 'https://en.wikipedia.org/wiki/PHP2Shell';
@@ -71,7 +23,7 @@ const THN_ROOTS_25 =
 const THN_UNIT42 =
   'https://thehackernews.com/2026/10/php2shell-exploitation-hits-government.html';
 
-export const TIMELINE_EVENTS: TimelineEvent[] = [
+export const TIMELINE_EVENTS: TimelineEvent<TimelineTrack>[] = [
   {
     body: "Ryan Austin of Calif found the flaws during an audit of the PHP source, using OpenAI's GPT-5.6 Sol, as part of OpenAI's Patch the Planet project. Wiz found them independently with Gemini 4 Argon, GPT-5.6 Sol and its own tool, and named the pair PHP2Shell.",
     date: '2026-08-01',
@@ -477,3 +429,15 @@ export const TWEET_DECK: TweetDeckEntry[] = [
     url: 'https://x.com/TheHackersNews/status/2116528634894905484',
   },
 ];
+
+export const AGENT_SECURITY_TIMELINE: TimelineDoc<TimelineTrack> = {
+  compiledLabel: 'Compiled 2 Nov 2026',
+  cves: CVE_INDEX,
+  events: TIMELINE_EVENTS,
+  heading: 'Bot swarm timeline: CVEs and what followed',
+  intro:
+    "PHP2Shell, the trojanized Claude Code extension on Cursor's marketplace and the AI-agent intrusions reported around them, in date order. Every entry lists its sources and how far we could check it.",
+  openQuestions: OPEN_QUESTIONS,
+  slideshowSlug: 'agent-security-tweets',
+  tracks: TRACK_LABELS,
+};
