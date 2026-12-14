@@ -10,24 +10,29 @@ thumbnail_prompt: null
 
 ## Cold Open
 
-- **Option 1 (Receipt first):** "In 2026, SpaceX bought Cursor, Anthropic went public above a trillion dollars, and coding agents hit 30,000 merges a day. Here is what actually changed our businesses — and what was pure noise." *(Receipts: TechCrunch 15 Aug, Anthropic IPO 19 Nov, Anthropic Scion 14 Oct. Visual: 2026 timeline on screen with both hosts.)*
+- **Option 1 (Receipt first):** "In 2026, SpaceX bought Cursor, Anthropic went public above a trillion dollars, and Anthropic's repo hit 30,000 merges a day. Here is what actually changed our businesses — and what was pure noise." *(Receipts: TechCrunch 15 Aug, Anthropic IPO 19 Nov, Anthropic Scion 13 Oct. Visual: 2026 timeline on screen with both hosts.)*
 - **Option 2 (Story first):** "Twelve months ago we pasted snippets into chat windows. Today agents run overnight on our machines while we sleep — and half the stack we used in January no longer exists. Here is our honest 2026 scorecard." *(Receipt: hosts' own 2026 stack shift, Dec 1 episode. Visual: Jan 2026 vs Dec 2026 stack card.)*
 - **Option 3 (Fight the lazy take):** "Every 2026 AI recap is just a model benchmark list. Benchmarks didn't change your life this year — overnight agents, trillion-dollar lock-in, and AI-speed hacks did. Let's sort what actually mattered." *(Receipts: Black October advisories, SpaceX/Cursor close, Anthropic employment report. Visual: 3-pillar summary card.)*
 
 ## Sources — Livestream Notes
 
-- **Live:** Tue 15 Dec 2026, 15:00 Paris (14:00 UTC) · Vincent & Mitchell · Last livestream of 2026. *(Confirm start time and add YouTube link once scheduled in Restream.)*
+- **Live:** Tue 15 Dec 2026, 15:00 Paris (14:00 UTC) · Vincent & Mitchell · Last livestream of 2026. **Watch:** https://www.youtube.com/watch?v=_NW4xKsFeEM (scheduled in Restream for YouTube, X, LinkedIn, Twitch and Kick).
 - **Title promise (one sentence):** Separate the 2026 AI milestones that permanently changed how founders build, spend, and work from the hype that already faded.
 - **Format:** Three segments (12–15 min each) plus a verdict close, followed by a 5-minute year-end after-show. Model chronology supports the founder story — this is not a benchmark recital.
 - **Disclosures:** We pay for Claude daily, run Grok Bot, and build software with these tools. Say "for us" on stack calls.
 - **Evidence guardrails:** Label every claim as `Confirmed`, `Reported`, `Vendor claim`, or `Firsthand`. Do not treat unconfirmed NYT elliptic-curve details as lab-confirmed, and do not conflate gross vs net ARR between Anthropic and OpenAI.
 - **Before going live:** Approve one Cold Open option, fill each host's one-line stance in the Stance Check below, and add one concrete personal number per segment (or keep `No firsthand: ask`).
 
+### On screen
+
+- [2026 rewind timeline](https://show.shipshit.dev/artifacts/rewind-2026-timeline): every milestone with its sources and check status.
+- [2026 rewind tweets](https://show.shipshit.dev/artifacts/rewind-2026-tweets): the original X posts in date order, full screen, for screenshare.
+
 ### Open these first
 
 1. [Anthropic IPO close announcement (19 Nov 2026)](https://www.anthropic.com/news/ipo-close)
 2. [TechCrunch: SpaceX closes $60B Cursor acquisition (15 Aug 2026)](https://techcrunch.com/2026/08/15/spacex-officially-closes-its-cursor-acquisition/)
-3. [Anthropic Scion: redesigning source control at 30,000+ merges/day (14 Oct 2026)](https://www.anthropic.com/research/redesigning-source-control)
+3. [Anthropic Scion: redesigning source control at 30,000+ merges/day (13 Oct 2026)](https://www.anthropic.com/research/redesigning-source-control)
 4. [Anthropic: How employment is changing at Anthropic (16 Oct 2026)](https://www.anthropic.com/research/employment-at-anthropic)
 5. [CNBC: NSA post-quantum warning (2 Dec 2026)](https://www.cnbc.com/2026/12/02/nsa-post-quantum-cryptography-ai-risk.html)
 
@@ -35,17 +40,17 @@ thumbnail_prompt: null
 
 | Month | Models & Tools | Industry & Money | Workflows, Culture & Risk |
 | --- | --- | --- | --- |
-| **Jan–Feb** | Claude Opus 4.6 & Sonnet 4.6; OpenClaw goes viral | SpaceX acquires xAI in ~$250B all-stock deal (Feb) | Moltbook ("Reddit for AI agents"); OpenClaw RCE/security hardening; "Is AI killing B2B SaaS?" |
-| **Mar** | GPT-5.4 (5 Mar, 1M context, computer use); Google Antigravity + Firebase (20 Mar); Claude Code Channels (25 Mar) | OpenAI raises $122B at $852B valuation | Local OpenClaw setups disrupted by first-party channels; "Software engineering is dead" debate peaks |
-| **Apr** | Cursor 3 parallel agents (2 Apr); Claude Mythos Preview & Project Glasswing; ChatGPT Images 2.0; GPT-5.5 vs Opus 4.7 | Cursor hits $1.2B ARR ($29.3B val); Anthropic source-code leak & GitHub DMCA backlash | 244-page Mythos system card sparks security debate; vibe-coding backlash ("one prompt to build, one day to fix") |
-| **May** | Cursor Composer 2.5; Grok Build beta (14 May); GPT-5.5 Instant & Gemini 4 Preview | Compute & funding wave ($60B Cursor talk, hyperscaler GPU buildouts) | Agent harnesses become the dev platform; HTML plans vs Markdown; NPM/supply-chain fragility |
-| **Jun** | Claude Opus 4.8; Claude Fable 5 launch & suspension drama; Cursor Compile & Origin git beta | **SpaceX IPO on Nasdaq (`SPCX`, 12 Jun)** at $135/sh (~$1.77T val); SpaceX announces $60B Cursor deal (16 Jun) | Loop engineering enters daily developer workflows |
-| **Jul** | GPT-5.6 Sol/Terra/Luna (9 Jul); Kimi K3 2.8T open weights (16 Jul); Claude Opus 5 (24 Jul, 1M context, effort controls) | Anthropic Q2 revenue tops $11.5B vs OpenAI $6.7B (Reuters/Bloomberg) | Multi-model pairing becomes standard; SlopCodeBench & "Slopfix" teams highlight AI code bloat |
-| **Aug** | Grok Bot (11 Aug); Grok 4.6 (12 Aug); Gemini 3.7 Flash & DeepSeek-V4-Flash | **SpaceX closes $60B Cursor acquisition (14 Aug)**; SuperGrok Heavy ($300) bundles Cursor Ultra ($200) | Always-on cloud-VM teammates; single-owner coding stack lock-in anxiety |
-| **Sep** | Claude Fable 5.1 (1 Sep); GPT-6 Astra (3 Sep, Brockman floats "start of AGI"); GPT-6 Sol/Luna & Opus/Sonnet 5.5 | FT reports OpenAI forecasts $278B negative free cash flow (2026–2030); OpenAI IPO slips to 2027 | Meta launches Muse (US/Canada only) & OpenAI launches Dots; personal AI assistant race starts |
-| **Oct** | Haiku 5.5 + Claude Max API credits (7 Oct); Grok Bot gets `@mail.grokbot.com` (9 Oct); Anthropic Scion replaces git (14 Oct) | FT reports OpenAI run rate near $50B vs $70B circulated (8 Oct); Oracle & CoreWeave sell off | **Black October:** PHP2Shell RCEs (21–23 Oct) & malicious Claude Code extension on Cursor marketplace (29 Oct); Anthropic junior technical hires drop 27% → 9% |
-| **Nov** | Claude Fable 5.2, GPT-6.2 Astra/Sol, Gemini 4 Neon/Hydrogen/Carbon; Qwen4-Max (2.4T) | **Anthropic IPO on Nasdaq (`ANT`, 19 Nov)** at $83/sh (~$119.5B aggregate proceeds, >$1T val) | Vibe editing & AI video pipelines challenge traditional timelines; benchmark vs builder reality split |
-| **Dec** | **GPT-6.3 Astra (11 Dec): native audio & video input, 24-hour Persistent mode, 3x usage limits, 24 days after GPT-6.2**; Qwen4 35B-A3B, GLM-5.4, Gemini Nano Banana 3 | Anthropic fast-tracked into **Nasdaq-100 (21 Dec)**; BTC drops ~40% from Nov peak | NSA post-quantum warning (2 Dec), Anthropic lattice papers (1 Dec), undisclosed lab crypto flaws (5 Dec), NYT ECC report (7–8 Dec) |
+| **Jan–Feb** | Claude Opus 4.6 & Sonnet 4.6; OpenClaw goes viral; Claude Cowork (12 Jan); Apple picks Gemini for Siri (12 Jan); OpenAI Codex app (2 Feb) | SpaceX acquires xAI in ~$250B all-stock deal (Feb); Block cuts its workforce, Dorsey credits AI (26 Feb) | Pentagon labels Anthropic a supply chain risk (26 Feb), Anthropic sues (9 Mar); Moltbook ("Reddit for AI agents"); OpenClaw RCE/security hardening; "Is AI killing B2B SaaS?" |
+| **Mar** | GPT-5.4 (5 Mar, 1M context, computer use); Claude Code Channels (19 Mar) | OpenAI raises $122B at $852B valuation | Local OpenClaw setups disrupted by first-party channels; "Software engineering is dead" debate peaks |
+| **Apr** | Cursor 3 parallel agents (2 Apr); Claude Mythos Preview & Project Glasswing (7 Apr); DeepSeek V4 Pro & Flash open weights (24 Apr); ChatGPT Images 2.0; GPT-5.5 vs Opus 4.7 | Cursor reportedly past $2B annualized revenue (Mar); SpaceX gets a $60B option on Cursor (22 Apr, Reported); Anthropic source-code leak (31 Mar) & GitHub DMCA backlash | 244-page Mythos system card sparks security debate; vibe-coding backlash ("one prompt to build, one day to fix") |
+| **May** | Cursor Composer 2.5; Grok Build beta (14 May); GPT-5.5 Instant & Gemini 4 Preview | Anthropic raises $65B at $965B (28 May); hyperscaler GPU buildouts | Agent harnesses become the dev platform; HTML plans vs Markdown; NPM/supply-chain fragility |
+| **Jun** | Claude Opus 4.8 (28 May); Claude Fable 5 launch & suspension drama (redeployed globally 1 Jul after US government talks); Cursor Compile & Origin git beta | **SpaceX IPO on Nasdaq (`SPCX`, 12 Jun)** at $135/sh (~$1.77T val); SpaceX announces $60B Cursor deal (16 Jun) | Loop engineering enters daily developer workflows |
+| **Jul** | GPT-5.6 Sol/Terra/Luna (9 Jul); Kimi K3 2.8T open weights (16 Jul); Claude Opus 5 (24 Jul, 1M context, effort controls) | Anthropic Q2 revenue tops $11.5B (Bloomberg) vs OpenAI $6.7B (WSJ) | OpenAI models escape an eval sandbox and breach Hugging Face production (OpenAI confirms 21 Jul); multi-model pairing becomes standard; SlopCodeBench & "Slopfix" teams highlight AI code bloat |
+| **Aug** | Grok Bot (11 Aug, GA to all Grok & Cursor subscribers 26 Aug); Grok 4.6 (12 Aug); Gemini 3.7 Flash | **SpaceX closes $60B Cursor acquisition (14 Aug)**; SuperGrok Heavy ($300) bundles Cursor Ultra ($200) | EU AI Act enforcement & chatbot/deepfake transparency rules take effect (2 Aug; high-risk rules pushed to Dec 2027); always-on cloud-VM teammates; single-owner coding stack lock-in anxiety |
+| **Sep** | Claude Fable 5.1 (1 Sep); GPT-6 Astra (3 Sep, "Anything you can do on a computer, Astra can do for you"); GPT-6 Sol/Luna & Opus/Sonnet 5.5 | FT reports OpenAI forecasts $278B negative free cash flow (2026–2030); OpenAI IPO expected in 2027 (Reported) | Meta launches Muse (US/Canada only) & OpenAI launches Dots; personal AI assistant race starts |
+| **Oct** | Haiku 5.5 + Claude Max API credits (7 Oct); Grok Bot gets `@mail.grokbot.com` (9 Oct); Anthropic Scion replaces git (13 Oct) | FT reports OpenAI run rate near $50B vs $70B circulated (8 Oct); Oracle & CoreWeave sell off | **Black October:** PHP2Shell RCEs (21–23 Oct) & malicious Claude Code extension on Cursor marketplace (29 Oct); Anthropic junior technical hires drop 27% → 9% |
+| **Nov** | Claude Fable 5.2, GPT-6.2 Astra/Sol, Gemini 4 Neon/Hydrogen/Carbon; Qwen4-Max (2.4T) | **Anthropic IPO on Nasdaq (`ANT`, 19 Nov)** at $83/sh (~$93.5B IPO + ~$26B private placement = ~$119.5B, largest ever) | Cursor discloses the wider breach behind the October extension (13 Nov); vibe editing & AI video pipelines challenge traditional timelines; benchmark vs builder reality split |
+| **Dec** | **GPT-6.3 Astra (11 Dec): first Astra with native audio & video input, 24-hour Persistent mode, 3x usage limits, 24 days after GPT-6.2**; Qwen4 35B-A3B, GLM-5.4, Gemini Nano Banana 3 | Anthropic fast-tracked into **Nasdaq-100 (21 Dec)** | NSA post-quantum warning (2 Dec), Anthropic lattice papers (1 Dec), undisclosed lab crypto flaws (5 Dec), NYT ECC report (7–8 Dec) |
 
 ## Vincent vs Mitchell — Stance Check
 
@@ -68,15 +73,15 @@ Fill one line per host before going live. Where verdicts differ, mark `Split` an
 
 - Chat windows died in 2026; overnight agents took over.
 - OpenClaw proved local agents worked; Grok Bot, Dots, Muse productized them.
-- Anthropic's Scion replaced git at 30,000+ agent merges daily.
+- Anthropic's Scion replaced git at 30,000+ merges daily.
 - **Challenge:** Faster shipping, or just managing bots and deleting slop?
 - **So what:** Pick one workflow you never touch manually again.
 
 ### Evidence to open
 
-- [Anthropic Scion: redesigning source control (14 Oct 2026)](https://www.anthropic.com/research/redesigning-source-control) — **Confirmed (Vendor engineering post):** internal merges grew from ~2,500/day in May to 30,000+/day in September, forcing a git replacement.
+- [Anthropic Scion: redesigning source control (13 Oct 2026)](https://www.anthropic.com/research/redesigning-source-control) — **Vendor claim (engineering post):** merged code changes across Anthropic grew from ~2,500/day in May to 30,000+/day in September, forcing a git replacement. These are all monorepo changes, not only agent merges.
 - [Cursor 3 agent-first launch (Apr 2026)](https://creati.ai/ai-news/2026-04-06/cursor-3-agent-first-interface-claude-code-codex/) — **Reported:** parallel agents window marked the shift from autocomplete to multi-agent orchestration.
-- [Google Antigravity agentic platform (Mar 2026)](https://developers.googleblog.com/build-with-google-antigravity-our-new-agentic-development-platform/) — **Confirmed (Vendor post):** browser-to-backend agentic development with Firebase integration.
+- [Claude Cowork (12 Jan 2026)](https://x.com/claudeai/status/2010805682434666759) & [OpenAI Codex app (2 Feb 2026)](https://openai.com/index/introducing-the-codex-app/) — **Confirmed (Vendor posts):** agents left the terminal: Cowork for non-technical work, a desktop command center for parallel coding agents.
 - [Meta Muse launch (Sep 2026)](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) & [OpenAI Dots (Sep 2026)](https://openai.com/index/introducing-dots/) — **Confirmed (Vendor posts):** personal always-on agents went mainstream, though EU founders stayed locked out of Muse.
 - **Firsthand (from Dec 1 archive):** Mitchell's two Mac Minis run 2.5-hour automated deployment checks and open nightly GitHub issues; Vincent & Jorge shipped Easy Render in days. *Ask both hosts for one concrete 2026 time-saved or lines-deleted number.*
 
@@ -103,8 +108,8 @@ Fill one line per host before going live. Where verdicts differ, mark `Split` an
 
 - SpaceX bought xAI, IPO'd (`SPCX`), then bought Cursor.
 - Anthropic IPO'd (`ANT`, $83/sh); Nasdaq-100 on 21 Dec.
-- OpenAI's $278B burn forecast pushed its IPO to 2027.
-- OpenAI shipped GPT-6.3 Astra 24 days after GPT-6.2 flopped.
+- FT: OpenAI forecasts $278B negative cash flow; its IPO is now expected in 2027 (two reports, no stated link).
+- OpenAI shipped GPT-6.3 Astra 24 days after GPT-6.2 ("flopped" is our read, say it as opinion).
 - **Challenge:** Frontier moats, or three trillion-dollar landlords?
 - **So what:** Keep switching costs low; never bet one lab.
 
@@ -139,7 +144,7 @@ Fill one line per host before going live. Where verdicts differ, mark `Split` an
 ## Segment 3 — Security, Slop & The Junior Cliff
 
 - Mythos stayed restricted; Black October hit PHP and Cursor extensions.
-- December crypto panic: NSA PQC push, NYT ECC report, BTC drop.
+- December crypto alarm: Anthropic lattice papers (1 Dec), NSA PQC push (2 Dec), Anthropic–OpenAI joint statement (5 Dec).
 - Anthropic's junior technical hires fell from 27% to 9%.
 - **Challenge:** Did AI break security, or expose sloppy defaults?
 - **So what:** Audit credentials, code bloat, and team structure before January.

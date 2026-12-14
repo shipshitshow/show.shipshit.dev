@@ -4,25 +4,13 @@ import { ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import {
-  type CveEntry,
-  OPEN_QUESTIONS,
   type SourceKind,
   STATUS_HELP,
   STATUS_LABELS,
+  type TimelineDoc,
   type TimelineEvent,
   type TimelineStatus,
-  type TimelineTrack,
-  TRACK_LABELS,
-} from '@/lib/artifacts/agent-security-2026-10';
-
-type Filter = 'all' | TimelineTrack;
-
-const FILTERS: { id: Filter; label: string }[] = [
-  { id: 'all', label: 'All events' },
-  { id: 'php', label: TRACK_LABELS.php },
-  { id: 'extension', label: TRACK_LABELS.extension },
-  { id: 'agent', label: TRACK_LABELS.agent },
-];
+} from '@/lib/artifacts/timeline';
 
 const STATUS_STYLES: Record<TimelineStatus, string> = {
   confirmed: 'border-emerald-300/60 text-emerald-300',
@@ -47,7 +35,13 @@ function StatusTag({ status }: { status: TimelineStatus }) {
   );
 }
 
-function EventCard({ event }: { event: TimelineEvent }) {
+function EventCard({
+  event,
+  trackLabel,
+}: {
+  event: TimelineEvent;
+  trackLabel: string;
+}) {
   return (
     <li className="relative grid gap-2 pl-7 pb-8 md:grid-cols-[9rem_1fr] md:gap-8 md:pl-0">
       <span
@@ -63,7 +57,7 @@ function EventCard({ event }: { event: TimelineEvent }) {
       <div className="min-w-0 rounded-lg border border-surface-border bg-surface-card p-4 md:ml-6">
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <span className="rounded border border-surface-border px-2 py-0.5 font-mono text-xs uppercase tracking-wide text-text-secondary">
-            {TRACK_LABELS[event.track]}
+            {trackLabel}
           </span>
           <StatusTag status={event.status} />
         </div>
@@ -97,15 +91,18 @@ function EventCard({ event }: { event: TimelineEvent }) {
 }
 
 export function TimelineArtifact({
-  cves,
-  events,
+  doc,
   slideshowHref,
 }: {
-  cves: CveEntry[];
-  events: TimelineEvent[];
-  slideshowHref: string;
+  doc: TimelineDoc;
+  slideshowHref?: string;
 }) {
-  const [filter, setFilter] = useState<Filter>('all');
+  const { cves, events, openQuestions, tracks } = doc;
+  const filters = [
+    { id: 'all', label: 'All events' },
+    ...Object.entries(tracks).map(([id, label]) => ({ id, label })),
+  ];
+  const [filter, setFilter] = useState('all');
   const shown =
     filter === 'all'
       ? events
@@ -133,7 +130,7 @@ export function TimelineArtifact({
           aria-label="Filter by track"
           className="mb-8 flex flex-wrap gap-2"
         >
-          {FILTERS.map((item) => (
+          {filters.map((item) => (
             <button
               key={item.id}
               type="button"
@@ -151,69 +148,79 @@ export function TimelineArtifact({
         </div>
         <ol className="relative before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-0.5 before:bg-surface-border md:before:left-[9.5rem] md:before:ml-[5px]">
           {shown.map((event) => (
-            <EventCard key={event.id} event={event} />
+            <EventCard
+              key={event.id}
+              event={event}
+              trackLabel={tracks[event.track] ?? event.track}
+            />
           ))}
         </ol>
-        <Link
-          href={slideshowHref}
-          className="inline-flex items-center gap-2 rounded-lg border border-surface-border px-4 py-2 text-sm font-medium text-text-primary hover:border-text-muted"
-        >
-          Open the tweet slideshow
-        </Link>
+        {slideshowHref ? (
+          <Link
+            href={slideshowHref}
+            className="inline-flex items-center gap-2 rounded-lg border border-surface-border px-4 py-2 text-sm font-medium text-text-primary hover:border-text-muted"
+          >
+            Open the tweet slideshow
+          </Link>
+        ) : null}
       </section>
 
-      <section aria-labelledby="cve-index">
-        <h2
-          id="cve-index"
-          className="mb-4 text-balance text-2xl font-bold text-text-primary"
-        >
-          CVE index
-        </h2>
-        <div className="overflow-x-auto rounded-lg border border-surface-border bg-surface-card">
-          <table className="w-full min-w-[40rem] text-left text-sm">
-            <thead className="font-mono text-xs uppercase tracking-wide text-text-muted">
-              <tr>
-                <th className="p-3">ID</th>
-                <th className="p-3">What</th>
-                <th className="p-3">Score</th>
-                <th className="p-3">Status</th>
-              </tr>
-            </thead>
-            <tbody className="text-text-secondary">
-              {cves.map((cve) => (
-                <tr key={cve.id} className="border-t border-surface-border">
-                  <td className="whitespace-nowrap p-3 font-mono text-text-primary">
-                    {cve.id}
-                  </td>
-                  <td className="p-3">{cve.summary}</td>
-                  <td className="p-3">{cve.score}</td>
-                  <td className="p-3">
-                    {cve.unverified ? (
-                      <StatusTag status="unverified" />
-                    ) : (
-                      cve.state
-                    )}
-                  </td>
+      {cves?.length ? (
+        <section aria-labelledby="cve-index">
+          <h2
+            id="cve-index"
+            className="mb-4 text-balance text-2xl font-bold text-text-primary"
+          >
+            CVE index
+          </h2>
+          <div className="overflow-x-auto rounded-lg border border-surface-border bg-surface-card">
+            <table className="w-full min-w-[40rem] text-left text-sm">
+              <thead className="font-mono text-xs uppercase tracking-wide text-text-muted">
+                <tr>
+                  <th className="p-3">ID</th>
+                  <th className="p-3">What</th>
+                  <th className="p-3">Score</th>
+                  <th className="p-3">Status</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+              </thead>
+              <tbody className="text-text-secondary">
+                {cves.map((cve) => (
+                  <tr key={cve.id} className="border-t border-surface-border">
+                    <td className="whitespace-nowrap p-3 font-mono text-text-primary">
+                      {cve.id}
+                    </td>
+                    <td className="p-3">{cve.summary}</td>
+                    <td className="p-3">{cve.score}</td>
+                    <td className="p-3">
+                      {cve.unverified ? (
+                        <StatusTag status="unverified" />
+                      ) : (
+                        cve.state
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
 
-      <section aria-labelledby="still-open">
-        <h2
-          id="still-open"
-          className="mb-4 text-balance text-2xl font-bold text-text-primary"
-        >
-          Still open
-        </h2>
-        <ul className="list-disc space-y-2 pl-5 text-base leading-relaxed text-text-secondary">
-          {OPEN_QUESTIONS.map((question) => (
-            <li key={question}>{question}</li>
-          ))}
-        </ul>
-      </section>
+      {openQuestions?.length ? (
+        <section aria-labelledby="still-open">
+          <h2
+            id="still-open"
+            className="mb-4 text-balance text-2xl font-bold text-text-primary"
+          >
+            Still open
+          </h2>
+          <ul className="list-disc space-y-2 pl-5 text-base leading-relaxed text-text-secondary">
+            {openQuestions.map((question) => (
+              <li key={question}>{question}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }

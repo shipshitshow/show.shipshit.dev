@@ -8,13 +8,17 @@ import { TimelineArtifact } from '@/components/artifacts/TimelineArtifact';
 import { BrandMark } from '@/components/BrandMark';
 import { TweetSlider } from '@/components/livestreams/TweetSlider';
 import {
-  CVE_INDEX,
-  TIMELINE_EVENTS,
+  AGENT_SECURITY_TIMELINE,
   TWEET_DECK,
 } from '@/lib/artifacts/agent-security-2026-10';
 import { ENCRYPTION_TWEET_DECK } from '@/lib/artifacts/encryption-2026-12';
 import { MODEL_SHOWDOWN_TWEET_DECK } from '@/lib/artifacts/model-showdown-2026-11';
 import { ARTIFACTS, getArtifact } from '@/lib/artifacts/registry';
+import {
+  REWIND_TIMELINE,
+  REWIND_TWEET_DECK,
+} from '@/lib/artifacts/rewind-2026-12';
+import type { TimelineDoc } from '@/lib/artifacts/timeline';
 import { TIMELINE_DEAD_TWEET_DECK } from '@/lib/artifacts/timeline-dead-2026-11';
 import { VIBE_EDITING_TWEET_DECK } from '@/lib/artifacts/vibe-editing-2026-11';
 import { logError } from '@/lib/logger';
@@ -27,8 +31,14 @@ const TWEET_DECKS: Record<string, TweetDeckEntry[]> = {
   'agent-security-tweets': TWEET_DECK,
   'encryption-tweets': ENCRYPTION_TWEET_DECK,
   'model-showdown-tweets': MODEL_SHOWDOWN_TWEET_DECK,
+  'rewind-2026-tweets': REWIND_TWEET_DECK,
   'timeline-dead-tweets': TIMELINE_DEAD_TWEET_DECK,
   'vibe-editing-tweets': VIBE_EDITING_TWEET_DECK,
+};
+
+const TIMELINES: Record<string, TimelineDoc> = {
+  'agent-security-timeline': AGENT_SECURITY_TIMELINE,
+  'rewind-2026-timeline': REWIND_TIMELINE,
 };
 
 export function generateStaticParams() {
@@ -82,9 +92,11 @@ export default async function ArtifactPage({
     );
   }
 
-  const slideshow = ARTIFACTS.find(
-    ({ slug }) => slug === 'agent-security-tweets',
-  );
+  const doc = TIMELINES[artifact.slug];
+  if (!doc) notFound();
+  const slideshow = doc.slideshowSlug
+    ? getArtifact(doc.slideshowSlug)
+    : undefined;
 
   return (
     <main className="mx-auto min-h-screen max-w-5xl px-6 py-10 md:py-16">
@@ -102,23 +114,16 @@ export default async function ArtifactPage({
         </span>
       </div>
       <p className="mt-10 font-mono text-sm uppercase tracking-wide text-text-muted">
-        Compiled 2 Nov 2026
+        {doc.compiledLabel}
       </p>
       <h1 className="mt-2 text-balance text-4xl font-bold text-text-primary md:text-5xl">
-        Bot swarm timeline: CVEs and what followed
+        {doc.heading}
       </h1>
-      <p className="mt-4 max-w-2xl text-lg text-text-secondary">
-        PHP2Shell, the trojanized Claude Code extension on Cursor's marketplace
-        and the AI-agent intrusions reported around them, in date order. Every
-        entry lists its sources and how far we could check it.
-      </p>
+      <p className="mt-4 max-w-2xl text-lg text-text-secondary">{doc.intro}</p>
       <div className="mt-10">
         <TimelineArtifact
-          cves={CVE_INDEX}
-          events={TIMELINE_EVENTS}
-          slideshowHref={
-            slideshow ? `/artifacts/${slideshow.slug}` : '/artifacts'
-          }
+          doc={doc}
+          slideshowHref={slideshow ? `/artifacts/${slideshow.slug}` : undefined}
         />
       </div>
       <footer className="mt-16 flex items-center justify-between gap-4 border-t border-surface-border pt-6">
