@@ -1,0 +1,26 @@
+I asked it to make just easy
+calculations, helped me uh calculate my
+new prices in my company. And [music] I
+was working on it for three or four
+hours redoing everything and it just
+didn't make sense. And eventually I
+asked Claude for hey, this is what I'm
+doing because I was kind of done with
+with with Codex. I said check everything
+and it gave me in the interview mode as
+it gave me questions and it said oh is
+this what you want to do and I said no.
+Well that is what I wrote down and
+eventually it fixed everything within 15
+minutes. It rewrote the entire model and
+I was done.
+>> Even even like the
+comprehension of the prompt was [ __ ]
+What the hell?
+>> And that should work.
+>> That that was solved last version.
+>> Yeah and how hard is it to do simple
+margin calculations and just do a
+multiplier on the amount of customers
+that you have.
+>> It's like [ __ ] math.

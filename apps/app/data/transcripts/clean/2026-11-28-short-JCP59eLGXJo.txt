@@ -1,0 +1,22 @@
+We are gardener and we need to keep our
+clone, the codebase clean to help the
+agents work better and better. The apps
+that I'm working on right now are in a
+um
+state where if there is a bug, the
+agents like Claude Claude will fix it
+and not gonna break anything left and
+right.
+>> Yes.
+>> Like he is able like to surgically like
+like precisely make some updates on the
+codebase without breaking anything.
+>> Nice.
+>> That's that's that's what we need to do,
+right? Like that's that's the job. You
+have a human overview of the codebase
+and you need to keep it clean for the
+agents to be able to work in your
+codebase.
+>> Yeah, so they don't get stuck in the
+weeds.

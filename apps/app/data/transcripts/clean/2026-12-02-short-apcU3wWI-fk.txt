@@ -1,0 +1,28 @@
+I didn't think of my Mac Mini anymore,
+so I took it offline, and like every big
+project I had crashed on the testing.
+And I looked back, and it has been
+updating and optimizing for six months.
+And what was first like just two or
+three steps, I've been checking it this
+week because I told Vince that, oh, I
+forgot about it. I think I have 50 steps
+of checks in it. So
+when when one of my bigger projects,
+when we
+push the code to a branch in GitHub, it
+pulls it, and it does a testing street
+for two and a half hours, tests
+everything, [music]
+finds every issue, creates new issues in
+GitHub, so the coding street fixes
+everything. It waits for the merge into
+the branch. It checks everything again,
+and it keeps on doing it until the code
+is perfect. [music] And the cool thing
+is,
+honestly, by saying to Cloud every
+night, check the logs and at least
+create one and a maximum of three issues
+to solve or to improve, that fixed
+[music] the entire street in six months.

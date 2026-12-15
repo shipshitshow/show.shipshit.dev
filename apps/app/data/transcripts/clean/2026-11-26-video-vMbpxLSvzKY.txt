@@ -1,0 +1,420 @@
+Or maybe
+he's faking the reasoning, like it takes
+the same amount of time, but doesn't
+think that much.
+>> It's scamming you. [music] Five rounds
+and then it just runs two laps. Nope.
+We're still using Opus.
+>> Love Love Fable, be too expensive, too
+aggressive on the usage. Opus 5.5 it is.
+And welcome back everyone on the Ship
+Ship Show.
+>> Welcome welcome.
+>> I'm excited for the live stream and the
+video because we're going to talk about
+the models that have been released in
+the last 10 days between Fable 5.2,
+Astra 6 6.2 and
+Gemini Neon.
+How we use all of those models and yeah,
+that's it. Let's go.
+Yeah, how do you use Fable 5.2 now?
+>> Well, I set it up and I did research
+with it and planning and then I said for
+every it has to be a Opus 5.5 agents.
+And the only thing you do is ask if they
+already and if they already check the
+code and give them a new assignment.
+>> Yeah, okay. So that's your orchestrator.
+Do you use the Claude
+project UI in the app or you're still in
+terminal?
+>> Still in terminal.
+I did use I did install it last week
+because they are deleting the design
+function online.
+>> Wait, what?
+>> Yeah yeah, you had the cloud slash
+design where you cloud would design
+everything.
+They are taking it offline from the
+online version. You have to do it in
+your cloud app.
+>> Oh.
+>> So I had to migrate everything and then
+it was put into the artifacts folder.
+And I [clears throat] couldn't find
+anything. It was mixed up with so much
+other stuff that was in there that I
+didn't know was in there and then I lost
+almost everything.
+>> Jesus.
+Oh yeah, because you had everything on
+the cloud and they cut the access to it.
+So then you had to download everything.
+Damn.
+>> Yeah, well, you have until I think the
+14th of December, but they say you have
+to migrate now and if you click the
+button, you
+and [music] the access is lost online.
+So you need to do everything locally.
+And of course I clicked it.
+>> Damn. That's that's a lot.
+>> But
+for the design I use Fable as well.
+>> Yeah. Oh, okay. Is that like doing like
+crazy good design for you or no?
+Do you see a difference between Opus 55
+and Fable?
+>> Yeah.
+I do see difference, but then my Fable
+went out of tokens. I switched to Opus
+and for coding
+Opus is still so good. I never switched
+back to Fable because I just want to use
+as much as I can do.
+>> Okay. So bro, I'm
+I have two accounts and so I have to
+reset and I
+I get my both reset on Friday with Fable
+as an orchestrator and planning and
+auditing and stuff like that.
+On
+Saturday evening, I'm already at 60% of
+my weekly
+subscription. So on Monday evening, I
+reset.
+Then I have two days of one account and
+then I I switch everything.
+>> Have you been trying it?
+>> Yeah, and it's bad.
+Like the feel why I hate GPT 6.2 Astra
+too many an impression.
+>> And first because I thought he is he is
+going for cloth always.
+>> Uh no, a
+couple of months ago
+I unsubscribed to his cloth subscription
+left and right and a week after he said,
+oh yeah, my bad, it's still better. So
+let's go back.
+>> Well, that's why I first thought he is
+just making a pose for promoting cloth
+because everybody knows that he does it.
+He likes that more, but
+eventually I tried it.
+>> Yeah.
+>> And I don't like it either.
+>> Uh
+it's annoying like and then yeah, then I
+I tried to use the model and
+like you bro like can can do [ __ ] with
+it.
+>> You start and the first thing you think
+is oh, it actually goes good. Oh, it
+finds a lot. And then after some time
+you see it's making it's making so much
+mistakes, so many mistakes. [music] It's
+so weird because it's one of the best
+models they have.
+>> I mean, they still have one like a
+internal model. Like they're always like
+one familiar way of of like the
+internal, but like again, they probably
+like benchmark maxing it and then you
+use it in your real life with a
+non-optimized setup or something or just
+like the same skills. Like for example,
+if you have skills for Claude on your
+local that Codex picked up, then it
+doesn't work the way OpenAI expected it.
+It's it's so weird because like I don't
+why are you pushing a a model like that?
+Like for example, today I had a backlog
+of like human review column.
+I should rename that because I don't
+review
+It should just be review. I I had 95
+task [music] in it. I ask Codex to run
+it because computer use is legit better
+than Claude. I use it to do all of the
+account setup etc.
+And um
+after 3 hours of running, it checked
+only seven task and it started to fix
+the issues when I told it like five
+times do not code. You are just testing
+it. Do not code. Yeah. And 3 hours and
+it checked like seven seven issues. See
+like what? What the [ __ ] did you do?
+>> Yes.
+>> Yeah. Like [music] and then I give it to
+Claude and then it start like it's still
+processing in the Claude and he's doing
+his things like uh
+>> Yeah. [laughter]
+And I'm still busy. I'm still busy and
+you just sit and check check check
+>> Like like the apps that I'm working on
+right now are in a
+um
+state where if there is a bug, the
+agents Claude like Claude Claude will
+fix it and not going to break anything
+left and right.
+>> Yes.
+>> Like he is able like to surgically like
+a surge like precisely make some updates
+on the codebase without breaking
+anything. And like the whole thesis of
+like the articles of from potatoes and
+even like Theo made a video about it
+like we are gardener and we need to keep
+our clone the code base clean to help
+the agents work better and better. Like
+that's that's that's what we need to do
+right like that's that's the job. You
+have a human overview of the code base
+and you need to keep it clean for the
+agents to be able to walk in your code
+base. [music]
+>> Yeah. So they don't get stuck in the
+weeds.
+>> Exactly exactly. I don't think like 6.2
+is faster
+was less reasoning or or maybe
+is faking the reasoning like you take
+the same amount of time but doesn't
+think that much.
+>> It's scamming you.
+>> Yeah.
+>> Saying oh I did five rounds and then it
+just runs two laps. That's it.
+>> I mean like
+>> I asked it to make just easy
+calculations, help me calculate my new
+prices in my company, and make an
+estimate of what we're going to do and
+what's possible. [music]
+And I [clears throat] was working on it
+for three or four hours redoing
+everything, and it just didn't make
+sense. And eventually, I asked Claude,
+for" hey, this is what I'm doing,"
+because I was kind of done with with
+with Codex. I said check everything and
+[music] it gave me in the interview
+motors it gave me questions and it said
+oh is this what you want to do and I
+said no well that is what Astra wrote
+down and we did like 10 or 15 of those
+and eventually it fixed everything
+within 15 minutes. It rewrote the entire
+model and I [music] was done.
+>> Even even like the
+prehension of the prompt was [ __ ]
+>> Yeah and how hard is it to do simple
+margin calculations and just do a
+multiplier on the amount of customers
+that you have.
+>> It's like [ __ ] math.
+>> Yeah.
+>> Like
+>> That shouldn't go wrong and normally I
+would set up an Excel file and just type
+it all in and make a calculation make an
+estimate and I can make fast changes and
+see the result.
+That would have been so much faster than
+working with Astra.
+>> So yeah [music] Google launched
+everyone is like
+surprised by it
+and I like it a lot. Sharper writing
+that Groden in the context. So yeah, I I
+that's what I That's my main use case
+right now. Like I'm I'm writing my tweet
+with Neon
+and I'm spelling and stuff like
+basically every text based
+looks like Neon is the way to go.
+Yeah, but that's
+that's there's a problem with that
+because okay, Anthropic has like a
+couple of million of users and OpenAI
+like a billion.
+>> Mhm.
+>> But
+with Google having like half of the
+planet in their product, they don't have
+enough compute to serve frontier
+intelligence to all of those people.
+>> Yeah, so just too many people using it.
+>> Exactly. Like there is like the surface
+of like
+like the customer base is too wild to be
+frontier model. So
+maybe yeah, I I didn't use it for any
+coding task, but
+yeah, like the on the timeline like
+people are really happy with it.
+Yeah, also that's
+yeah, new model using Opus, [music] new
+model lunch back to Opus.
+Yeah, do do you think like those
+influencers are like paid under the
+hood? Like I don't I don't think they do
+that thing.
+>> I don't think so, but I think eventually
+Google will have some intern or some low
+level marketing people there [music]
+would they just say make sure we get
+enough views and they just react to the
+influencers.
+>> But again, like if you say all of the
+product are amazing and they are [ __ ]
+paid or not, like you don't have
+credibility at all after that, right?
+Yeah, but it's then it's still in such
+short term, right? Like if you see your
+influence over the long term, like
+refusing a big paycheck on Monday can
+make you live until Christmas.
+>> Yeah, yeah, yeah. Well, I think we can
+say same thing about us, right? If we
+get a request from somebody, I don't
+know where who made software and say hey
+review this please in your show.
+If it's really [ __ ] software
+then we are not going to review it.
+>> But some products are like it's it's a
+feature in cloud.
+>> Yeah.
+>> Why are you building a company
+where Entropic as your company in the
+app as a side feature?
+>> Yeah.
+>> Oh what?
+>> ask us to review it because we are going
+to burn it down. Yeah. [laughter]
+But that doesn't work because then
+nobody will believe anything else we
+say. The Gemini Neon you haven't been
+using it on code, right?
+>> No, I'm just writing from tweets. I have
+checked spelling with it and I clean up
+the
+the slope from Claude and Codex
+>> Mhm.
+>> To
+Neon on anti-gravity, and I'm just
+testing the subscription like that.
+[music] And if it good at code and
+stuff, then I will probably have it to
+go. But I don't want to spend another
+like 200 months just [music] to like.
+Gemini Neon is getting review, so I made
+a new video comparing to Office 55, my
+favorite model for everyday work.
+Takeaway I'm still better at 3D and
+design from my testing but Neon is on
+par or better at writing and personality
+which is a huge accomplishment.
+Gemini 4 have three models but in
+reality I think I will use Neon for 90%
+of the task.
+The 100 Gemini Ultra subscription is a
+steal but okay. So yeah I think that's
+that also like if Neon is good at
+writing in English maybe it's good at
+programming because it's basically the
+same [ __ ]
+>> It's all logical. [music]
+It's just for a grammar following
+grammar is the same thing as following
+rules in coding. But I think the biggest
+issue Grok is a good example. I was
+using Grok bot a lot
+>> Mhm.
+>> and I'm actually it's worth paying two
+or three hundred dollars without any
+[music] any issues but we
+[clears throat] had a lot of issues last
+and Elon even posted that he fixed
+everything
+>> Yeah.
+>> and my Grok bot still forgets so many
+things.
+>> Yeah.
+>> I have routine set up like three
+routines on a bot and he skips 50% of
+all the routines and routines are just a
+few lines. So right now I downscaled
+everything until 30 bucks because I
+don't want to delete it. I just want to
+wait
+and because I am really happy if I can
+enable it again and if it works properly
+and then I'm willing to pay.
+>> Even if so based on the
+IPO entropic IPO and the S1 you can see
+that the token price is not the same
+between the frontier intelligence and
+the other one. So for example like the
+price of the token for Fable or Opus
+will continue to increase or slow down
+way slower than for example the token
+price for Sony.
+>> Mhm.
+>> So Sony 55 is doing all of my deployment
+in the like the cloud desktop app and
+it's good enough and yeah I have Opus 55
+as the orchestrator
+Sony 55 as the executioner and Fable as
+the audit.
+So the token price for models like Sony
+could
+decrease faster than Opus and Fable. So
+maybe there is some
+tokenomics behind that that will make
+the whole model sustainable, because
+again, all of the token except frontier
+are going to zero. And for the big task,
+big brain stuff like brain cure cancer,
+blah blah blah, then the price per token
+will fly, but that's where entropy can
+make most of his money.
+>> First I only got to like 10% a week in
+usage with everything I did and now I'm
+at 100% within two days.
+>> Okay.
+I I went to 100% with my study
+subscription too in four hours without
+prompting it.
+>> Yes.
+>> I didn't open it and it was cursor code
+review background task and because I
+have a like
+I ship like 50 pull requests today on
+different project. It's got consumed
+like in four hours a weekly subscribe
+like praise.
+Uh okay so what are the final so about
+those three release model like are we
+changing the way we're going to work?
+>> Nope.
+We still using Opus.
+>> Yes yes.
+Yeah about true like same thing like
+Opus is unbeatable like still leading so
+yeah. Love love fable a bit too
+expensive too aggressive on the usage
+Opus 55 it is. So yeah that's it. Thank
+you Mitchell for your time. Appreciate
+it and
+yeah see you next week same time same
+place. Bye everyone subscribe like and
+share the video and see you in the
+short. So bye.
+>> Bye.

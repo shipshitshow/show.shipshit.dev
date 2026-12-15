@@ -1,168 +1,168 @@
 ---
-title: "AI in 2027: What Actually Breaks Next?"
+title: "ChatGPT vs Claude: 2027 Predictions"
 slug: "2027-ai-predictions"
-source: "Fortune (8 Dec 2026), Freshfields BIS remote-compute analysis, PostQuantum CNSA 2.0 brief, NVIDIA Vera Rubin AWS GA post, AlpacaX EU AI Act 2027 timeline, 2026 Ship Sh*t Show archive (verified 9 Dec 2026); Intercom Fin pricing, Cloudflare paid MCP tools, Anthropic directory policy, HarbourVest (verified 15 Dec 2026)"
+source: "OpenAI Dots, Claude Duet, Gemini Team plan and Grok Bot vendor pages; Forrester 2027 predictions (28 Oct 2026); Intercom Fin pricing, Cloudflare paid MCP tools, Anthropic directory policy, HarbourVest (all read 15 Dec 2026)"
 status: "in_progress"
 date: "2027-01-05"
-announcement_tweet: "New year, hard deadlines: NSA post-quantum rules just kicked in, BIS compute cutoffs hit Feb 17, OpenAI faces its 2027 IPO test, and agent pilots hit production reality. First live of 2027 — Tue 5 Jan at 15:00 Paris. Our real bets for the year."
+announcement_tweet: "ChatGPT, Claude, Gemini and Grok can all run an assistant that works while you're away. Which one is worth paying for in 2027, and which one gets switched off? Mitchell and I each lock three predictions. Tue 5 Jan, 15:00 Paris."
 thumbnail_prompt: null
 ---
 
 ## Cold Open
 
-- **Option 1 (Receipt first):** "Four days ago the NSA's post-quantum procurement cutoff went live. Next month US remote-compute rules bite, and OpenAI faces its public-market test. Forget sci-fi predictions — here is what actually breaks in 2027." *(Receipts: CNSA 2.0 Jan 1, BIS Feb 17, Fortune 8 Dec. Visual: 2027 Catalyst Calendar on screen with both hosts.)*
-- **Option 2 (Fight the lazy take):** "Every January, AI YouTube predicts AGI by December. Meanwhile founders are dealing with real 2027 bills: agent security, vendor lock-in, and EU compliance. Today we lock three falsifiable bets we'll grade next December." *(Receipts: 2027 Catalyst Calendar + hosts' live scorecard. Visual: blank 2027 Bets scorecard.)*
-- **Option 3 (Claim first):** "2026 was the year everyone plugged agents into everything. 2027 is the year half those setups get turned off — or hacked. Here is where we are actually putting our time and money this year." *(Receipts: Black October & agent-pilot reality check. Visual: 3-bet founder framework.)*
+- **Option 1 (The choice):** "ChatGPT and Claude both want to run your inbox this year. I'd only give one of them the password, and by the end of this you'll know which one and why." *(Use only if the host has picked. Visual: both product pages side by side.)*
+- **Option 2 (The bet):** "We each have three predictions about the AI tools you pay for. In December we come back and you get to see who was wrong." *(Visual: blank scorecard with both names.)*
+- **Option 3 (The bill):** "Open your card statement and count the AI subscriptions. I think one of them is gone by summer. Here's the one I'd cut." *(Use only with a real bill on screen, private details hidden.)*
 
 ## Sources — Livestream Notes
 
 - **Live:** Tue 5 Jan 2027, 15:00 Paris (14:00 UTC) · Vincent & Mitchell · First livestream of 2027. *(Confirm start time and add YouTube link once scheduled in Restream.)*
-- **Title promise (one sentence):** Separate the 2027 dates and market pressures that are already locked on the calendar from speculative hype, then commit to concrete founder bets we will grade at year-end.
-- **How this differs from 15 Dec (recap) and 1 Dec (autonomous business):** 15 Dec looked backward at 2026; 1 Dec profiled two specific setups (Easy Render + Mitchell's Mac Minis). Today is our 2027 decision map: fixed deadlines, what breaks in production, and testable founder bets.
-- **Disclosures:** We pay for Claude daily, run Grok Bot, and build software/media tools in the EU. Not financial or legal advice.
+- **Title promise (one sentence):** Say which of ChatGPT and Claude each host would bet on for a small business in 2027, then lock three predictions about AI tools to grade in December.
+- **Who it is for:** people who run a small business and already use AI tools. Explain each tool by the job it does.
+- **How this differs from 15 Dec (recap) and 1 Dec (autonomous business):** 15 Dec looked back at 2026; 1 Dec showed two setups. Today is about which tools to pay for, trust and build on next.
+- **Disclosures:** We pay for Claude daily, run Grok Bot, and build software/media tools in the EU, including an MCP. Not financial or legal advice.
 - **Main debate (Segment 3):** if models keep closing the gap, what is left to sell in a SaaS or an MCP? Give it the most time.
-- **Evidence guardrails:** Separate `Confirmed` calendar deadlines (CNSA 2.0, BIS, EU AI Act) from `Reported` IPO windows (OpenAI) and `Forecast` / `Host bet` claims. Re-check any late-December 2026 / early-January 2027 releases the morning of 5 January (`CHECK BEFORE SAYING` on holiday-break news).
-- **Before going live:** Approve one Cold Open option, write each host's 3 falsifiable 2027 bets, and confirm no surprise late-Dec lab launch changed Segment 1.
+- **Evidence guardrails:** Vendor pages prove what a tool offers, not that it works well. Anything about the rest of 2027 is a `Forecast` or a `Host bet`.
+- **Before going live:** Each host runs one real job in a tool they can access, keeps the result, and writes 3 bets.
 
 ### Open these first
 
-1. [Fortune: OpenAI's 2027 IPO outlook (8 Dec 2026)](https://fortune.com/2026/12/08/openai-greg-brockman-leader-in-waiting-ipo-2027-most-likely-simple-business/)
-2. [PostQuantum: NSA CNSA 2.0 Jan 1, 2027 procurement gate](https://postquantum.com/cnsa-2-0-deep-dive/)
-3. [Freshfields: BIS Feb 17, 2027 AI remote-compute compliance cutoff](https://www.freshfields.com/en/our-thinking/blogs/a-fresh-take/who-gets-the-compute-new-remote-access-restrictions-for-advanced-semiconductors-102od6t)
-4. [NVIDIA: Vera Rubin NVL72 / AWS EC2 rollout](https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/)
-5. [AlpacaX: EU AI Act high-risk deadlines into Dec 2027](https://www.alpacax.com/blog/eu-ai-act-high-risk-deadline-moved-to-2027-what-didnt/)
+1. [OpenAI: Introducing Dots](https://openai.com/index/introducing-dots/)
+2. [Claude: Get started with Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)
+3. [Google: Gemini Team plans](https://docs.cloud.google.com/gemini-enterprise/client/team)
+4. [Grok pricing](https://grok.com/pricing)
+5. [Forrester: 2027 enterprise software predictions](https://www.forrester.com/blogs/predictions-2027-the-outcome-economy-hits-enterprise-software-and-reality-hits-back/)
+6. [Intercom Fin pricing](https://fin.ai/pricing)
 
-## 2027 Catalyst Calendar — Hard Dates & Watchlist
+## The Four Assistants — What You Can Buy Today
 
-| Window | Event / Catalyst | Certainty | Why It Matters to Founders |
+Vendor pages read 15 Dec 2026. `CHECK BEFORE SAYING`: re-read every row the morning of 5 January.
+
+| Tool | Cheapest way in | In Europe? | Worth knowing |
 | --- | --- | --- | --- |
-| **1 Jan 2027** | **NSA CNSA 2.0 acquisition gate** takes effect for US National Security Systems | `Confirmed` | Enterprise security questionnaires start demanding post-quantum roadmaps from SaaS vendors |
-| **17 Feb 2027** | **US BIS remote-compute & AI hardware compliance cutoff** (90-day grace ends) | `Confirmed` | Neoclouds and overseas GPU access face licensing enforcement; compute pricing & routing shift |
-| **H1 2027** | **OpenAI IPO window** (after confidential S-1 and $278B projected burn scrutiny) | `Reported` | Ultimate ROI stress test for the AI trade after `SPCX` (Jun 2026) and `ANT` (Nov 2026) |
-| **Q1–Q2 2027** | **NVIDIA Vera Rubin** hyperscaler ramp + **SpaceX** insider lockup expiries & orbital compute updates | `Confirmed` / `Reported` | Inference cost floor drops again; tests whether cheaper tokens save thin SaaS margins |
-| **Mid-2027** | **The Great Agent Sorting:** enterprise & indie agent pilots face cost, ROI, and security pruning | `Forecast` | Teams cut noisy autonomous loops and keep only bounded, verifiable workflows |
-| **Q3–Q4 2027** | **Local / open-weight SLMs** (Qwen4 / DeepSeek / Kimi lineage) vs frontier bundles ($200–$300/mo) | `Forecast` | Privacy, EU availability, and predictable bills push more workloads off frontier APIs |
-| **2 Dec 2027** | **EU AI Act Annex III high-risk enforcement deadline** (plus active transparency/GPAI rules) | `Confirmed` | EU founders & vendors selling into Europe need AI system inventories, risk tiers, and audit trails |
+| **ChatGPT dots** | Plus, $20/month | Yes, including the UK and Switzerland | Has its own cloud computer, browser and connected apps; adults only |
+| **Claude Duet** | Pro, $20/month ($17 paid yearly) | **No** for plans billed in the EEA, UK or Switzerland; Anthropic says they are next | No extra charge, but it uses your normal limits; asks before it sends an email or pays |
+| **Gemini agent** | Gemini Team plan, 30-day Standard trial for up to 5 users | Not checked | For teams of 1–200; price not shown on the pages we read |
+| **Grok Bot** | Premium, $30/month | Not stated on the pages we read | Shares one weekly usage pool with the rest of Grok; not in Free or Plus |
 
 ## Vincent vs Mitchell — Stance Check
 
 Fill one line per host before going live. Mark `Split` where predictions clash — those are the segments to lean into.
 
-- **Segment 1 (Hard Deadlines & The 2027 Money Test):**
-  - **Vincent:** `Open` *(does OpenAI pull off a clean 2027 IPO, or does public scrutiny force cuts/repricing?)*
-  - **Mitchell:** `Open` *(same question — plus which 2027 deadline hits his clients first?)*
-  - **Stance:** `Open` · **Sceptic question if both agree:** "We called OpenAI's burn scary in October 2026 — why shouldn't we assume Big Tech just keeps subsidizing it all through 2027?"
-- **Segment 2 (The Great Agent Sorting & Security):**
-  - **Vincent:** `Open` *(which 2026 agent habit gets killed in 2027, and what replaces it?)*
-  - **Mitchell:** `Open` *(does his two-Mac-Mini / Grok Bot setup scale up in 2027, or hit maintenance limits?)*
-  - **Stance:** `Open` · **Sceptic question if both agree:** "Every founder says 'bounded agents' — show me one real customer who pays extra because your workflow is autonomous."
-- **Segment 3 (Our 2027 Founder Bets):**
+- **Segment 1 (Which assistant wins):**
+  - **Vincent:** `Open` *(ChatGPT or Claude for a small business in 2027, and what would change his mind?)*
+  - **Mitchell:** `Open` *(same question — and does Grok Bot keep its job?)*
+  - **Stance:** `Open` · **Sceptic question if both agree:** "If the other one were half the price tomorrow, would you switch?"
+- **Segment 2 (What gets switched off):**
+  - **Vincent:** `Open` *(which AI tool or automation goes first, and why?)*
+  - **Mitchell:** `Open` *(what does his Grok Bot setup cost him in money and checking time?)*
+  - **Stance:** `Open` · **Sceptic question if both agree:** "Show me one job where the assistant saved more time than you spent checking it."
+- **Segment 3 (What is left to sell):**
   - **SaaS / MCP debate, Vincent:** `Open` *(his starting point, 15 Dec: models keep getting better, so there is less and less gap to fill. Confirm: what would he still pay for, or build?)*
   - **SaaS / MCP debate, Mitchell:** `Open` *(does he agree, and what do his clients still pay for?)*
-  - **Vincent:** `Open` *(3 falsifiable 2027 bets to lock on air: 1 model/stack, 1 business/moat, 1 surprise).*
-  - **Mitchell:** `Open` *(same 3 falsifiable 2027 bets).*
-  - **Stance:** `Open` · **Sceptic question if both agree:** "Which of our 2027 bets would actually hurt our own revenue if we're wrong?" · **For the debate:** "Why would a customer pay you instead of asking their own agent to build it this weekend?"
+  - **Stance:** `Open` · **Sceptic question if both agree:** "Why would a customer pay you instead of asking their own agent to build it this weekend?"
 
-## Segment 1 — Hard Deadlines & The 2027 Money Test
+## Segment 1 — ChatGPT vs Claude: Who Runs Your Inbox?
 
-- Jan 1 CNSA 2.0 and Feb 17 BIS rules hit now.
-- OpenAI's 2027 IPO tests the AI trade after `SPCX` and `ANT`.
-- Rubin ramps compute; EU AI Act Annex III hits 2 Dec.
-- **Challenge:** Does the AI bubble crack in 2027, or compound?
-- **So what:** Plan for vendor repricing and security questionnaires early.
+- Four assistants now work while you're away.
+- Dots: in Europe. Duet: not yet.
+- Same $20 entry price. Different limits and trust.
+- **Challenge:** Best tool, or just the one you already pay for?
+- **So what:** Give one tool one job for a week before paying twice.
+- **Lock bet 1:** which assistant wins small business by December.
 
 ### Evidence to open
 
-- [Fortune: OpenAI 2027 IPO outlook (8 Dec 2026)](https://fortune.com/2026/12/08/openai-greg-brockman-leader-in-waiting-ipo-2027-most-likely-simple-business/) — **Reported:** leadership signals 2027 as most likely IPO window while chasing revenue targets ahead of public scrutiny.
-- [PostQuantum: CNSA 2.0 Jan 1, 2027 gate](https://postquantum.com/cnsa-2-0-deep-dive/) — **Confirmed:** US National Security System acquisitions must natively support CNSA 2.0 post-quantum algorithms starting 1 Jan 2027.
-- [Freshfields: BIS Feb 17, 2027 remote-compute cutoff](https://www.freshfields.com/en/our-thinking/blogs/a-fresh-take/who-gets-the-compute-new-remote-access-restrictions-for-advanced-semiconductors-102od6t) — **Confirmed:** 90-day grace period ends 17 Feb 2027 for restricted AI hardware remote access and neocloud licensing.
-- [NVIDIA: AWS Vera Rubin GA rollout](https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/) — **Confirmed (Vendor post):** Vera Rubin rack-scale systems moving into broad hyperscaler availability across 2027.
-- [AlpacaX: EU AI Act 2027 deadlines](https://www.alpacax.com/blog/eu-ai-act-high-risk-deadline-moved-to-2027-what-didnt/) — **Confirmed/Reported:** transparency and GPAI obligations are active now; standalone high-risk Annex III enforcement lands 2 Dec 2027.
+- [OpenAI: Introducing Dots](https://openai.com/index/introducing-dots/) and [release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) — **Confirmed (Vendor page):** available worldwide on Plus, Pro and Business plans.
+- [Claude: Get started with Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) and [launch post](https://claude.com/resources/articles/claude-duet-waitlist-lifted) — **Confirmed (Vendor page):** on paid plans at no additional cost; not offered to plans billed in the EEA, UK or Switzerland. `CHECK BEFORE SAYING`: this may change before the live.
+- [Google: Gemini Team plans](https://docs.cloud.google.com/gemini-enterprise/client/team) and [release notes](https://docs.cloud.google.com/gemini-enterprise/client/team/release-notes) — **Confirmed (Vendor docs):** generally available since 9 Dec 2026 for 1–200 users; Claude models are an option an admin turns on.
+- [Grok pricing](https://grok.com/pricing) and [Grok Bot FAQ](https://docs.grok.com/grok-bot/faq) — **Confirmed (Vendor page):** included in Premium ($30), Super ($100) and Ultra ($200).
 
-### Planned Short S1 — OpenAI's 2027 IPO Is the Real AI Bubble Test
+### Planned Short S1 — ChatGPT or Claude for Your Inbox?
 
-- Working title: OpenAI's 2027 IPO Will Decide the AI Bubble
-- Point: SpaceX (`SPCX`) and Anthropic (`ANT`) already went public in 2026; OpenAI's 2027 S-1 forces Wall Street to price $278B in projected burn.
-- Open: FT cash-burn figure alongside Fortune's 8 Dec IPO report.
-- Challenge: Massive revenue growth and Microsoft/Oracle/Nvidia backing could still carry a $1T+ listing.
-- Payoff: What changes for founders building on OpenAI APIs either way (subsidized tiers vs price hikes).
-- Capture: Segment 1; keep "reported forecasts, not financial advice" inside the cut.
+- Working title: ChatGPT or Claude?
+- Point: Which one each host would let into a business inbox.
+- Open: "I'd give one of these my inbox. Not both."
+- Challenge: The other host defends the tool that lost.
+- Payoff: One pick and the reason, phrased as opinion.
+- Capture: Segment 1; say both product names inside the cut.
 - After recording: coverage and exact start/end unverified; verify against the video/VTT.
 
 ### Producer notes
 
 - **Budget:** ~12–13 minutes.
-- **Host stories:** Vincent `No firsthand: ask` (one vendor/compliance/pricing pressure already showing up in Q1 2027 contracts or planning). Mitchell `No firsthand: ask` (what EU or enterprise clients are asking about AI compliance/security heading into Q1).
-- **CHECK BEFORE SAYING:** Verify any late-Dec 2026 / Jan 1–4 2027 updates on `ANT` post-Nasdaq-100 trading, OpenAI S-1 news, or BIS guidance before going live.
-- **Re-hook (around 08:00–10:00):** "Those are the macro dates hitting our vendors — next is what breaks inside our own stacks when 2026's agent setups meet 2027 reality."
-- **Chat question:** "Will OpenAI IPO above $1 trillion in 2027 — yes or no?"
-- **On screen:** 2027 Catalyst Calendar table + Fortune OpenAI IPO article.
-- **Exit cue:** Move from macro/vendor pressures into Segment 2 — which agent workflows survive 2027.
+- **Host stories:** Vincent `No firsthand: ask` (one real job he gave an assistant + 1 number). Mitchell `No firsthand: ask` (one job Grok Bot did for his business + 1 number).
+- **CHECK BEFORE SAYING:** If neither host can open Duet from Europe, say so. Compare from the vendor pages and never imply a test.
+- **Re-hook (around 08:00–10:00):** "That's who we'd hire. Next: which one we'd fire."
+- **Chat question:** "ChatGPT or Claude: which one gets your inbox?"
+- **On screen:** The Four Assistants table, then one real result from a host.
+- **Exit cue:** Bet 1 is on the scorecard from both hosts.
 
-## Segment 2 — The Great Agent Sorting
+## Segment 2 — The AI Tool You Switch Off in 2027
 
-- Half of 2026's autonomous setups get pruned in 2027.
-- Agents holding inbox, browser, and wallet logins become target #1.
-- Frontier bundles ($200–$300/mo) clash with local/open-weight SLMs and EU blocks.
-- **Challenge:** Pay frontier bundles, or move routine loops local?
-- **So what:** Keep bounded, verifiable agents; kill noisy loops needing babysitting.
+- Every assistant has a limit. Work hits it.
+- Forrester: companies undo 20% of agent workflows to save money.
+- An assistant needs logins. Logins are the risk.
+- **Challenge:** Cancel it, or give it a smaller job?
+- **So what:** Set a spending cap, limited logins and one check.
+- **Lock bet 2:** the tool or habit that gets switched off.
 
 ### Evidence to open
 
-- [Anthropic Fable 5.2 pricing & effort docs](https://anthropic.com/claude-fable-and-mythos-5-2) vs [Google Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) — **Confirmed (Vendor docs):** $8/$40 frontier pricing vs $3/$15 and cheap open-weight alternatives (Qwen4 / DeepSeek / Kimi) widens the cost-routing gap in 2027.
+- [Forrester: automation in 2027 (28 Oct 2026)](https://www.forrester.com/blogs/predictions-2027-automation-initiatives-become-more-considered/) — **Forecast:** "Enterprises will revert 20% of agentic workflows to deterministic processes to save money." About large companies, not small ones.
+- [Forrester: enterprise software in 2027 (28 Oct 2026)](https://www.forrester.com/blogs/predictions-2027-the-outcome-economy-hits-enterprise-software-and-reality-hits-back/) — **Forecast:** "AI consumption pricing will backfire for three major business app vendors."
+- [Grok Bot FAQ](https://docs.grok.com/grok-bot/faq) — **Confirmed (Vendor docs):** the bot draws from one shared weekly usage pool.
 - [Cursor Oct 29 extension notice](https://cursor.com/blog/claude-code-extension-security-notice) & [Notebookcheck on Muse/Spark skipping Europe](https://notebookcheck.net/Meta-Muse-Wonder-Developers-get-it-now-the-Muse-app-skips-Europe.1422810.0.html) — **Confirmed/Reported:** credential blast radius and regional availability remain decisive operator constraints entering 2027.
-- **Forecast context (industry analyst view):** Gartner-style enterprise forecasts warn a high share of poorly scoped autonomous agent pilots face cancellation over cost, risk controls, and unclear ROI (`CHECK BEFORE SAYING` exact Gartner percentage if citing a specific number).
 
-### Planned Short S2 — Half Your AI Agents Won't Survive 2027
+### Planned Short S2 — The AI Subscription We'd Cancel First
 
-- Working title: Half Your AI Agents Won't Survive 2027
-- Point: In 2026 everyone spun up autonomous loops; in 2027 teams shut down anything that burns tokens without verifiable output.
-- Open: One real agent workflow each host kept vs one they killed (or refused to trust unattended).
-- Challenge: Isn't running cheap overnight agents still free upside even if only 20% of PRs merge?
-- Payoff: The three-question filter before letting any agent run unattended in 2027 (cost cap, scoped creds, deterministic check).
-- Capture: Segment 2; keep concrete examples self-contained.
+- Working title: Cancel This AI Tool
+- Point: One paid AI tool a host would drop, and what replaces it.
+- Open: "This is the AI subscription I'd cancel first."
+- Challenge: The other host argues to keep it.
+- Payoff: The test: did it save more time than you spent checking it?
+- Capture: Segment 2; real monthly price on screen, private details hidden.
 - After recording: coverage and exact start/end unverified; verify against the video/VTT.
 
-### Planned Short S3 — Local AI vs $300/Month Bundles in 2027
+### Planned Short S3 — Three Rules Before AI Gets Your Login
 
-- Working title: Will Local Models Kill $300 AI Subscriptions in 2027?
-- Point: Open-weight models and local SLMs are closing the gap on routine tasks while frontier bundles lock you into one cloud.
-- Open: Current monthly stack bill vs what could move to local/open weights in 2027.
-- Challenge: Frontier coding and reasoning still save hours that dwarf a $200 subscription.
-- Payoff: The hybrid split for 2027 — frontier for architecture/review, cheap/local for high-volume loops.
-- Capture: Segment 2; anchor on real monthly bills.
+- Working title: Before AI Gets Your Password
+- Point: Three limits to set before an assistant works alone.
+- Open: "Don't give an AI your inbox until you've done these three things."
+- Challenge: Too many limits and it stops being useful.
+- Payoff: A spending cap, limited logins, and one check you do yourself.
+- Capture: Segment 2; one host says all three without interruption.
 - After recording: coverage and exact start/end unverified; verify against the video/VTT.
 
 ### Producer notes
 
 - **Budget:** ~12–13 minutes.
-- **Host stories:** Vincent `No firsthand: ask` (one agent workflow from 2026 that earned its keep + one that wasn't worth the token/review bill). Mitchell `No firsthand: ask` (2027 plan for the two Mac Minis + Laravel/Grok Bot CS employee — what gets tighter guardrails?).
-- **Re-hook (around 22:00–25:00):** "Now we stop analyzing everyone else — in our final segment, we each lock three testable 2027 bets on the record."
-- **Chat question:** "Which AI agent or subscription are you cutting first in 2027?"
-- **On screen:** Frontier vs open-weight cost comparison + hosts' 2027 stack split.
-- **Exit cue:** Move to Segment 3 — concrete 2027 founder bets and business moats.
+- **Host stories:** Vincent `No firsthand: ask` (one AI tool that earned its price + one that didn't, with the bill). Mitchell `No firsthand: ask` (what his Grok Bot setup costs, and what he still checks by hand).
+- **Re-hook (around 22:00–25:00):** "If these tools can do all that, why would anyone still pay for your software?"
+- **Chat question:** "Which AI subscription are you cancelling first?"
+- **On screen:** One real monthly AI bill, then the Forrester forecast.
+- **Exit cue:** Bet 2 is on the scorecard from both hosts.
 
-## Segment 3 — Our 2027 Founder Bets (On the Record)
+## Segment 3 — Claude vs Your SaaS: What Is Left to Sell?
 
 - **Main debate:** if the models can build it, what is left to sell?
 - SaaS: features are easy to copy; data, trust, distribution and finished outcomes are not.
-- MCP: customers already have their agent. What does yours add that it cannot do alone?
-- **Live scorecard:** each host locks 3 falsifiable 2027 bets.
-- **Challenge:** Which single assumption in our 2027 playbook blows up?
-- **So what:** Copy the scorecard; build one moat AI cannot copy.
+- MCP: the plug between an assistant and your product. What does yours add?
+- **Challenge:** Which of our own products does a better model kill?
+- **So what:** Sell the result, not the feature.
+- **Lock bet 3:** one thing about our own business.
 
 ### Evidence to open
 
-- [Anthropic: How employment is changing at Anthropic (16 Oct 2026)](https://www.anthropic.com/research/employment-at-anthropic) — **Confirmed (Self-reported, one company):** baseline for the 2027 hiring bet (junior technical hires fell 27% → 9%, 6 agent hours per employee hour).
 - [Intercom Fin pricing](https://fin.ai/pricing) — **Confirmed (Vendor page, 15 Dec):** $0.99 per outcome, on top of helpdesk seats from $19/month. The clearest live example of charging for a finished result.
 - [Cloudflare: charge for MCP tools](https://developers.cloudflare.com/agents/agentic-payments/x402/charge-for-mcp-tools/) — **Confirmed (Vendor docs, updated 27 Oct 2026):** `paidTool` sets a dollar price on one MCP tool call. The plumbing exists; it does not prove that customers pay.
 - [Anthropic Software Directory Policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) — **Confirmed (Vendor policy):** keeps software that moves money without human safeguards out of Claude's directory, and most AI image, video and audio generators too. Listing in a lab's directory means living by its rules. `CHECK BEFORE SAYING` the current wording.
 - [HarbourVest: the new moat that matters (9 Feb 2026)](https://www.harbourvest.com/insights-news/insights/software-industry-great-reset-the-new-moat-that-matters/) — **Investor opinion:** systems of record survive; bolt-on workflow tools are exposed.
 - **Firsthand archive anchor (1 Dec 2026 episode):** Easy Render built in days, testing distribution; beginners converted better than experts who prompt Claude directly — real-world signal for the 2027 "software vs outcome" bet.
-- **Scorecard template (fill live, archive in vault for Dec 2027 grading):**
-  - Bet 1 (Models & Money): e.g. OpenAI IPO outcome, `ANT` vs `SPCX`, or daily-driver model flip by Dec 2027.
-  - Bet 2 (Workflow & Agents): e.g. local/open-weight share, agent security incident, or git/harness shift.
-  - Bet 3 (Founder Business): e.g. one concrete business/product milestone or hiring rule by Dec 2027.
+- **Scorecard (fill live, grade in December 2027):**
+  - Bet 1 (Assistant): which one wins small business, and the number that proves it.
+  - Bet 2 (Switched off): the tool or habit that is gone, and by when.
+  - Bet 3 (Our business): one product or customer milestone with a date.
 
 ### The debate — What Is Left to Sell? (8–10 minutes, before the bets)
 
@@ -180,56 +180,57 @@ Fill one line per host before going live. Mark `Split` where predictions clash �
 
 **How an MCP could make money:** include it in a paid product, charge per result, or charge per call. Ask which one each host would actually pay for.
 
-### Planned Short S5 — Nobody Will Pay for Your MCP
+### Planned Short S4 — Nobody Will Pay for Your MCP
 
-- Working title: Nobody Will Pay for Your MCP
+- Working title: Nobody Buys Your MCP
 - Point: The connector is easy to copy; customers pay for the data, permissions and results behind it.
 - Open: "Your customer already has an agent. Why do they need yours?"
 - Challenge: Pay-per-call tools already exist, so an MCP could be a product by itself.
 - Payoff: The better-model test: does a smarter model make your product more useful or pointless?
-- Capture: Segment 3; phrase it as opinion.
+- Capture: Segment 3; phrase it as opinion and explain MCP in five words.
 - After recording: coverage and exact start/end unverified; verify against the video/VTT.
 
-### Planned Short S4 — Our 3 Boldest AI Bets for 2027
+### Planned Short S5 — Our Boldest AI Bet for 2027
 
-- Working title: Our 3 Falsifiable AI Predictions for 2027
-- Point: No vague "AI will change everything" takes — three specific calls we can score right or wrong in December 2027.
-- Open: Both hosts read their #1 bet straight to camera.
-- Challenge: Co-host picks the single bet most likely to age badly and says why.
-- Payoff: Why building around distribution and verifiable outcomes beats betting on a single model.
-- Capture: Segment 3; record clean pauses around each bet so editor can cut a tight 60s montage.
+- Working title: Our Boldest 2027 Bet
+- Point: One call that can be marked right or wrong in December 2027.
+- Open: The host reads the bet straight to camera.
+- Challenge: The other host says why it will age badly.
+- Payoff: What each host loses if they are wrong.
+- Capture: Segment 3; leave a clean pause before and after each bet.
 - After recording: coverage and exact start/end unverified; verify against the video/VTT.
 
 ### Producer notes
 
 - **Budget:** ~20 minutes: 8–10 on the debate, the rest on the bets.
-- **Host stories:** Vincent `No firsthand: ask` (what Genfeed's MCP gives a customer that their own agent cannot + 1 number; his #1 business bet for 2027 + the one thing he refuses to build in 2027). Mitchell `No firsthand: ask` (same — what he's doubling down on vs refusing in 2027).
-- **Re-hook (around 42:00–45:00):** "Six bets are on the record for December 2027 — let's close on what we are actually changing this Monday."
-- **Chat question (debate):** "Would you pay for an MCP? What would it have to do?"
-- **Chat question (bets):** "Drop one specific 2027 AI prediction you're willing to be graded on in December."
-- **On screen:** Intercom Fin pricing page for the debate, then the live 2027 Bets Scorecard (Vincent vs Mitchell, 3 rows each).
-- **Exit cue:** Move to Close for Monday actions and open unknowns.
+- **Host stories:** Vincent `No firsthand: ask` (what Genfeed's MCP gives a customer that their own agent cannot + 1 number). Mitchell `No firsthand: ask` (one thing clients still pay him for that they could ask an AI to do).
+- **Re-hook (around 42:00–45:00):** "Six bets are on the record. Here's what we change on Monday."
+- **Chat question (debate):** "What software would you never replace with AI?"
+- **Chat question (bets):** "Drop one prediction about an AI tool. We grade it in December."
+- **On screen:** Intercom Fin pricing page for the debate, then the scorecard (Vincent vs Mitchell, 3 rows each).
+- **Exit cue:** Six bets read back aloud, then Close.
 
 ## Close
 
-- **Monday action (11 Jan):** one thing each host starts doing.
-- **Stop doing in 2027:** one spend or habit each host drops.
-- **Still unknown:** another paradigm jump, or a year of digesting 2026.
-- **Accountability:** archive today's 6 bets to grade in December 2027.
+- **The answer:** ChatGPT or Claude, one line per host.
+- **Monday action (11 Jan):** one job each host hands to one tool.
+- **Still unknown:** when Duet reaches Europe, and whether prices hold.
+- **Next week:** name the one tool and the one job we test.
 
 ## After the Show — Parking Lot
 
 - Up to 5 minutes after verdicts (kept separate so the replay ends cleanly on verdicts).
-- Welcome back from holiday break, collect chat's favorite 2027 predictions, and note topics/guests for January streams.
-- **Parked off-title items:** deep-dive into any specific Jan 1–5 model launch → move to the `2027-01-12` episode unless it directly breaks Segment 1.
+- Welcome back from holiday break and collect chat's favorite 2027 predictions.
+- **Parked off-title items:** the OpenAI IPO, US chip-access and post-quantum rules, EU AI Act dates, and local models. Use one only if it changes which tool a small business should pay for.
 
 ## On-Air Checklist
 
 - [ ] Check stream, audio, and chat **before** going live — zero tech checks on air.
 - [ ] Approve one Cold Open first sentence (under 15s, said to the lens right after the 30s countdown).
-- [ ] Morning-of refresh (5 Jan): verify any late-Dec / Jan 1–4 news marked `CHECK BEFORE SAYING`.
-- [ ] Write each host's 3 falsifiable 2027 bets before live; lean into `Split` bets.
+- [ ] Morning-of refresh (5 Jan): re-read every row of the Four Assistants table and anything marked `CHECK BEFORE SAYING`.
+- [ ] Each host has one real result from one tool, with private details hidden.
+- [ ] Write each host's 3 bets before live; lean into `Split` bets.
 - [ ] Open every segment on a firsthand story + one number before pulling up a link.
 - [ ] Every source on screen has been opened by both hosts; drop anything unread.
 - [ ] Re-hook every 8–10 minutes and read one chat question per segment aloud.
-- [ ] End on the verdicts (Monday action + what remains unknown) before any after-show catch-up.
+- [ ] End on the verdicts before any after-show catch-up.
