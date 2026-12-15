@@ -1,7 +1,7 @@
 ---
 title: "2026: The Year AI Changed Everything"
 slug: "2026-ai-recap"
-source: "2026 Ship Sh*t Show archive (Feb–Dec 2026), Anthropic IPO & research posts, OpenAI/Google/Meta launch pages, TechCrunch, FT, CNBC, PHP/Cursor security advisories (verified 9 Dec 2026); GPT-6.3 Astra launch coverage (MacRumors, VentureBeat, Fortune, verified 13 Dec 2026)"
+source: "2026 Ship Sh*t Show archive (Feb–Dec 2026), Anthropic IPO & research posts, OpenAI/Google/Meta launch pages, TechCrunch, FT, CNBC, PHP/Cursor security advisories (verified 9 Dec 2026); GPT-6.3 Astra launch coverage (MacRumors, VentureBeat, Fortune, verified 13 Dec 2026); xQc vibe-coding coverage (Gizmodo, CryptoSlate, Dexerto, verified 15 Dec 2026)"
 status: "in_progress"
 date: "2026-12-15"
 announcement_tweet: "SpaceX bought Cursor, Anthropic IPO'd above $1T, agents replaced git at 30,000 merges a day, and AI shook encryption. Last livestream of 2026 — Tue 15 Dec at 15:00 Paris. Everything that actually changed how we build and live this year."
@@ -10,9 +10,7 @@ thumbnail_prompt: null
 
 ## Cold Open
 
-- **Option 1 (Receipt first):** "In 2026, SpaceX bought Cursor, Anthropic went public above a trillion dollars, and Anthropic's repo hit 30,000 merges a day. Here is what actually changed our businesses — and what was pure noise." *(Receipts: TechCrunch 15 Aug, Anthropic IPO 19 Nov, Anthropic Scion 13 Oct. Visual: 2026 timeline on screen with both hosts.)*
-- **Option 2 (Story first):** "Twelve months ago we pasted snippets into chat windows. Today agents run overnight on our machines while we sleep — and half the stack we used in January no longer exists. Here is our honest 2026 scorecard." *(Receipt: hosts' own 2026 stack shift, Dec 1 episode. Visual: Jan 2026 vs Dec 2026 stack card.)*
-- **Option 3 (Fight the lazy take):** "Every 2026 AI recap is just a model benchmark list. Benchmarks didn't change your life this year — overnight agents, trillion-dollar lock-in, and AI-speed hacks did. Let's sort what actually mattered." *(Receipts: Black October advisories, SpaceX/Cursor close, Anthropic employment report. Visual: 3-pillar summary card.)*
+- **Approved (Story first):** "Twelve months ago we pasted snippets into chat windows. Today agents run overnight on our machines while we sleep — and half the stack we used in January no longer exists. Here is our honest 2026 scorecard." *(Receipt: hosts' own 2026 stack shift, Dec 1 episode. Visual: Jan 2026 vs Dec 2026 stack card.)*
 
 ## Sources — Livestream Notes
 
@@ -21,7 +19,7 @@ thumbnail_prompt: null
 - **Format:** Three segments (12–15 min each) plus a verdict close, followed by a 5-minute year-end after-show. Model chronology supports the founder story — this is not a benchmark recital.
 - **Disclosures:** We pay for Claude daily, run Grok Bot, and build software with these tools. Say "for us" on stack calls.
 - **Evidence guardrails:** Label every claim as `Confirmed`, `Reported`, `Vendor claim`, or `Firsthand`. Do not treat unconfirmed NYT elliptic-curve details as lab-confirmed, and do not conflate gross vs net ARR between Anthropic and OpenAI.
-- **Before going live:** Approve one Cold Open option, fill each host's one-line stance in the Stance Check below, and add one concrete personal number per segment (or keep `No firsthand: ask`).
+- **Before going live:** The Cold Open is approved (Story first). Fill each host's one-line stance in the Stance Check below, and add one concrete personal number per segment (or keep `No firsthand: ask`).
 
 ### On screen
 
@@ -50,7 +48,7 @@ thumbnail_prompt: null
 | **Sep** | Claude Fable 5.1 (1 Sep); GPT-6 Astra (3 Sep, "Anything you can do on a computer, Astra can do for you"); GPT-6 Sol/Luna & Opus/Sonnet 5.5 | FT reports OpenAI forecasts $278B negative free cash flow (2026–2030); OpenAI IPO expected in 2027 (Reported) | Meta launches Muse (US/Canada only) & OpenAI launches Dots; personal AI assistant race starts |
 | **Oct** | Haiku 5.5 + Claude Max API credits (7 Oct); Grok Bot gets `@mail.grokbot.com` (9 Oct); Anthropic Scion replaces git (13 Oct) | FT reports OpenAI run rate near $50B vs $70B circulated (8 Oct); Oracle & CoreWeave sell off | **Black October:** PHP2Shell RCEs (21–23 Oct) & malicious Claude Code extension on Cursor marketplace (29 Oct); Anthropic junior technical hires drop 27% → 9% |
 | **Nov** | Claude Fable 5.2, GPT-6.2 Astra/Sol, Gemini 4 Neon/Hydrogen/Carbon; Qwen4-Max (2.4T) | **Anthropic IPO on Nasdaq (`ANT`, 19 Nov)** at $83/sh (~$93.5B IPO + ~$26B private placement = ~$119.5B, largest ever) | Cursor discloses the wider breach behind the October extension (13 Nov); vibe editing & AI video pipelines challenge traditional timelines; benchmark vs builder reality split |
-| **Dec** | **GPT-6.3 Astra (11 Dec): first Astra with native audio & video input, 24-hour Persistent mode, 3x usage limits, 24 days after GPT-6.2**; Qwen4 35B-A3B, GLM-5.4, Gemini Nano Banana 3 | Anthropic fast-tracked into **Nasdaq-100 (21 Dec)** | NSA post-quantum warning (2 Dec), Anthropic lattice papers (1 Dec), undisclosed lab crypto flaws (5 Dec), NYT ECC report (7–8 Dec) |
+| **Dec** | **GPT-6.3 Astra (11 Dec): first Astra with native audio & video input, 24-hour Persistent mode, 3x usage limits, 24 days after GPT-6.2**; Qwen4 35B-A3B, GLM-5.4, Gemini Nano Banana 3 | Anthropic fast-tracked into **Nasdaq-100 (21 Dec)** | NSA post-quantum warning (2 Dec), Anthropic lattice papers (1 Dec), undisclosed lab crypto flaws (5 Dec), NYT ECC report (7–8 Dec); **xQc builds games live by talking to agent swarms (from 8 Dec, Reported)** |
 
 ## Vincent vs Mitchell — Stance Check
 
@@ -74,6 +72,7 @@ Fill one line per host before going live. Where verdicts differ, mark `Split` an
 - Chat windows died in 2026; overnight agents took over.
 - OpenClaw proved local agents worked; Grok Bot, Dots, Muse productized them.
 - Anthropic's Scion replaced git at 30,000+ merges daily.
+- This past week: xQc, no coding background, builds games live by yelling at agent swarms.
 - **Challenge:** Faster shipping, or just managing bots and deleting slop?
 - **So what:** Pick one workflow you never touch manually again.
 
@@ -83,7 +82,18 @@ Fill one line per host before going live. Where verdicts differ, mark `Split` an
 - [Cursor 3 agent-first launch (Apr 2026)](https://creati.ai/ai-news/2026-04-06/cursor-3-agent-first-interface-claude-code-codex/) — **Reported:** parallel agents window marked the shift from autocomplete to multi-agent orchestration.
 - [Claude Cowork (12 Jan 2026)](https://x.com/claudeai/status/2010805682434666759) & [OpenAI Codex app (2 Feb 2026)](https://openai.com/index/introducing-the-codex-app/) — **Confirmed (Vendor posts):** agents left the terminal: Cowork for non-technical work, a desktop command center for parallel coding agents.
 - [Meta Muse launch (Sep 2026)](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) & [OpenAI Dots (Sep 2026)](https://openai.com/index/introducing-dots/) — **Confirmed (Vendor posts):** personal always-on agents went mainstream, though EU founders stayed locked out of Muse.
+- [Gizmodo: xQc is rage-prompting a video game (14 Dec 2026)](https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426), [CryptoSlate: up to 128 agents (14 Dec 2026)](https://cryptoslate.com/openais-codex-chief-shows-xqc-how-to-put-up-to-128-ai-agents-to-work-on-his-game/) & [Dexerto: Roblox game with Claude (11 Dec 2026)](https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/) — **Reported:** he started a Roblox game with Claude around 8 Dec, then put GPT-6.3 Astra in charge and had Claude write the handover. OpenAI's Codex lead showed him how to run up to 128 subagents. He also ordered a separate Unreal Engine snowboarding game deleted because it came out so badly. The Roblox game had no confirmed public release as of 11 Dec.
+- [Lauren Tan: "generational prompter" (11 Dec)](https://x.com/poteto/status/2131297203998036158), [xQc: "Zero knowledge, Zero lines of code" (12 Dec)](https://x.com/xQc/status/2131734152277905910) & [Tibo Sottiaux: the 128-subagent prompt (14 Dec)](https://x.com/thsottiaux/status/2132327938427425201) — **Original posts.** X counters on the morning of 15 Dec: about 11.3M, 1.9M and 2.5M views. Say "millions of views on X"; these are views of posts, not stream viewers. His 13 Dec Twitch stream peaked at 81,540 concurrent viewers (Reported).
 - **Firsthand (from Dec 1 archive):** Mitchell's two Mac Minis run 2.5-hour automated deployment checks and open nightly GitHub issues; Vincent & Jorge shipped Easy Render in days. *Ask both hosts for one concrete 2026 time-saved or lines-deleted number.*
+
+### The xQc moment (3 minutes, inside Segment 1)
+
+- **Play:** the "generational prompter" clip from the tweet deck (2:18 long; play 20–30 seconds).
+- **Ask:** He knew no Git and wrote no code. Is he bad at prompting, or is this how everyone will work?
+- **For:** Talking out loud, reacting to what you see and asking again gets a working prototype.
+- **Against:** He has a huge token budget, help from the labs, and no public release yet.
+- **Takeaway:** Building is now a spectator sport. Taste, budget and finishing are what separate people.
+- **Do not go into** "so what is left to sell?" today. That is the 5 January debate; tease it in one line.
 
 ### Planned Short S1 — Chatbots Died in 2026
 
@@ -95,13 +105,23 @@ Fill one line per host before going live. Where verdicts differ, mark `Split` an
 - Capture: Segment 1; self-contained entry naming 2026; exit right after the rule of thumb.
 - After recording: coverage and exact start/end unverified; verify against the video/VTT.
 
+### Planned Short S5 — xQc Is Better at AI Than You
+
+- Working title: Is xQc Better at AI Than Developers?
+- Point: A streamer with no coding background got further by talking to agents than many careful prompters do.
+- Open: The "generational prompter" clip, then each host's verdict in one sentence.
+- Challenge: Unlimited tokens and direct help from AI labs are not a method you can copy.
+- Payoff: The one habit worth stealing, and the one that only works with his budget.
+- Capture: Segment 1; keep "no public release as of 11 Dec" inside the cut.
+- After recording: coverage and exact start/end unverified; verify against the video/VTT.
+
 ### Producer notes
 
-- **Budget:** ~15 minutes.
+- **Budget:** ~15 minutes, with 3 of them on xQc.
 - **Host stories:** Vincent `No firsthand: ask` (pick one 2026 workflow that moved from manual to agentic + 1 number). Mitchell: two Mac Minis overnight loop (2.5h checks, 1–3 issues/night — confirm updated Dec number).
 - **Re-hook (around 08:00–10:00):** "We just saw how our daily workflow flipped upside down — next is the trillion-dollar fight that reshaped every tool we pay for."
 - **Chat question:** "What is one job you did manually in January 2026 that an agent does for you today?"
-- **On screen:** 2026 Timeline table + Anthropic Scion merge chart/post.
+- **On screen:** 2026 Timeline table + Anthropic Scion merge chart/post, then the xQc posts in the tweet deck.
 - **Exit cue:** Move to Segment 2 on the money and vendor consolidation behind these tools.
 
 ## Segment 2 — The Trillion-Dollar Shakeout
@@ -191,18 +211,18 @@ Fill one line per host before going live. Where verdicts differ, mark `Split` an
 - **Biggest overhyped flop of 2026:** one sentence per host.
 - **Monday action:** one concrete change each host makes this week.
 - **Still unknown:** whether agent gains survive security and maintenance bills.
-- **Next live:** Tue 5 Jan 2027 — our bets for 2027.
+- **Next live:** Tue 5 Jan 2027 — our bets for 2027, and the question we saved: if the models can build it, what is left to sell?
 
 ## After the Show — Parking Lot
 
 - Up to 5 minutes after verdicts (kept separate so the replay ends cleanly on verdicts).
 - Year-end thank-you to live chat, holiday break note (no streams 22 Dec or 29 Dec), and quick check on what viewers want tested on 5 January.
-- **Parked off-title items:** full 2027 predictions, OpenAI IPO valuation math, and EU AI Act 2027 compliance → moved to the `2027-01-05` episode.
+- **Parked off-title items:** full 2027 predictions, how to build a SaaS when models do most of it, how to sell an MCP, OpenAI IPO valuation math, and EU AI Act 2027 compliance → moved to the `2027-01-05` episode.
 
 ## On-Air Checklist
 
 - [ ] Check stream, audio, and chat **before** going live — zero tech checks on air.
-- [ ] Approve one Cold Open first sentence (under 15s, said to the lens right after the 30s countdown).
+- [ ] Rehearse the approved Cold Open first sentence (under 15s, said to the lens right after the 30s countdown).
 - [ ] Write each host's one-line stance per segment before live; spend the most time on `Split` segments.
 - [ ] Open every segment on a firsthand story + one number before pulling up a link.
 - [ ] Every source on screen has been opened by both hosts; drop anything unread.
