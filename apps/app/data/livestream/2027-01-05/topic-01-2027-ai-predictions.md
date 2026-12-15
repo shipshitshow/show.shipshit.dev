@@ -1,7 +1,7 @@
 ---
 title: "AI in 2027: What Actually Breaks Next?"
 slug: "2027-ai-predictions"
-source: "Fortune (8 Dec 2026), Freshfields BIS remote-compute analysis, PostQuantum CNSA 2.0 brief, NVIDIA Vera Rubin AWS GA post, AlpacaX EU AI Act 2027 timeline, 2026 Ship Sh*t Show archive (verified 9 Dec 2026)"
+source: "Fortune (8 Dec 2026), Freshfields BIS remote-compute analysis, PostQuantum CNSA 2.0 brief, NVIDIA Vera Rubin AWS GA post, AlpacaX EU AI Act 2027 timeline, 2026 Ship Sh*t Show archive (verified 9 Dec 2026); Intercom Fin pricing, Cloudflare paid MCP tools, Anthropic directory policy, HarbourVest (verified 15 Dec 2026)"
 status: "in_progress"
 date: "2027-01-05"
 announcement_tweet: "New year, hard deadlines: NSA post-quantum rules just kicked in, BIS compute cutoffs hit Feb 17, OpenAI faces its 2027 IPO test, and agent pilots hit production reality. First live of 2027 — Tue 5 Jan at 15:00 Paris. Our real bets for the year."
@@ -20,6 +20,7 @@ thumbnail_prompt: null
 - **Title promise (one sentence):** Separate the 2027 dates and market pressures that are already locked on the calendar from speculative hype, then commit to concrete founder bets we will grade at year-end.
 - **How this differs from 15 Dec (recap) and 1 Dec (autonomous business):** 15 Dec looked backward at 2026; 1 Dec profiled two specific setups (Easy Render + Mitchell's Mac Minis). Today is our 2027 decision map: fixed deadlines, what breaks in production, and testable founder bets.
 - **Disclosures:** We pay for Claude daily, run Grok Bot, and build software/media tools in the EU. Not financial or legal advice.
+- **Main debate (Segment 3):** if models keep closing the gap, what is left to sell in a SaaS or an MCP? Give it the most time.
 - **Evidence guardrails:** Separate `Confirmed` calendar deadlines (CNSA 2.0, BIS, EU AI Act) from `Reported` IPO windows (OpenAI) and `Forecast` / `Host bet` claims. Re-check any late-December 2026 / early-January 2027 releases the morning of 5 January (`CHECK BEFORE SAYING` on holiday-break news).
 - **Before going live:** Approve one Cold Open option, write each host's 3 falsifiable 2027 bets, and confirm no surprise late-Dec lab launch changed Segment 1.
 
@@ -56,9 +57,11 @@ Fill one line per host before going live. Mark `Split` where predictions clash �
   - **Mitchell:** `Open` *(does his two-Mac-Mini / Grok Bot setup scale up in 2027, or hit maintenance limits?)*
   - **Stance:** `Open` · **Sceptic question if both agree:** "Every founder says 'bounded agents' — show me one real customer who pays extra because your workflow is autonomous."
 - **Segment 3 (Our 2027 Founder Bets):**
+  - **SaaS / MCP debate, Vincent:** `Open` *(his starting point, 15 Dec: models keep getting better, so there is less and less gap to fill. Confirm: what would he still pay for, or build?)*
+  - **SaaS / MCP debate, Mitchell:** `Open` *(does he agree, and what do his clients still pay for?)*
   - **Vincent:** `Open` *(3 falsifiable 2027 bets to lock on air: 1 model/stack, 1 business/moat, 1 surprise).*
   - **Mitchell:** `Open` *(same 3 falsifiable 2027 bets).*
-  - **Stance:** `Open` · **Sceptic question if both agree:** "Which of our 2027 bets would actually hurt our own revenue if we're wrong?"
+  - **Stance:** `Open` · **Sceptic question if both agree:** "Which of our 2027 bets would actually hurt our own revenue if we're wrong?" · **For the debate:** "Why would a customer pay you instead of asking their own agent to build it this weekend?"
 
 ## Segment 1 — Hard Deadlines & The 2027 Money Test
 
@@ -88,7 +91,7 @@ Fill one line per host before going live. Mark `Split` where predictions clash �
 
 ### Producer notes
 
-- **Budget:** ~15 minutes.
+- **Budget:** ~12–13 minutes.
 - **Host stories:** Vincent `No firsthand: ask` (one vendor/compliance/pricing pressure already showing up in Q1 2027 contracts or planning). Mitchell `No firsthand: ask` (what EU or enterprise clients are asking about AI compliance/security heading into Q1).
 - **CHECK BEFORE SAYING:** Verify any late-Dec 2026 / Jan 1–4 2027 updates on `ANT` post-Nasdaq-100 trading, OpenAI S-1 news, or BIS guidance before going live.
 - **Re-hook (around 08:00–10:00):** "Those are the macro dates hitting our vendors — next is what breaks inside our own stacks when 2026's agent setups meet 2027 reality."
@@ -132,7 +135,7 @@ Fill one line per host before going live. Mark `Split` where predictions clash �
 
 ### Producer notes
 
-- **Budget:** ~15 minutes.
+- **Budget:** ~12–13 minutes.
 - **Host stories:** Vincent `No firsthand: ask` (one agent workflow from 2026 that earned its keep + one that wasn't worth the token/review bill). Mitchell `No firsthand: ask` (2027 plan for the two Mac Minis + Laravel/Grok Bot CS employee — what gets tighter guardrails?).
 - **Re-hook (around 22:00–25:00):** "Now we stop analyzing everyone else — in our final segment, we each lock three testable 2027 bets on the record."
 - **Chat question:** "Which AI agent or subscription are you cutting first in 2027?"
@@ -141,8 +144,9 @@ Fill one line per host before going live. Mark `Split` where predictions clash �
 
 ## Segment 3 — Our 2027 Founder Bets (On the Record)
 
-- Software features are free; distribution and finished outcomes win 2027.
-- Hiring shifts to senior owners plus agents; junior onboarding breaks.
+- **Main debate:** if the models can build it, what is left to sell?
+- SaaS: features are easy to copy; data, trust, distribution and finished outcomes are not.
+- MCP: customers already have their agent. What does yours add that it cannot do alone?
 - **Live scorecard:** each host locks 3 falsifiable 2027 bets.
 - **Challenge:** Which single assumption in our 2027 playbook blows up?
 - **So what:** Copy the scorecard; build one moat AI cannot copy.
@@ -150,11 +154,41 @@ Fill one line per host before going live. Mark `Split` where predictions clash �
 ### Evidence to open
 
 - [Anthropic: How employment is changing at Anthropic (16 Oct 2026)](https://www.anthropic.com/research/employment-at-anthropic) — **Confirmed (Self-reported, one company):** baseline for the 2027 hiring bet (junior technical hires fell 27% → 9%, 6 agent hours per employee hour).
+- [Intercom Fin pricing](https://fin.ai/pricing) — **Confirmed (Vendor page, 15 Dec):** $0.99 per outcome, on top of helpdesk seats from $19/month. The clearest live example of charging for a finished result.
+- [Cloudflare: charge for MCP tools](https://developers.cloudflare.com/agents/agentic-payments/x402/charge-for-mcp-tools/) — **Confirmed (Vendor docs, updated 27 Oct 2026):** `paidTool` sets a dollar price on one MCP tool call. The plumbing exists; it does not prove that customers pay.
+- [Anthropic Software Directory Policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) — **Confirmed (Vendor policy):** keeps software that moves money without human safeguards out of Claude's directory, and most AI image, video and audio generators too. Listing in a lab's directory means living by its rules. `CHECK BEFORE SAYING` the current wording.
+- [HarbourVest: the new moat that matters (9 Feb 2026)](https://www.harbourvest.com/insights-news/insights/software-industry-great-reset-the-new-moat-that-matters/) — **Investor opinion:** systems of record survive; bolt-on workflow tools are exposed.
 - **Firsthand archive anchor (1 Dec 2026 episode):** Easy Render built in days, testing distribution; beginners converted better than experts who prompt Claude directly — real-world signal for the 2027 "software vs outcome" bet.
 - **Scorecard template (fill live, archive in vault for Dec 2027 grading):**
   - Bet 1 (Models & Money): e.g. OpenAI IPO outcome, `ANT` vs `SPCX`, or daily-driver model flip by Dec 2027.
   - Bet 2 (Workflow & Agents): e.g. local/open-weight share, agent security incident, or git/harness shift.
   - Bet 3 (Founder Business): e.g. one concrete business/product milestone or hiring rule by Dec 2027.
+
+### The debate — What Is Left to Sell? (8–10 minutes, before the bets)
+
+1. **SaaS (4 min).** Each host names one subscription they would rebuild with an agent today, and one they would never rebuild. Why that one?
+2. **MCP (4 min).** Is an MCP a product, or just the new way into a product? Each host picks a side.
+3. **The better-model test (1–2 min).** If the next model is twice as good, does your product become more useful or pointless?
+
+**Five things that could still be worth paying for** *(our hypotheses, argue with them):*
+
+- Data the model does not have: customer history, live accounts, proven results.
+- Permission to act: connected accounts, approvals, an audit trail.
+- A finished result with someone responsible when it goes wrong.
+- Rules and taste for one niche, kept up to date.
+- Distribution: the customer already knows and trusts you.
+
+**How an MCP could make money:** include it in a paid product, charge per result, or charge per call. Ask which one each host would actually pay for.
+
+### Planned Short S5 — Nobody Will Pay for Your MCP
+
+- Working title: Nobody Will Pay for Your MCP
+- Point: The connector is easy to copy; customers pay for the data, permissions and results behind it.
+- Open: "Your customer already has an agent. Why do they need yours?"
+- Challenge: Pay-per-call tools already exist, so an MCP could be a product by itself.
+- Payoff: The better-model test: does a smarter model make your product more useful or pointless?
+- Capture: Segment 3; phrase it as opinion.
+- After recording: coverage and exact start/end unverified; verify against the video/VTT.
 
 ### Planned Short S4 — Our 3 Boldest AI Bets for 2027
 
@@ -168,11 +202,12 @@ Fill one line per host before going live. Mark `Split` where predictions clash �
 
 ### Producer notes
 
-- **Budget:** ~15 minutes.
-- **Host stories:** Vincent `No firsthand: ask` (his #1 business bet for 2027 + the one thing he refuses to build in 2027). Mitchell `No firsthand: ask` (same — what he's doubling down on vs refusing in 2027).
-- **Re-hook (around 36:00–38:00):** "Six bets are on the record for December 2027 — let's close on what we are actually changing this Monday."
-- **Chat question:** "Drop one specific 2027 AI prediction you're willing to be graded on in December."
-- **On screen:** Live 2027 Bets Scorecard (Vincent vs Mitchell, 3 rows each).
+- **Budget:** ~20 minutes: 8–10 on the debate, the rest on the bets.
+- **Host stories:** Vincent `No firsthand: ask` (what Genfeed's MCP gives a customer that their own agent cannot + 1 number; his #1 business bet for 2027 + the one thing he refuses to build in 2027). Mitchell `No firsthand: ask` (same — what he's doubling down on vs refusing in 2027).
+- **Re-hook (around 42:00–45:00):** "Six bets are on the record for December 2027 — let's close on what we are actually changing this Monday."
+- **Chat question (debate):** "Would you pay for an MCP? What would it have to do?"
+- **Chat question (bets):** "Drop one specific 2027 AI prediction you're willing to be graded on in December."
+- **On screen:** Intercom Fin pricing page for the debate, then the live 2027 Bets Scorecard (Vincent vs Mitchell, 3 rows each).
 - **Exit cue:** Move to Close for Monday actions and open unknowns.
 
 ## Close

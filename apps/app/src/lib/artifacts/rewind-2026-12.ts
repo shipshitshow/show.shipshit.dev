@@ -589,6 +589,38 @@ export const REWIND_EVENTS: TimelineEvent<RewindTrack>[] = [
     track: 'risk',
   },
   {
+    body: 'Streamer xQc, who has no coding background, starts building games live by telling swarms of AI agents what he wants. Clips pass millions of views on X, and OpenAI and Grok Bot engineers step in to help.',
+    date: '2026-12-08',
+    dateLabel: '8 Dec',
+    id: 'xqc-vibe-coding',
+    sources: [
+      {
+        kind: 'news',
+        label: 'Gizmodo: xQc is rage-prompting a video game',
+        url: 'https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426',
+      },
+      {
+        kind: 'news',
+        label: 'Dexerto: xQc builds a Roblox game with Claude',
+        url: 'https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/',
+      },
+      {
+        kind: 'x',
+        label: 'Lauren Tan: generational prompter',
+        url: 'https://x.com/poteto/status/2131297203998036158',
+      },
+      {
+        kind: 'x',
+        label: 'xQc: zero knowledge, zero lines of code',
+        url: 'https://x.com/xQc/status/2131734152277905910',
+      },
+    ],
+    status: 'reported',
+    subLabel: 'Culture',
+    title: 'xQc turns prompting into a show',
+    track: 'work',
+  },
+  {
     body: 'GPT-6.3 Astra shipped 24 days after GPT-6.2: the first Astra to take sound and video directly, a 24-hour Persistent mode and 3x usage limits, at the same API price.',
     date: '2026-12-11',
     dateLabel: '11 Dec',
@@ -635,7 +667,7 @@ export const REWIND_EVENTS: TimelineEvent<RewindTrack>[] = [
 ];
 
 export const REWIND_TIMELINE: TimelineDoc<RewindTrack> = {
-  compiledLabel: 'Compiled 14 Dec 2026',
+  compiledLabel: 'Compiled 15 Dec 2026',
   events: REWIND_EVENTS,
   heading: '2026 rewind: the year AI changed how we build',
   intro:
@@ -832,5 +864,26 @@ export const REWIND_TWEET_DECK: TweetDeckEntry[] = [
     note: '11 Dec, GPT-6.3 Astra, 24 days after GPT-6.2. Our read: vendor claims on speed and benchmarks are not independently checked yet.',
     topicTitle: 'Dec · GPT-6.3 Astra',
     url: 'https://x.com/OpenAI/status/2131466959531442389',
+  },
+  {
+    handle: 'poteto',
+    id: '2131297203998036158',
+    note: '11 Dec, a Grok Bot engineer shares xQc directing his agents out loud. About 11 million views by 15 Dec. Our read: prompting became entertainment.',
+    topicTitle: 'Dec · xQc, generational prompter',
+    url: 'https://x.com/poteto/status/2131297203998036158',
+  },
+  {
+    handle: 'xQc',
+    id: '2131734152277905910',
+    note: '12 Dec, xQc says he will make a traditional game with zero knowledge and zero lines of code.',
+    topicTitle: 'Dec · xQc, rage-prompting',
+    url: 'https://x.com/xQc/status/2131734152277905910',
+  },
+  {
+    handle: 'thsottiaux',
+    id: '2132327938427425201',
+    note: '14 Dec, the OpenAI Codex lead gives xQc a prompt that allows 128 subagents. Our read: copy the idea, not the token bill.',
+    topicTitle: 'Dec · xQc gets 128 agents',
+    url: 'https://x.com/thsottiaux/status/2132327938427425201',
   },
 ];

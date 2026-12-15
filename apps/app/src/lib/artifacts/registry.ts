@@ -75,18 +75,18 @@ export const ARTIFACTS: ArtifactEntry[] = [
     slug: 'rewind-2026-timeline',
     streams: ['2026-12-15'],
     summary:
-      'The AI milestones of 2026 in date order: agents, the SpaceX, Cursor and Anthropic money, Black October and the encryption scare. Every entry shows its sources and how far they were checked.',
+      'The AI milestones of 2026 in date order: agents, the SpaceX, Cursor and Anthropic money, Black October, the encryption scare and xQc. Every entry shows its sources and how far they were checked.',
     title: '2026 Rewind Timeline',
-    updated: '2026-12-14',
+    updated: '2026-12-15',
   },
   {
     kind: 'tweets',
     slug: 'rewind-2026-tweets',
     streams: ['2026-12-15'],
     summary:
-      'The original posts behind the 2026 rewind, in date order: Cowork, the Codex app, Cursor 3, Glasswing, DeepSeek V4, the SpaceX IPO and Cursor deal, the sandbox escape, GPT-6 Astra, Scion, the Anthropic IPO and GPT-6.3 Astra.',
+      'The original posts behind the 2026 rewind, in date order: Cowork, the Codex app, Cursor 3, Glasswing, DeepSeek V4, the SpaceX IPO and Cursor deal, the sandbox escape, GPT-6 Astra, Scion, the Anthropic IPO, GPT-6.3 Astra and xQc.',
     title: '2026 Rewind Tweets',
-    updated: '2026-12-14',
+    updated: '2026-12-15',
   },
 ];
 
