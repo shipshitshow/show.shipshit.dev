@@ -35,6 +35,7 @@ import {
   rawDir,
   rawFileName,
   readIndex,
+  type TranscriptIndex,
   vttToClean,
   writeIndex,
 } from './lib/transcripts.ts';
@@ -301,6 +302,37 @@ function mergeItems(
 }
 
 /**
+ * Point items still marked missing at transcripts already saved in the repo,
+ * for example by `transcripts:import`, which does not touch the inventory.
+ * Returns how many items were linked.
+ */
+export function linkSavedTranscripts(
+  items: Pick<
+    InventoryItem,
+    'cleanTranscriptPath' | 'id' | 'rawTranscriptPath' | 'transcriptStatus'
+  >[],
+  index: TranscriptIndex,
+  exists: (file: string) => boolean = fs.existsSync,
+): number {
+  let linked = 0;
+  for (const item of items) {
+    const entry = index.videos[item.id];
+    if (item.transcriptStatus !== 'missing' || !entry) continue;
+    const clean = path.join(
+      CLEAN_DIR,
+      cleanFileName(entry.date, entry.type, item.id),
+    );
+    if (!exists(clean)) continue;
+    const raw = path.join(rawDir(entry.type), rawFileName(item.id, entry.lang));
+    item.cleanTranscriptPath = path.relative(REPO_ROOT, clean);
+    item.rawTranscriptPath = exists(raw) ? path.relative(REPO_ROOT, raw) : null;
+    item.transcriptStatus = 'clean';
+    linked += 1;
+  }
+  return linked;
+}
+
+/**
  * Download the video's original-language captions (the `<lang>-orig` track)
  * and save them id-keyed, like `transcripts:import`. The translated track is
  * never used as a fallback: it reads like a translation and has no speaker
@@ -445,6 +477,10 @@ async function main() {
       `  + ${item.publishedAt.slice(0, 10)} ${item.id} ${item.title}`,
     );
   }
+
+  console.log(
+    `Saved transcripts linked: ${linkSavedTranscripts(merged, readIndex())}`,
+  );
 
   if (DO_TRANSCRIPTS) {
     console.log('Backfilling transcripts via yt-dlp…');

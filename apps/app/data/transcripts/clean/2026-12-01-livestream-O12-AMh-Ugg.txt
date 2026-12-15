@@ -1,0 +1,1939 @@
+And welcome back everyone on the Ship
+Ship Show for a new special episode with
+Mitchell. Hi Mitchell.
+>> Hello hello and
+>> And George, what's up mate? Been a
+minute.
+>> Hello.
+[laughter]
+>> How are you doing man?
+>> Uh really good I'd say. Working back to
+the back on track lately.
+Uh
+I've been moving and I've been doing a
+lot of so back on track getting uh
+at pace at a good pace on AI. I try to
+to catch up with AI yeah.
+>> You needed to move to get more agents
+in.
+>> Yeah.
+[laughter]
+For real. No no actually yeah I mean I I
+I got the Mac Mini and so on and
+>> too?
+>> Nice.
+>> Yeah.
+That's a that's right now we all need a
+five room house because we need our own
+server room and everything for the Mac
+Minis.
+>> For real. [snorts]
+>> Yeah and I mean like yeah if you have
+Mac Minis you are deep into AI for sure
+like that's the only reason wait. Uh but
+yeah George like it's a pleasure to have
+you on the channel on this channel
+because a few months slash years ago it
+was on a crypto channel.
+>> Yeah.
+[laughter]
+And yeah now like let's talk about
+everything AI and yeah we wanted to have
+you on the channel because yeah you have
+built you are a businessman
+and you need to
+show us the way, bro, like
+everyone watching the show.
+>> Both both of you too, so maybe you need
+to show.
+[laughter]
+>> But yeah, like so yeah, can you not
+introduce yourself but like yeah, your
+your experience with businesses and
+where you're coming from and like what
+what happens for you in the last yeah,
+since ChatGPT launched basically like
+what did you go since then?
+>> When did ChatGPT launch to
+>> 4 years ago today, yeah.
+>> Or
+Okay,
+well so I'm kind of young so I didn't
+have like that much experience in terms
+of year but it's been intense.
+So I basically started with 15 years old
+doing e-commerce
+well trying to do e-commerce. I spent
+like 3 years doing [laughter]
+spending nothing because I didn't have
+money but learning marketing and so on
+and then I found a good niche which was
+slippers like house slippers and I was
+doing dropshipping with it.
+We started doing well. This was
+2019 I think.
+I it became a 100k revenue
+year business so it's not that bad for a
+16 17 years old guy
+and that basically taught me everything
+and
+one day I decided to go into crypto. I
+took the profit from that that business
+into crypto [laughter]
+yeah, and I lost everything
+with the play-to-earn thing, NFTs and so
+on. This was 2022 probably.
+Yeah,
+and
+that taught me something at least that
+there was money to be made on crypto.
+So I decided to try to recover that
+money while I was
+like well I kept the e-commerce of
+slippers. I tried to do something on
+crypto as well and I started offering
+development services for crypto projects
+even if I didn't know anything about
+development.
+So I found out how to do drop servicing,
+which is like drop shipping, but of
+services. So I basically got clients in
+China, US, whatever, and then I
+delegated that to any other freelance
+developers, and I basically handled the
+marketing and so on.
+It started doing well because it was the
+NFT boom, even I
+so I kind of managed to earn some money
+with it, and the most important thing is
+that I met my my
+the the co-founder I got later for this
+project Smithy.
+>> Oh, it's still live?
+>> Yeah.
+>> Yeah, yeah, yeah. No, yeah, it's it's
+live and it's generating good money. And
+even the market is dead, it's not that
+bad.
+So doing that I as a freelancer I met my
+co-founder, which is a c it's the CTO of
+this project or was the CTO of this
+project. And we started working on this.
+This basically started as a
+kind of
+>> You're still on it? Sorry.
+>> Oh yeah, let's go.
+[laughter]
+Nice.
+>> Yeah. [snorts]
+You are there, you are there. That's the
+the good times of
+>> Yeah.
+>> of crypto market, yeah.
+So yeah, I met my co-founder. We decided
+to move on and make something else not
+just
+offering this development service. And
+we tried to do a SaaS, like a software
+for service for crypto projects. It was
+a shitty thing that we didn't never like
+finish the product, but we found out
+that actually the same services we were
+offering like creating tokens, creating
+NFTs and so on,
+we were able to automate them in a SaaS
+as well. So we created Smithy Tools,
+which is that website you just showed
+there.
+It's basically a tools with to launch
+and manage tokens
+in crypto.
+Anyone can go there, create their own
+cryptocurrency. They keep in mind that
+by that time there wasn't there was not
+ChatGPT AI in code.
+So it was kind of hard to find someone
+and you needed to trust that person and
+so on. So we basically made it easy and
+in a few clicks you was able to create
+your own crypto
+and scam people basically which is the
+[laughter] the
+Yeah, yeah.
+>> Did you eventually go back to the Smithy
+tools and now upgrade them with AI?
+>> Yeah, we did. I mean
+basically what happened is on the peak
+of meme points we did a bunch of money.
+We grew a lot like we were like 30 32
+people in the team at some point
+because it was
+almost 100 k a month revenue business.
+So we are actually were able to scale.
+We tried to do more things, expand to
+more blockchains because in the
+beginning we were all in Solana and we
+basically did it but then the market
+crashed
+a bit later like meme coin wise not in
+the price of crypto and so on.
+So we started escalating the team
+until like in 2024 we were 32. By the
+end of 2025 for example we were five
+people working in Smithy. And now during
+all that time we have been escalating
+even more and now there's only one
+people managing Smithy
+full with AI
+and we are
+shipping more right now with one person
+and AI that 30 people at that time.
+>> Right. It's
+I really think that it's life
+is there is no no man's land between
+like solo builder slash founder slash
+app guys and
+corporates that is like 15,000 employees
+all around the world. Like the no man's
+land in business now it's like almost
+why? Because yeah, you can have a one
+man army or like two three man army and
+then you do like the job of like five 10
+people each right?
+>> But
+but I think that mostly mostly code wise
+because like the the thing is this guy
+can handle it because the basis of
+marketing, distribution and so on
+because in the end Smithy is SEO based
+and organic
+like full organic, no ads, no social
+media, not not anything else. So it's
+like we already have that base and we
+just need to build on top. So building
+on top with one person on AI is really
+easy because it's just launching more
+tools
+like growing as an horizontal solution
+so far and trying to get the lifetime
+value of the user higher
+which is not like you need like so much
+experience or knowledge about something
+else. You just need to spend time with
+AI doing
+So I think it's more difficult for a
+solopreneur to actually made a big
+business
+because you need to know about
+everything. Even AI does everything, can
+do marketing, can do
+the code itself and can do a lot of
+things.
+It's more difficult to differentiate
+yourself for you and or you rather have
+a good opportunity and you are able to
+to catch it or you know actually about
+distribution, you know about building a
+product and so on because
+anyone can like the entry barrier is so
+low that in the end
+>> Yeah.
+>> I mean you can do a you know a side
+hustle and make three 5k a month not too
+difficult because there is a huge gap
+between people knowing AI and people not
+knowing AI. But actually to scale a
+business and make for example a 20 30
+50k a month
+business
+I think you need something else. Maybe
+not people but at least experience on
+your own.
+>> I mean there is a lot of like solo like
+solo founders, solo devs that say yeah
+like I build like a half a billion
+by all by myself and then there is a
+army of contractors behind it right like
+>> Yeah or maybe they have a an actual
+distribution machine by their own like
+all these digital nomads and so on. They
+do well because they actually have
+followers. So they have distribution on
+their own. They don't need to actually
+make another marketing plan or whatever.
+>> Yeah.
+I
+>> mean like it's
+>> I don't know what do you think on that
+but yeah.
+>> No, it's true like it's still a gap like
+right now distribution matter haven't
+more because again like hey yeah you
+talk to Claude and then that's it you
+have a easy render in a couple of days
+right? So, it's yeah, you can easily
+build something that, and distribution
+is probably harder now because, but
+still, like the level of,
+um, the output that you get,
+it's still if you don't know what
+to do or if you know what you expecting,
+like the, or if you don't have good
+taste and stuff like that. Like,
+we have way more people who can start
+something,
+but one, they will not
+work on it after a week because they get
+bored or whatever, or even like, they
+will never
+go like,
+go anywhere else with them, with it,
+because they are still like not good
+enough. Like, you still have a PhD on,
+at the end of your keyboard, but yeah,
+if you don't steer it correctly, like,
+you will end up in the dead of, like, no
+man's land startup that goes nowhere
+too.
+>> I mean in some sort of ways like being a
+rich boy a few years ago trying to build
+that company like you could have all the
+money in the world but if you didn't
+know anything or you didn't spend money
+on on and actually be on top of the
+business even if you hire 50 people they
+will won't probably do well because you
+were to people in a bad way or they
+didn't know the direction.
+>> Exactly.
+>> I say that because I tried myself
+and [laughter]
+I I wasn't rich at all but I I mean I
+invested like 100 or 150k
+in trying to do another business kind of
+delegated and I didn't know anywhere at
+all
+because there wasn't a direction like
+>> Mhm.
+>> on top of this.
+>> how you learned right?
+>> Yeah. No for sure like
+in the end
+>> all three of us have spent a lot of
+money on things
+that we said we never do again but
+eventually we learned so much from it
+that we are where we are right now.
+That's how we came there.
+>> Yeah.
+>> And also like yeah, I'm I'm preaching
+like so many stuff on like even my
+friend who want to launch a business and
+yeah, I should do that, you should do
+that and then I do it myself and I don't
+follow my own advice. And then already
+telling me, bro, you should launch
+market blah blah blah and then say yeah,
+I know.
+[laughter]
+>> I knew that but but you need someone to
+tell you
+>> Yeah, exactly.
+>> Yes.
+>> Yeah.
+And would you
+do like drop shipping and even like
+Smithy
+with AI right now? Like would you
+relaunch like or like focus on like if
+you are like 18 right now, would you
+redo drop shipping with AI?
+>> I think I like I would try it because I
+would see someone in YouTube doing that
+and thinking they are making money
+and trying it like them and I would
+learn from it. That that's like the same
+I did like I I spent two years trying to
+do drop shipping, FBA, whatever
+with no results because I was seeing
+people in YouTube but at least I spent
+time doing it and learning how to manage
+to get the first sale and learn
+something from it. I learned how to spam
+on Facebook for example and get organic
+reach from Facebook when I didn't have
+money to pay ads.
+Like you find a way to hustle it so at
+least it's better to try than not
+trying.
+I think there's room to make money with
+drop shipping. In fact, I I have one
+business now I'm trying to run with AI
+automated plus drop shipping.
+But is a really small niche and is a
+small gap in the market. That's what I
+meant like if you find a small gap and
+you know how to manage everything around
+it, I think there's opportunity
+to make a business but it cannot be a
+huge business.
+I can show it to you.
+I mean all business I start and
+I think it's a proper way to to think of
+a feature or or a product to do is when
+you need something and you cannot find a
+proper solution to it and then you just
+go and build it. I think
+something that all entrepreneurs in the
+end live in some sort of way. Sometimes
+you do or sometimes you don't
+because you don't have time or you are
+lazy and doing that or whatever, but we
+see opportunities everywhere. So when I
+was moving I was looking for travertine
+tables
+because my girlfriend wanted one. I
+didn't find I mean I was finding but
+they were like so overpriced like
+literally a table
+of stone can cost you 10k
+>> Yeah.
+>> and I was like no chance this cost 10k.
+This is from China and they are buying
+it much like at a at another price. And
+I found out for example that you can buy
+the piece for 1k in China and get it
+delivered with the same quality that
+those guys were are selling like Italian
+travertine whatever.
+Um
+>> That's not
+That's not like that's a that's a scam.
+[laughter]
+>> No, I mean it's just shipping. I don't
+know if they have stock or not. Yeah,
+that's business. I mean yeah they are
+distributing they are putting the the
+brand on the packaging.
+[laughter]
+>> They changed the box of the stone.
+>> Exactly exactly. No, I mean
+>> think this is how it always works,
+right? You find something and that's
+business people. They see something and
+they think no way they are making
+so much money. Let's do it myself, do it
+better, scale it and before you know
+you're spending like 500 hours on
+setting up another business.
+>> Yeah. Exactly.
+For example I saw that as an opportunity
+to to actually catch up on AI and try
+everything I could do and if I actually
+could do something with AI and my
+conclusion was I spent today as I built
+a whole e-commerce. I built all the
+product images with with much more
+quality than other stores. I made 3Ds
+that that was kind of the idea that then
+led us to make easy render which is
+another product we we are trying to do.
+So yeah I mean in the end if you are
+moving and trying things
+you can find out things but for example
+in this site thing I I was doing
+a city is a really small niche.
+>> Yeah.
+>> Actually, AI alone doing the SEO, for
+example, the SEO and ranking, uh it got
+to work because just because there are
+three competitors in the world, so no
+chance that you cannot do anything. Uh
+but [clears throat] it's a really small
+gap and I'm pretty sure that there are a
+lot of more like this. Uh but you just
+need to find out and know how to execute
+it. I know that how the like how the
+website should look, how I should talk
+to clients and everything because I kind
+of kind of understand the target and you
+cannot pretend to make a simple drop
+shipping with no one in the middle um to
+sell 5K tables.
+>> Yeah.
+>> Uh I put I made everything with AI. I
+put a person that is attending the
+clients directly, and then there are
+leads eventually coming and they talk to
+someone, and they actually, you know,
+can trust to put their their their
+credit card in a place, um, knowing that
+they will receive, uh, eventually a
+piece after three months because it
+takes time because it's custom made and
+then it comes from China and so on, but
+yeah.
+I don't know when how we
+ended up in in this
+[laughter]
+You can You can You can do with AI,
+but you always need a person behind with
+a good as you mentioned, good taste.
+>> How far do you go like right now with
+automation?
+Like
+>> You know what? I don't like automation
+at all. I prefer a man with several
+sessions of AI and kind of leading them.
+Like not fully fully automated like with
+feedback loop between the agents and so
+on because I think they tend to be kind
+of average and I don't like that because
+I think that that will lead
+to nowhere.
+So I prefer, like, they do on their
+own all day, and at least one once a day
+you spend 5 10 minutes talking to them
+and reviewing what they did and saying,
+"Okay, now from now on don't do this
+like this and change this kind of things
+you are doing," and then kind of
+polishing the way they do.
+>> Yeah like uh and for you Mitchell like
+you had like some forgotten apps that
+went like fully built.
+So but like other yeah like
+>> I don't know.
+>> Yeah like so yeah we will tell the story
+after but like yeah like do you uh
+for the automation like you don't have
+any like big major automation but that
+experiment right like you still monitor
+and control like the majority of your
+your output too right?
+Mitchell.
+>> Oh there was a question for me.
+>> Yeah.
+>> Yeah yeah yeah well
+I do have some monitoring in it but once
+it's going good
+I'm not touching it I'm just letting it
+go and
+I have a setup that I get a report every
+week on all the crashes and everything
+but as long as that's okay I just let it
+go.
+>> I mean, yeah, like I... I think it's
+true for coding in a way of, like, also
+like we can fix fast too. Like if there
+is a bug or if there is, like, a
+features that it's a bit we can
+fix it faster. And like, for example, on
+cloud now you can,
+like I... I use the matter pocket skill
+where, like, you ask a feature and you
+can ask a prototype
+in HTML first, so I know exactly the
+output, how it will look like, and it
+will use the component of the app before
+and it asked for confirmation to build
+it that way. So then, like,
+on yeah, one project that I'm working
+out, like, uh, with microphone, like we
+I just like told him yesterday about
+that. And when I told him,
+now I'm more confident that if we add a
+feature, it will not break the the rest
+of the app, and yeah, we'll feel like
+the same way. And honestly, that's when
+you reach that and you have those
+verification loop and stuff and, like,
+test;
+that's that's powerful aspect. But yeah,
+like,
+on the contrary, like, for example, for
+content
+creation,
+even for text and, like, to to generate
+a tweet, an article, and blah blah blah,
+like,
+and even, like, a video, it's even
+worse, like: you have to check
+everything, like, to not have, like, AI
+slop
+So
+>> I don't think that actually AI alone can
+do the distribution by itself. Like
+>> Yeah, distribution is different.
+>> Yeah.
+>> How how are you doing with those
+automated agents like they are getting
+anywhere or they are just building the
+product or
+>> Yeah, for me it is just AI coding and
+doing testing. That's it. And for the
+rest I have skills, but I don't automate
+it fully because you cannot get the loop
+complete and keep optimizing.
+>> Yeah.
+>> Yeah,
+>> I I'm trying to implement something on
+distribution like which is fully
+automated,
+but you have a clear input.
+Like it's not like to get much more
+distribution, but it's just to keep the
+socials going. For example in a Smithy
+something team made did is
+as we are having people launching tokens
+and getting profits from launching that
+token, we are measuring when they
+launch, when they exit the token, how
+much profit they make and then we
+transform that into a post.
+So, in then, what we are showing is the
+output of using our tools, and that's
+kind of a good way to feed the social
+media without needing to be on top
+because you have a clear input, you have
+someone launching, you have the token
+itself, you have the profit, and you can
+share it.
+>> But that's static data. So that's that's
+quite good to automate, but if you want
+to do a keyword research for getting new
+customers in and keep optimizing that
+one, that can be a bit more tricky.
+>> Exactly.
+>> But
+you have that for content creation in
+sense of like you get all of the trends
+on all of the platform like all the
+TikTok like outliers like for example
+you have
+a creators with like 1,000 followers and
+he's making like average 500 views and
+one video will do like 10k impression,
+like views. Then you can see, catch this
+one in the trends, re- remix it with
+your own brand,
+share it and then hopefully it will
+become your own outliers on that trend
+and like do that video adapted to your
+content.
+>> Yeah, but that's to promote your account
+and not your product.
+>> Uh yeah, but no, but like the content
+can be also like inside this video or
+the like image carousel or whatever.
+Like you but like like George said like
+the problem with that is you average in
+down
+all of the output of your account. So
+yeah, at scale it could work but yeah,
+like if you want to go from 10k view to
+five five million, I don't know exactly
+yet.
+Not not yet yet.
+>> I don't think you can do it. Like
+if, if that was for text, for example, I
+can trust that AI can do well. But if
+they need to get an idea from the video
+and generate all the whole, the whole
+video from scratch and actually don't
+have books and make it look well and
+have a proper hook and so on
+I mean, they can do, but I think that's
+difficult to actually, like, I doubt
+that actually that will scale enough
+into being,
+as Mitchell said, a lead machine so far.
+>> Yeah.
+>> You know?
+But yeah, I think maybe if the I saw a
+lot of people sharing these gym apps or
+nutrition apps which is kind of easy to
+make the content because it's a clear
+pain point and a clear way like to solve
+it.
+Maybe but it's kind of spammy. I don't
+know if they are like
+making money in the end because it's a
+free app
+with the premium and then they have a
+proper upsell or whatever and they can
+do but
+I don't think there's much people
+actually being able to handle it.
+What I think
+where I see a good opportunity now is as
+I said if you have a base like a
+previous base of distribution already
+built on like what a lot of
+people is doing now, buying a software,
+an existing software, an existing
+product and then just automate it with
+AI. I think that's a proper way because
+you already have a base of branding, a
+base of distribution,
+uh base of SEO, a base on social media,
+and from there you can actually
+grow. But I I think it's more difficult
+with AI to go from zero to one but from
+one to 10
+in some sort of way
+automated, I mean.
+>> Yeah.
+Are you able like to transfer your
+audience that you had for your crypto
+channel and like crypto accounts to what
+you are doing in real estate now?
+>> I never tried.
+>> in your houses to crypto growth.
+[laughter]
+>> I didn't try at all.
+I tried once to include in some sort of
+way something like that, but don't
+really
+cuz my audience was
+SEO based. I mean even if I was doing
+content on on the YouTube channel,
+I was getting views because people were
+looking for tutorials or something in
+YouTube and they found out my YouTube
+channel. It's not like I was doing
+trending videos or something. Like
+video with
+10k views could start with 200 views in
+the first day and then grow little by
+little with 10 views every day and they
+end up with a good rate of views.
+>> And
+>> Yeah.
+And so are you
+>> For example, I think that there's an
+opportunity in there because there's not
+too much people taking care, for
+example, of SEO on YouTube, SEO on
+TikTok, which is which are proper
+channels
+to handle because everyone can say,
+Claude" made, make SEO or SEO for me in
+the website," but they forget that they
+can do the same on TikTok or Pinterest
+or whatever. There are a lot of people
+in Pinterest looking for furniture, for
+example.
+>> Yeah.
+>> Why don't you try to rank on on
+Pinterest with your
+again travertine table or your
+sculpture or whatever you are doing?
+>> Yeah. And like where do you see those
+modes like Like is that distribution
+like the biggest things that
+we can build and protect that will
+compound for everything that we build
+next?
+>> I think right now first comes network
+of someone because, if you have a
+network, you have potential clients you
+can sell to and they can be high ticket,
+then distribution, and then the product
+itself,
+at least for software I'd say. But for
+example, one decision I made
+once I saw like everything happening
+with AI was going full with a
+refurbished business. I started, I was
+doing refurbishes for myself and for
+real estate I was buying.
+So, I was doing flips like buying,
+refurbishing, and selling. So, I had a
+team of two people doing that for me
+on loop, like
+one after another. But seeing where the
+world could go with AI and so on, I
+don't see bots, like robots, in five
+years making refurbishes, to be honest.
+It's not worth the money.
+So, I kind of
+made a choice and said, "Okay, let's
+spread the risk around here. Let's stop
+a bit on crypto, let's stop a bit on
+software, and even if it's what I like
+the most and, let's try to catch up and
+with competitors and build something in
+real estate,
+like in services offering refurbishes to
+clients."
+And actually, I found out that
+if you get to apply AI properly to all
+of these nooks
+in internet things,
+you can make a lot. Like for example in
+that part I automated all the management
+on the business. I got responsible for
+the refurbishes themselves and then the
+employees on the refurbishes. So they
+they go kind of alone. I've been just
+polishing
+in and out my open claw in the beginning
+and now I'm doing with with
+and it's doing the budgets I'm getting
+to automate the conversations with
+clients.
+Like
+How do you say that? Like the settlement
+of the transactions with the different
+cards of the employees, the different
+refabrications, the
+the contracts, everything.
+So in that way you have a mode which is
+managing people that knows how to make a
+refabric and another mode versus your
+competitors that know how to do that on
+not having five people in management to
+make five refabrications at time.
+You can do that with one person and AI
+and it's 10 X
+more effective.
+>> That's the Elon Musk strategy when you
+verticalized everything
+that you are doing. Yeah, like you're
+doing you're going to space with the
+electricity and the robots. Yeah.
+Same thing man, same vision.
+>> Yeah, same thing but
+in a tiny small way.
+>> scale.
+>> Yeah, yeah, yeah.
+>> Yeah, okay. So yeah, can you explain
+like how do you would you
+if it's not part of your mode and secret
+sauce obviously, but like how do you
+implement AI in real estate? Because
+yeah, like you said like
+yeah, like legacy industry slash
+yeah, it's as old as humanity, right? So
+where what did you see that like become
+okay yeah, now we can go from paper and
+spreadsheets to AI Grok bot stuff.
+>> Yeah, so first of all
+I think that it's a like
+it's a good way to start a business
+because
+you are you are not competing with the
+world.
+You are not competing with Mitchell with
+his 10 agents or with
+with Vincent with five co-founders doing
+10 businesses and a YouTube channel.
+You're competing with Manolo in this
+case in Spain
+or Paco
+which which are two 50 years old guys
+that have been doing refabrications
+since they are 20 and they have a team
+of 10 people doing the same. And
+in a world where where real estate keeps
+up, the need keeps going up because
+there is more population
+in a and in a
+in this case in in Spain in a place
+where the demand it's much higher than
+the offer.
+So it's a kind of simple market. Even
+it's even if it's cold, there's there's
+always a space for more people.
+So that's the first step, no? You having
+you you having a good market. Then
+you have two problems, which is first
+finding people and managing them to
+handle that. You can do it yourself or
+you can find someone to to do it. In
+this case I was lucky I have a person in
+my family that
+did know and did have experience on the
+services. So I kind of
+I was able to delegate that part. But if
+not you can get some expertise
+really quick because you have
+you you have tools to do it. You can you
+have AI, you have money if you have it
+to start. So in this case it was kind of
+easy for me to start because I I just
+need to hire people and get them to
+teach me or delegate to them.
+And the thing is that
+when you spend time, in this case
+getting a house, refurbishing a house
+for yourself maybe, you see how slow all
+processes are because you are talking to
+one person, that other person needs to
+talk to other person to generate the
+invoice, then you need to pay, then they
+need to confirm that their payment
+arrived, then they need to start
+building whatever they are doing. And
+it's a so slow process. So what I did is
+spending some time thinking and
+detecting all the small steps that you
+need and that these other Manolos and
+Pacos have, these other guys 50 years
+old have,
+thinking on them as different roles that
+a single AI could do.
+So I just
+put all the pieces together and
+got to give really really concrete task
+to handle. I think that's
+you know how that works. AI can handle a
+certain task really well if they don't
+move from that task. So
+just having a single AI to make budgets
+budgets, another single AI to make the
+the invoices, another single AI to
+make the settlement between the banks,
+the invoices and so on.
+So actually even the
+the economic side of it was is covered
+and is up to date and I know every
+margin on
+on every work we do. I know all the cost
+on everything we do. So it's kind of you
+know
+you have data to work with.
+So that's on the part of the daily
+management. I've put open clock
+connected to Telegram so the actual guys
+with no AI knowledge can talk to a
+person
+a person with which is AI behind that
+it's helping them to make the daily
+management of ordering things to
+different stores like materials and so
+on
+like asking about anything they need to
+know, whatever. I have all the
+information and then Mac Mini. They can
+talk to the agent and get to know
+whatever they need to know about the
+client, about the address, about the
+schedule to start the refurbish,
+everything. [snorts]
+So that's in the management part and
+then on the distribution part it's just
+someone with experience in marketing. In
+this case it was me
+with
+few plot sessions, preparing the website
+in a proper way, preparing the ads in a
+proper way and preparing the SEO in a
+proper way. And then just it's a
+snowball that it's growing over time
+because as it is a small niche
+we did better than the competitors in
+distribution wise and in management wise
+and then it's just about letting it
+grow. We I've been doing this for
+six months now and we went from two
+people to eight people in the
+refurbishes and from one client at a
+time to three, four clients at a time.
+So now it's like a
+>> And it's high ticket.
+>> Yeah, it's high
+>> tickets. It's one of the service like a
+whole internal refurbish of flats. So
+it's like the ticket per client is like
+50 K so far medium. There are some some
+of them were 30 and some of them were 60
+or 70.
+And
+we are having a 40% margin on them.
+>> Okay.
+>> In a in a actual market where usually in
+this kind of services you have a 10 to
+20 %. So we are doubling
+the
+the margin just because we have a proper
+management.
+Plus we are selling high ticket because
+everything around it is kind of a proper
+service.
+It's not a random guy doing the service
+itself.
+>> You could probably raise some money with
+that.
+>> You think so?
+>> I mean if you multiply I mean the math
+is mathing bro. Like if you multiply the
+margin and then you put some I mean yeah
+it's software ish.
+>> I mean the problem here is that you need
+people to scale and finding proper
+people to scale it's difficult. Actually
+I can scale with my own cash like the
+cash that the company is generating. So
+you don't need more.
+Rather than raising from someone else
+I'd go to the bank and say okay these
+are the this is the these are the maths
+the maths are
+lend me money you know.
+[snorts]
+>> Yeah okay so you would rather get that
+than raising like 100 million and
+becoming the Uber of refurbishing with
+AI.
+>> I don't think that you can scale that
+faster.
+>> Yeah.
+>> Yeah I don't know.
+>> Okay.
+That could be interesting. Yeah like
+yeah maybe the roadblock like the paint
+like the
+blocker is the human capacity yeah.
+>> Yeah.
+>> No and you need time to get the people
+in and get the people to actually work
+well together and see if they are useful
+or not for the company. So it's a
+process. I can
+I I don't think that you can grow that
+fast in
+business that needs so much humans.
+>> Yeah.
+>> And with not that
+like
+always refer, like if always refurbishes
+get delayed in time when they are being
+done is because
+there are a lot of situations that get
+to appear that you cannot expect. It's
+not the same work as a someone in an
+office or someone doing other kind of
+jobs.
+So it's not that predictable.
+And maybe you are working in a refurbish
+with three people and then one day you
+need two people from another place
+because there is a problem in there and
+you need to catch up fast with that
+problem.
+So yeah.
+>> That makes sense.
+>> I know. It's
+maybe more complex
+managing people in the refurbish or
+maybe in physic in a physical world that
+in a computer.
+>> Yeah. But I I think you are you are more
+like AI proof to the next February six.
+>> Yeah, exactly. Exactly. February six
+won't be able to make refurbish yet.
+[snorts] So that's a good point.
+[laughter]
+>> Uh Michelle, do you have a question?
+>> No, no, no. I have no question, but as I
+see it, the the the
+[snorts] the repetitive tasks in the
+company
+those are the ones that you are
+replacing first and that you can speed
+up so that you don't have people waiting
+on each other.
+>> Exactly. I don't need like like for a
+company my size doing the refurbish,
+usually there are at least two to three
+people just in the management side. I
+have no one.
+All right now one part time
+[clears throat]
+just to help and verify that everything
+is going well, but
+>> Yeah.
+>> And management you can replace because
+it's it's giving orders and checking if
+they are done. To to
+tell it really blunt.
+>> Yeah, yeah, yeah, yeah, yeah. Exactly,
+exactly, exactly.
+>> And I mean like yeah, with like those
+upcoming like maybe like world view
+model or something like that you can
+have like a camera or even like a
+contractor who can check
+and do the play this middleman stuff and
+doing the inspection
+something like that. Yeah, that could be
+could be interesting for sure. And uh
+yeah. Like but yeah, basically like AI
+attack, like middle management like
+hard, hard.
+>> Yeah.
+>> Like oh I have n plus one, n plus two, n
+plus three. No, not anymore. No anymore.
+Bye bye. Yeah, it's it's pretty crazy.
+Um and yeah, like uh did we finish your
+story Mitchell with like the automation?
+I don't I don't
+>> No, we didn't start.
+>> Oh
+[laughter]
+Yeah, okay. So Claude cut that part to
+the part when we are talking about
+automation.
+>> Yes. [laughter]
+>> Uh yeah, so yeah Mitchell you had like
+this Mac Mini story that you told me the
+um yeah this week where uh basically you
+do every you forgot about the project
+and it's a billion dollar company now.
+>> Yeah, but it is just a
+>> How it works I I want two Mac Minis now
+doing that. [laughter]
+>> Well it's a different a different uh um
+way of working because I'm just coding.
+>> Yeah.
+>> Okay.
+>> But what I want to do is to have a fully
+automated suite just like um giving the
+assignment, creating the code, testing
+the code and deploying the code.
+And the first part is just me.
+I am doing the interviews with the
+customers. I am uh writing everything
+down and I'm talking to Claude, Codex or
+whatever to uh
+create
+a task on how to do it, an explanation.
+And then I have my first Mac Mini and
+that's a coder. So I have on a Mac Mini
+a setup where it
+pulls the GitHub issues,
+looks in GitHub in the issues what it
+needs to code. It builds everything, it
+tests it, it does five rounds of
+feedback with another AI agent. So I
+have uh Claude, Codex and Grok in it and
+they just
+make sure that it always uses two
+different ones. And once it satisfies
+both of them agree on the part that has
+been built, then we push it to GitHub.
+So that's the first Mac Mini.
+And then have my second Mac Mini,
+and I forgot about that one.
+[laughter] And that's my testing suite.
+So what I say is when it's done, it
+should pull
+the code that has been created,
+launch a setup for for for for an
+initial
+app that has been coded, and just test
+the entire street.
+And that's my first prompt for the Mac
+Mini on how to start. And I did it like
+six months ago. I want you to write
+tests. I want you to do it. I want you
+to do database migrations, everything on
+the Mac Mini.
+And what I want to do is log everything.
+Every error, everything you do is log it
+and save the log for five days. And then
+I have Cloud constantly running in
+terminal and saying every night you you
+read the logs, you create issues for all
+the
+problems that we have.
+And if we don't have any issues, I want
+you to find one thing in the logs that
+you can improve.
+And
+I get a report weekly on my testing
+suite on what it did, how it's going,
+what the test did. So I see that it's
+going okay.
+But I didn't think of it anymore. It was
+just up and running. It was working. I
+didn't need to do it because
+every once in a while I take the code
+and I test it myself and I see that
+everything is done properly.
+And now I thought I didn't think of my
+Mac Mini anymore. So I took it offline
+and like every big project I had crashed
+on the testing.
+And I looked back and it has been
+updating and optimizing for six months.
+And what was first like just two or
+three steps,
+I've been checking it this week because
+I told Vince that oh, I forgot about it.
+I think I have 50 steps of checks in it.
+So
+when when one of my bigger projects,
+when we
+push the code to a branch in GitHub, it
+pulls it and it does a testing street
+for two and a half hours, tests
+everything, finds every issue,
+creates new issues in GitHub, so the
+coding street fixes everything. It waits
+for the merge into the branch, it checks
+everything again, and it keeps on doing
+it until the code is perfect.
+And the the cool thing is
+honestly by saying to Cloud every night
+check the logs and at least create one
+and a maximum of three issues to solve
+or to improve, that fixed the entire
+street in six months.
+>> Like Mitchell created like a recursive
+cell
+intelligence.
+>> Yeah, well I I forgot about it and it
+was still doing it because it's working
+in the background. You get a report, oh
+we did this this and this and eventually
+you read it fast and you say okay that's
+perfect. I see no issues, it's going
+great, keep on going.
+And then you forget about the processes
+that everything is doing and when you
+look back
+it's so big.
+[clears throat]
+>> Yeah.
+>> It it was using a lot of gigabytes of
+data [laughter] on a Mac Mini.
+>> But you never run out of token, so
+that's good like
+>> No, and even my GitHub actions it was
+costing me too much money, so I told it
+it cannot cost anything at the moment.
+So it created Docker containers and did
+all the pulling and and testing itself.
+So I'm not using GitHub actions anymore.
+I'm not spending money. Everything is
+locally done on the Mac Mini.
+>> Like GitHub GitHub action are like the
+bottleneck of software engineering right
+now. It's crazy.
+>> when I
+when I was seeing my invoices
+>> Yeah.
+>> I was like there's no way that I'm
+paying this. And it took me only 20
+minutes and two prompts to fully replace
+the GitHub actions.
+>> Yeah, that's crazy.
+You know like there's like some
+companies like that's their like a
+blacksmith, that's their that their
+value proposition like we have we have
+better cash and images than GitHub
+actions. So
+So yeah, you you had a autonomous
+company like at least the QA of it,
+fully automated and you replace like
+blacksmith with it like a multiple
+million
+company that probably raised money like
+crazy amount
+and you do that on on [snorts] two Mac
+Minis.
+>> You can create a competitor and put the
+and put all the clients on your Mac Mini
+literally.
+>> Yeah, that's going to be a problem,
+right? Because [laughter]
+>> Maybe that's too much, yeah.
+>> Yeah, it's it's working like at the
+personal level, but yeah, as soon as
+like it's not scalable because you just
+have one pipe.
+>> Yeah. The only difference is working
+with the Mac Minis takes
+more time than doing it yourself in the
+terminal with Claude.
+>> Yeah.
+>> Oh, yeah, that's for sure.
+>> Yeah.
+>> Uh one question because you mentioned
+that you have fully automate the coding
+thing and uh you are selling code to
+clients then, right?
+>> Yes.
+>> Okay.
+>> And eventually at the end right now,
+everything that goes to a production for
+the customer I still check myself.
+>> Yeah.
+And you're still responsible for the
+output too, so
+>> and that's that's the only reason you're
+responsible, but
+before, yeah, you know, building it
+yourself, testing it yourself, it takes
+so much more time and now getting the
+reports, this has been built, this has
+been tested.
+>> Yeah.
+I can do so much more code and even I
+just push all the projects in, create
+all the GitHub issues
+and I have a weekend and on Monday
+morning I start testing and by Monday
+evening everything is live.
+>> Yeah.
+>> Yeah, like
+>> And and you how you use AI to actually
+get those clients?
+>> Yeah, well,
+that's the only thing, I don't have a
+distribution channel at all, so when you
+are optimizing distribution to the
+perfect limit,
+[laughter] I am only getting customers
+by other customers referring them to the
+to me.
+>> That's so cool.
+>> it's you have a base of of clients and
+then you build on top of it, so yeah.
+>> Yeah, yeah, and I've been doing that for
+20 years now, so that's the only way I
+get new customers in. I have never done
+any marketing at all.
+>> You you crack distribution by not doing
+it.
+>> Yeah, yeah, yeah.
+>> What?
+Maybe I did, but still
+I'm not growing as hard as other people
+do.
+>> Yeah, yeah, but I mean you can't even
+like deal that amount of like inbound
+customers anyway. Or maybe you can now
+like with some more AI.
+>> You know what it is? Once you're an
+entrepreneur and you have to, then you
+will make it work.
+>> Yeah, I don't know exactly.
+>> So if you get 50 customers in,
+>> Yeah.
+>> of course 50 is way too much at once,
+but you will get a team and you will
+make it work. And right now it's going
+slowly, so I can manage that myself. I
+don't need other people to do managing.
+>> Yeah. And then it's a laugh that you
+choose too. Like you don't have like a
+team of like 20 people to manage and
+it's way simpler like because you don't
+need to have riots in the office because
+they need Christmas break.
+>> Yeah.
+>> Like Claude doesn't need that.
+>> But scaling up
+>> Yeah.
+>> increases my customer service
+because I get more questions in, so
+that's why I use Grokbot to make a first
+analysis of every incoming ticket
+and then making the decision on the
+urgency and if I need to respond myself,
+how fast. And it also puts a solution in
+so I can read the question solution and
+answer.
+>> Yeah, was there any reason why you don't
+want to scale that?
+>> Well, I probably can. I just didn't do
+it. [laughter]
+>> Okay.
+I feel you. It's I mean it's some sort
+of laziness. You are comfortable in a
+position and it it's it's yeah.
+I mean that
+yeah, I think that happens to everyone.
+You tend up to try to make other
+business in the center rather than
+scaling the one you are okay with.
+So yeah.
+>> I mean yeah, like you can have like a
+cash cow machine and then you can have
+like the big shot, like the moon shot
+and like stuff like that. That's
+yeah, that's it's depend on what you
+want to end up with. Like, it's
+something you can you can be a Silicon
+Valley investor and, like, you can
+raise, like, 200 million on AI wrapper,
+or you can just build your own stuff in
+your, like, little corner and still
+making, like, 15...
+uh, 50 grand a month, and you'll have
+wireless in the investor board meeting
+but
+still have a happy life.
+>> Well I used to have a team of four
+full-time devs doing all the work for
+all the customers and right now I'm
+doing it myself with two Mac minis.
+>> Yeah.
+>> And they
+Yeah you see all the people screaming on
+X all people saying buying Mac minis for
+AI they lost all their money because it
+was not worth it well
+it's saving me
+all the wages for full four full-time
+developers every year.
+>> That's a lot yeah and you didn't have
+any loss of
+quality or whatever.
+>> It improved my quality was way better
+and those were senior developers but
+still.
+>> I mean senior developers build like bank
+system that got cracked by February five
+like six months ago right so
+>> Yeah.
+>> like
+>> And
+uh one thing I've been like I've been
+I've seen many people mentioning is that
+uh as it gets more easy to make the
+development for clients clients will
+start to asking for a lower ticket.
+Did you see any clients saying okay you
+are doing this with AI now I want to pay
+you less or I want you to deliver more
+than you were delivering to me when you
+had those four people.
+>> Yeah it's it's not only
+getting a lower ticket but it's also
+getting things done faster and when you
+do it faster you have to invoice less
+because you can't say I spent 80 hours.
+Um
+so what I did I
+increased my hourly rate a little bit
+more
+>> Okay.
+>> um and I said my AI costs are in it and
+an additional fee because I am working
+less hours on every update I want to
+stay competitive because otherwise
+competitors will take my job and do it
+for half the cost and still make a lot
+of profits.
+Um
+but I am also switching to doing more
+and more maintenance contracts, making
+sure everything is secure and keeping
+everything up and running. So not just
+doing hourly rates anymore.
+>> Mm.
+>> Just contracts for for making sure that
+everything keeps working. And that's
+where most of the money is.
+>> Yeah, like it's retainers, right? Like
+yeah.
+And yeah. I mean
+>> And all the projects are getting more
+and more complicated because, before,
+when somebody would ask for something
+complicated,
+I would say, "Well, yeah, that's at
+least three months of work to get it
+researched, built it, tested, and then
+,debug" and debugging is like 50% of the
+time making sure that everything goes
+perfectly.
+And I think we can do it now within a
+week.
+>> Yeah.
+>> Okay.
+>> Yeah, like that's basically where we are
+with Easy Render, right? Like George.
+And I think we should do a demonstration
+too because uh
+>> Yeah.
+>> You have your own project.
+>> Yes.
+>> Well,
+show us.
+[clears throat]
+>> One one more question before, are your
+clients implementing AI? Like they want
+you to help you like they want you to
+help implementing AI in their companies
+and they don't care about AI at all.
+>> No, they do care and all the clients I
+have are like small businesses, so at
+least five to 10 people working at it
+going up to 100.
+And
+and most of them want AI implemented,
+but because they are bigger businesses,
+they don't have
+enough with a standard ChatGPT chat. So
+they need
+a a sophisticated custom built
+application with API calls to an AI or
+whatever, have a database behind it, a
+vector database. So we are doing the
+more complicated setups and then
+training the people how to put in the
+information because everybody says you
+have to train it, but you need to do it
+in a certain way.
+You can't just say, hey, this is wrong,
+do it better. That's not Yeah, that's
+not training, but most of the people
+don't even know.
+So
+um
+I'm helping them implement AI onto a
+certain level
+and then we add a layer on top of all
+the custom work that we do to make it
+easier for them.
+>> Okay. And then you have a retainer to
+maintain the yeah the AI as well.
+>> Exactly.
+>> Yeah. Yeah, makes sense. GG.
+>> But
+[laughter] there is a world where, like
+for example, using AI and get like
+better productivity
+is easier when you are a bio self, like
+a small like three guys in the room.
+Then your productivity goes to like the
+roof because like yeah you can prompt
+five session and like have five
+different pull requests at the end of
+the day,
+um, or like yeah 50 But uh,
+when you have like 100 employees and
+everyone need to share the skills, or
+can you have a
+oath on the like Salesforce, and you
+have a connector, Chat GPT connector,
+that go to Salesforce and that
+manage all of the granularity of access
+and stuff like that
+with an agent that will oh yeah, don't
+don't go there. But oh yeah, my bad, I I
+touched finance. Sorry
+basic. By by the way, you should ask for
+a raise because you not get paid enough.
+[laughter]
+Like
+implementing AI at scale in a big
+company it's like
+I will not
+want to do that like that's probably
+hard as
+>> Yeah.
+>> Because yeah because again like the
+output you will get from sorry but like
+from Karen and like yourself will be
+completely different and Karen will say
+oh yeah no AI doesn't work but you have
+multiplied your output in your company
+by 50.
+>> Yeah.
+But something I've I've seen with my own
+employees is that maybe I am 10x with AI
+but some people are not 10x they are 1x
+or 0.5 x because they
+take just the AI output and don't review
+it a lot they get lazier
+uh so for example an example I had a guy
+doing like maintaining the blog of a
+and it was like before he did it by hand
+and he did take care of the output
+because in the end it was his content.
+But once
+he got he tried to do more things
+in some things maybe he was not good
+enough. He didn't take care at all about
+the output on the blog and it was
+AI and it's like okay, you have only one
+job which is maintaining the
+blog. I pay you for that. Don't try to
+make me the email marketing if you are
+not even taking care of your main thing.
+And it was like I prefer to make an
+agent and say agent do this every day
+and
+then make paying you to say that to the
+same AI, you know? I'm not paying you
+for that. So it's like
+>> Yeah.
+>> some people just get lazier or they lose
+the like the direction.
+>> Lose productivity because of an AI
+prompt.
+>> Yeah.
+>> Sad.
+>> Well, they produce more but with less
+quality. So in the end it's it's not
+worth
+it's worth yeah.
+>> Well, I mean yeah like post ChatGPT and
+I would like a post 26 and then coming
+in 27 yeah it's not good to be a a
+blogger to maintain like SEO article for
+sure it like
+>> I think it's
+I don't think so. I mean if you are a
+good one
+it makes much more sense actually.
+>> Yeah, but like no no no yeah like no but
+I mean you can be replaced more easily
+by Grokbot with a couple of skills that
+can target SEO articles too. Like don't
+you think you can
+automate SEO article for a blog post now
+for what you what you
+>> can but you won't get good output output
+because everyone is doing the same.
+>> Oh okay so you
+Yeah, you still think that
+a human with like a Grokbot like Claude
+or a Neon can
+can can't automate
+all of these SEO generation.
+>> I tried.
+>> I tried, right?
+>> Yeah, okay.
+>> Yeah, I I tried and it didn't work to be
+honest.
+>> I too.
+>> Okay, so SEO is not solved, kid. You
+have some hope.
+[laughter]
+>> Well, you can improve your output.
+>> Yeah.
+>> you can produce more and that's it.
+>> Yeah.
+>> It's it's at 50% and you can make
+additional checks, skills and whatever
+to get it to 60 70% and then you need to
+add your own touch.
+>> Yeah, I think that before you needed a
+SEO manager a SEO manager and then five
+copywriters or three. Like for example,
+I had one SEO manager and three
+copywriters and now you just need one
+SEO manager.
+>> Yeah, okay.
+>> then you have the copywriters
+delegated, you know?
+>> Excellent.
+>> So yeah.
+>> Excellent, excellent, excellent. Uh
+okay, is that show time for Easy Render?
+>> Yes.
+>> Yep.
+>> I have five minutes, so we want to rush.
+>> Yeah, let's go and I need to have a
+delivery that's uh it's one stop away,
+so let's be effective.
+Uh tack, I'm going to give you that.
+Tack, uh
+>> Clear off your screens.
+>> Yes.
+>> Uh
+where is it? Tack. Can you share your
+screen?
+>> Yep.
+Let's go. So um basically one thing
+after
+you see the screen.
+So uh this is the dropshipping thing I
+mentioned of Travertine and uh one thing
+I did was including this
+AI
+like renders 3D renders so you could
+actually um see it on your space. I
+cannot because it's I'm on the computer,
+but if you
+get the QR code here with the phone, you
+will see it on your space, which I think
+is a premium feature for an e-commerce
+even more if you are going to put a
+table or whatever, you know?
+Um so basically I got this uh in three
+prompts
+that I need handled all the products in
+the store and so on. So I was like,
+okay, why don't we productize this? I
+talked to Vincent, and then we got to
+make this render, um which is basically
+get a photo of a product and then get a
+3D model
+that you can actually implement on your
+store.
+And uh
+actually it's crazy how good output you
+can get with a proper harness and a
+proper management of it.
+Um
+so yep, let me show you real quick you
+let's get this example of the product.
+Uh
+I save the image and you just need to
+upload it. If you upload more than one,
+you will get better output for sure
+because it's the more information you
+give to it
+uh the better.
+But think of an architect, interior
+designer, whatever uh
+like making a project for the client
+just with this.
+And uh
+me myself, I implemented it
+for the clients
+uh in the refurbished businesses uh to
+generate the
+uh uh the renders for the client. I
+think I have
+any of this here. Uh no.
+One second.
+For example
+uh
+which is another way you can use to
+implement
+uh
+the renders on the process. For example
+this
+is the output that we actually got in
+the refurbished for the client, you see?
+And it was a preview. So we get really
+much.
+Yeah.
+>> That looks good.
+>> I love
+really really good.
+[laughter] Yeah, so think of it. Uh
+then let me change the image because I
+cannot use this one because it's another
+format.
+>> I will fix that.
+>> Uh
+yeah. Run
+[laughter]
+I think I have some here. One second.
+Here.
+Uh
+okay, these are some images. So let's
+take this one for example.
+This is one of the Travertine pieces.
+It's not the same, but it's a similar
+one as you can see here. So first it
+will create a preview of all the views
+of the product itself, like from the
+front, from up product and so on, just
+like you can see here in these examples.
+Free preview and then from that preview
+it will actually generate a 3D model.
+So you can just use it for an
+architectural project, an interior
+design project for your shop as as I did
+here in in this store.
+So it's basically an easy way
+from just
+less than $1 you can actually get this
+3D model ready.
+So actually it's
+pretty pretty sick.
+You you want to mention something
+Vincent before we
+we got the the angles.
+>> Nice.
+That's cute.
+>> These are the free previews and then
+this
+It's building the model.
+>> Yes.
+>> So
+>> X we have the image here on the on the
+right.
+It's like the yeah.
+>> So from here we got this and then it
+will create the the whole 3D model. We
+can see an example here for example in
+the meantime while it's building. This
+was the input. These are the previews
+and this is the output.
+>> Yeah.
+>> It's actually really really real and you
+can get it downloading GLB, USDC, USD,
+ZEF [laughter] and any
+crypto and
+any format
+actually.
+So this is another example, this one.
+See even the texture and so on it's
+pretty pretty accurate to what actually
+Travertine looks like.
+So yeah.
+What do you think Mitchell? You like it?
+>> Yeah,
+>> I like it. And even that it can go from
+one image to all the views from around
+the product.
+>> Yeah.
+>> That's nice.
+>> Yeah, you can even use these studio
+photos for the product itself, like the
+the product images if you wanted,
+instead of doing
+>> and if you just upload multiple images
+from different sides, it goes into even
+a better generated view, right?
+>> Exactly.
+Yeah, well, Vincent is the harness
+builder, so he can explain actually how
+how he did.
+>> Oh yeah, so I mean yeah, for so for the
+harness seven, like the whole app is
+open source because that doesn't matter
+at all anymore, and that's what like the
+secret sauce is, the harness and like a
+George State. And so, basically just
+like
+runs, what I did was to run some
+benchmark and like different prompt
+and which which one has the better
+output and different
+same thing like for that we had with
+Opus when you have like low, medium and
+high; you have different settings
+and different way of,
+yeah, exactly, like
+ask for the for the generation of the
+models.
+And
+it's hopefully you have better outputs
+than if you just prompt in your own
+yeah, Codex or whatever. They don't do
+but like
+soon
+like
+yeah, with that private [snorts] harness
+we get better result than anyone else in
+the industry.
+>> By the way, this is really cool to see
+because this is so much harder to create
+than just a normal table that is squares
+and everything.
+>> Yeah.
+>> actually. I mean
+>> And even from the bottom and everything.
+>> Yeah, and this is the input. You you
+didn't have any preview of the back and
+it actually interpreted really well like
+this line up here. Yeah.
+Actually it's
+>> And then you see that on the back it
+some of its own decisions. It puts the
+buttons in as well because it has it in
+the front, I think.
+>> Yeah.
+>> But yeah.
+>> Yeah, it has to do something, right?
+>> Exactly. So it has to invent it and then
+you can validate or view or regenerate
+like
+one more image so you can select which
+image you want to regenerate if you
+don't like it. Exactly. And then you can
+like exactly like you change like the
+material and stuff.
+You can fine tune your outputs and the
+dimension. Yeah, that's the metadata
+because
+for example I had in some output I had
+some issue with like the the size of the
+chair and stuff like that. So you don't
+want like a big gigantic chair in your
+living room. So then you can set up the
+metadata and then you can set it to the
+Shopify
+account and library because and in one
+button you can get all of the catalog of
+the Shopify directly 3D generated.
+So that's nice.
+>> It takes a while but
+>> Yeah.
+>> Yes, yeah.
+>> 10 minutes so far.
+>> And what questions?
+>> really fine tuned. Yeah.
+>> Because you at the bottom you approve
+the high quality and it costs 127
+credits.
+How much is that in in How much does it
+cost to create a model?
+>> It's $1
+so far.
+>> That's really cheap.
+>> Yeah.
+>> Yeah. Try it. Try hiring somebody who
+does it in a 3D
+Yeah.
+>> And and then you can benchmark against
+like a professional output and then say
+oh yeah how's it better?
+So
+it's, it's like, I mean, again, we like
+to to get the app and stuff live it took
+like a couple of days, but it can take
+like months to even like fine tune like
+all of those. Because, like, for
+example, yeah, George, like yesterday
+George sent me, "Oh yeah, look bro, like
+the status are not really great," and
+now I have to find a solution to get
+3D character stuff.
+Yeah.
+>> Okay [snorts] boys.
+>> Yes, you have to go.
+Yes.
+>> Keep going.
+>> Sorry and yeah thank so much George for
+your time. And
+now you will see some nice edits from
+Claude, my personal editor. [laughter]
+And yeah, let's let's get
+>> get
+a few views up there.
+>> Yes.
+>> Yeah. It was great to catch up.
+>> Thank you so much and see you in the
+next
+yeah,
+in the in the DM. Bye George.
+>> Bye.
+>> Cheers.
+>> And for everyone who is still watching
+on this this live stream, I'm going to
+do it again.
+[laughter]
+And yeah, for everyone, thank you so
+much for watching this video and we will
+see you
+next week, same time and same place.
+Thank you Mitchell.
+>> Yes, thank you. See you next week.
+>> Bye everyone.
+>> Bye.

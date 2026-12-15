@@ -1,0 +1,1038 @@
+And welcome back on the Ship Ship Show.
+And I forgot to tweet that that we are
+live, but that's okay.
+>> Well, we are live. [laughter]
+>> We are live, that's for sure. Uh tech
+someone in chat. Oh, no, that was that
+was Restream. Let's go. Cool. So there
+we go. Uh and I missed the call opening.
+But yeah, what's up, Michelle?
+>> Yes, uh I'm good. How are you?
+>> I'm like like like you, like I try to do
+like uh multiple stuff at the same time
+and then uh AI is not doing everything
+that we are supposed to do, but uh
+>> So you did a lot, but eventually there
+was no result yet.
+>> Yeah, and uh
+yeah, did a lot, but still a lot more to
+do.
+>> Yes, but you can still do the opening
+and we can ask Claude to just move to
+the front.
+>> Yes, sure. Uh because oh yeah, no, I I
+think I will give it to Neon to for the
+edit, but yeah.
+>> Oh. So this is like a teaser. We are
+going to talk about Neon.
+>> Yes. Uh okay. So uh everything in order
+now, so we have to tweet it. So that's
+fine. And okay, cool.
+>> If we say it, then uh Neon will just put
+in like yeah, Neon.
+>> Yeah.
+>> Oh. And Neon uh yeah.
+>> Oh. Oh yeah, the Neon like yeah. Have
+you watched like the edit uh from the
+last video like uh okay. So you don't
+even watch our video.
+[laughter]
+You're doing the show anyway, so that is
+>> Yeah, I'm here. I know everything first.
+>> But okay, so let's do the introduction
+for the uh Neon uh edits. Uh Neon, if
+you listen to me and you you will you
+will be listening to me. So we start
+here.
+>> Yes.
+>> Uh cool. Okay. So last week the NSA just
+told everyone on the timeline that we
+need to upgrade our encryption because
+AI just broke it and we need to go to
+past uh quantum encryption. Uh and if we
+don't, uh you basically like we we
+naked. Like that's basically that. And
+all of the encryption in every uh system
+will be uh useless. So we need to do
+that. And why uh while the NSA uh
+dropped that, Bitcoin fell off like 25%
+and then like like around right now I
+think it's 45k.
+So it also impact uh crypto.
+Um but is it the big uh is there any
+reason to panic? Uh we will talk about
+that in this uh video. So watch uh
+everything like the whole eight minutes,
+whatever. Uh watch our video so you know
+how to protect yourself and how it will
+impact your business. Let's go.
+>> Yes.
+>> Oh, nice. Okay. So yeah, Neon, please uh
+make make it good.
+>> Yeah. [laughter]
+Make it fluent, make it better.
+>> Yeah.
+>> Make it more neon like.
+>> Yeah, like the AI could not improve uh
+our uh camera performance, but that's
+coming later.
+>> Yes.
+>> But yeah, like uh yeah, Mitchell, how
+did you react when you uh were uh you
+you read those uh little tweets and
+announcements from NSA the first time?
+>> Well, I was in the amusement park, so I
+went into the next roller coaster.
+[laughter]
+>> Woo! We [ __ ] Woo!
+>> Well, first of all, they said we they
+did it in the lab. They didn't publish
+it, so it was not yet possible. And
+>> Yeah.
+>> Yeah, it
+it is a big thing.
+>> I know no no, massive, But like again,
+like it's [snorts]
+I said like, oh yeah, we found something
+and then uh oh yeah, no, uh we can tell
+you why.
+>> Don't worry. Yeah, yeah, and don't
+worry. It's not out yet. Well, at least
+do your research um as soon as there is
+a solution for something, how to update
+it.
+>> Yeah. Yeah, and then it's it's yeah,
+it's kind of like a PHP uh plus node.
+Basically the whole uh web is broken
+again.
+>> Yes.
+>> But uh this time we are cracking
+encryption. That's uh definitely
+something else. Uh but yeah, like let's
+go back to the tweet now and no, not
+this one. We want that's cool.
+Uh so yeah, NSA cyber on the December
+2nd, um all partners and vendors should
+implement post quantum uh computing um
+mitigation now.
+[laughter] Understanding cryptographic
+dependency and risk of vulnerability in
+their supply chain will make the coming
+transition seamless. Ask question, uh
+verify post quantum computing readiness,
+blah blah blah. Update crypto crypto
+mechanism and follow standard. Let's go.
+Um
+yeah, immediately when a project
+expected to take 5, 10 years, yeah,
+okay.
+>> Yeah, that's also uh not every platform
+supports this.
+>> What do you mean? Oh, post quantum?
+>> Yeah.
+>> So they say update it now and you get
+questions from all your customers. Hey,
+they say I need to ask you to update
+this. Please do it. And then you need to
+reply, well, yes, it's not possible yet.
+>> Yeah. Yeah, I know, exactly like but if
+you see that and you're working at
+Vercel, uh that's going to be a long
+week.
+>> Oh yeah. Yeah, just in preparations
+only.
+>> Yeah, like it yeah, it's nuts. But like
+I'm uh I'm just seeing like the 1.4
+million views for this tweet. Uh for the
+noise and the impact that it had on the
+market, that's low.
+>> Yeah, well, I think most of the viewers
+were on the first post from Apple and
+Tropic, OpenAI, and all the other big
+companies together, right?
+>> So
+>> Because they all made an announcement. I
+think that the Cloudflare CEO started
+with his post.
+>> Yes. Okay. Yes. Now you're right. Uh
+that was Okay, so this one is 64, but
+3.5 on the Cloudflare announcement. And
+yeah, you're right uh because yeah, so
+all of the big companies um uh joined
+together to say exactly that. Uh yeah,
+we found something. There is something
+that happening, but we can't tell you
+why. Like it's kind of like feel like a
+dial or we not really uh So we have Mito
+5, but you can't use it and we're going
+to do a consortium of security because
+uh we can hack the world.
+>> Yeah.
+>> Six months later, like nothing happened.
+Nothingish, but
+>> Yeah. I think I need to find it because
+there was someone asked a question to
+one of the CEOs and they said, oh, can
+this and this be hacked?
+>> Yeah.
+>> And how hard is it or how
+how big of a problem is it? And then he
+said, well, this is one of the least
+impactful problems.
+>> But I think it deleted a lot of tweets.
+>> Yeah, yeah, they deleted it.
+>> Uh yeah, no, I think traditional bank
+will be okay and will not advise buying
+gold bars because they are heavily
+awkward, but I don't hold any
+cryptocurrency. Um
+A lot of people, whatever. Uh but it got
+like it deleted like some tweets for
+sure.
+>> I think he was forced to delete them.
+>> Yes, okay.
+I think that's the tweet. Uh yeah,
+because also like uh his stock price
+jumped like 50% 15% uh because they are
+into into something. So yeah, do not
+ignore do not do not ignore this. Do not
+underestimate it. Yes, we are briefed on
+something yet. It's a big deal. No, we
+can give you all of the details. That
+this is crazy. That part is nuts.
+>> Yeah.
+>> But it's urgent to move encrypted system
+to post quantum, maybe more
+appropriately called post AI standards.
+Um that's nuts.
+>> Yeah, but it is because he is the CEO.
+That gives the impact.
+>> Yeah. And And i think it a reply, right?
+Like
+>> Mhm.
+>> So, yeah.
+Yeah,
+I can Okay, I can see the UI, but like
+[snorts]
+it's
+it's definitely something. But also like
+a few days after all of those
+shenanigans, yes, because we also have
+like Anthropic saying, oh yeah, like uh
+bro, we found something because it's
+going to be good for the IPO, right?
+>> Yes.
+>> Um
+>> They need to make money as well.
+>> Exactly. Uh tac Where is it? Where is
+it? Wait. Let's explain. Nope, I have
+it.
+I have it somewhere. Oh, yeah, here.
+>> But on the other hand, yeah, how cool is
+it if you're in a company like Claude
+and you are doing research in the lab
+with the newer models and you find
+something and you think like, hmm,
+[clears throat] this is weird. Does it
+really work? And then you find it and
+then you talk to your supervisor and you
+say, can I call OpenAI our competitor to
+ask if they found the same thing?
+>> Yeah.
+Yeah, but they Okay, so
+>> Because if they all do a joint
+statement, everybody should have had
+contact
+>> Yeah.
+>> behind the scenes about it.
+>> They are competitors, but they all talk
+anyway and uh like that's how the
+Silicon Valley also like shares
+non-tradable secretish.
+>> Okay, so it's different. They're all on
+Friday afternoon with two beers in their
+hands talking [ __ ] about [laughter] our
+encryption.
+>> Yeah.
+Um so they do that. I mean I mean they
+did that uh with like Google, Facebook
+uh era like with all of those social
+like web uh leaders and etc.
+They do that way less since AI, because
+like the the the Cold War is so
+important between Anthropic and OpenAI
+that I'm not sure they go to the same
+barbecues; because there is some stories
+about like the scientifics from those
+two labs that were like completely uh,
+they come to a dinner, they are on the
+same table, they don't talk about AI.
+And they are the forefront of like the
+labs and stuff.
+>> Yeah, mostly had to say something too
+much.
+>> Exactly, because uh that can unlock like
+super intelligence whatever and then
+it's over, right? So you don't want to
+be the guy who say, I we [laughter]
+>> Yeah, I can build the Terminator T2000.
+>> So yeah, it's it's it's bro, it's it's
+another league. It's it's another world.
+I can't even comprehend what the [ __ ]
+happened in there. But like uh yeah, so
+the second part of the press release
+like um yeah, see like uh December 2nd
+but a bit later.
+Uh then I said just read a second press
+release to say that everything is fine.
+>> Yeah.
+>> Like it's nuts. Our current assessment
+in consultation with this technology
+company that recent SI advances do not
+uh present an immediate and widespread
+threat to
+that cryptography. Like bro. Like
+everything. Oh yeah, I tweeted that. Cuz
+it's funny. Uh yeah, I can't wait for a
+certain reply for you know, the cycle.
+Where is it? Dustin, whatever. Uh yeah.
+But they wipe out basically uh the
+crypto market. Like clean slate.
+>> Yeah, but this is really weird because
+there is a different encryption, a much
+higher encryption on crypto.
+>> I mean, yeah, but I mean uh seven days,
+one month. Yes.
+>> Yes, there it was.
+>> So on December uh third uh at 5:00 p.m.,
+we were at 60 and then
+on the fifth, on the yeah, the 5th
+December, we are at 40 40,000.
+>> Yes.
+>> 42.
+So yeah, and I would like in a new DM,
+right? Like I said, oh yeah, bro, uh is
+that a problem?
+Uh so
+like you [snorts] can't hack Bitcoin
+with that encryption, but Bitcoin is at
+risk. But it's a new it's a it's a known
+issue that they are fixing uh and they
+are already like they worked on it for
+since a couple of years already.
+They just need to vote and to yeah,
+accept the consensus and then Bitcoin
+will be uh quantum proof. Even Satoshi
+like um
+thought about like post quantum uh like
+quantum computing anyway. So it's fine.
+Just like yeah, don't don't long Bitcoin
+at 75 because you're going to lose your
+bets.
+>> No, no, no. The only way that your
+Bitcoin is at risk is when you store
+your uh private keys on a web server
+with the encryption of a TLS certificate
+that is getting hacked right now.
+>> I mean, yeah.
+>> But then you're stupid anyway.
+>> Yeah. Well, I mean, you you know, like,
+uh, some ledger got cracked but not
+because of the encryption, but because
+some computer guessed the seed phrase
+because of, like, some weird, uh,
+freaking, like, setup where, like, those
+Bitcoiners use a, uh, online wallet
+generator that had a bug, and then the
+AI found that there is a chance.
+There is uh they can guess the seed and
+then they generated like trillion of um
+>> Yeah, of wallets.
+>> um exactly. And they found they cracked
+some ledger like that, but other than
+that, that's it.
+>> Yeah. So it's the software that supports
+it that is getting hacked or cracked. Or
+what also happened with Ledger is that a
+middleman who was reselling the Ledgers
+bought a lot, uh put something in and
+then sold them again and that way you
+got a hacked Ledger while it looked like
+something new.
+>> Exactly. Like yeah, like uh how do they
+how do they say it? Like uh not legit,
+but uh like there is a Ledger way to
+check if your device has been uh
+>> compromised.
+>> compromised. I forgot who it it's
+called, but yeah. It's
+The market was completely irrational on
+that news, but on on the same way, like
+you kind of have to panic uh when you
+say, okay, now we broke
+we broke cryptography and you buy
+crypto.
+>> Yeah, well, this will be the moment for
+me that I'm going to buy a little bit.
+Non-financial advice, but it it looks
+like a good price.
+>> Yeah. I mean, yeah, like uh yeah, it it
+touched 42 and now it's at 47, so you
+have the rebound. That's could be a
+legit uh entry for sure, right?
+>> But also, if you don't understand how it
+works, and this comment on X made you
+freak out and sell all your Bitcoin for
+a big loss,
+>> Yeah.
+>> then you maybe should not have invested
+in Bitcoin.
+>> Yeah. I mean Uh okay. Um
+right now, if I mean, yeah, if you don't
+understand the technology and stuff,
+like buy the ETF.
+>> Yeah.
+>> If you want to buy exposure to crypto,
+then you don't need the ledger, you
+don't need whatever, whatever. Like you
+you buy the premium ETF uh and yeah, so
+you pay for the premium uh to own to get
+exposed to crypto via an ETF.
+>> And have other people do the thinking
+for you.
+>> Exactly. Like uh that's it. Like you
+don't need a freaking ledger if you're
+going to buy like one of the box of
+amounts of crypto because now we are
+like 47. But like, I mean, yeah. I don't
+know if like crypto is as uh sexy as it
+was like a couple of years ago because
+now you can buy S&P 500 and you get the
+same performance
+uh on crypto than than we had on crypto
+a few years ago, right?
+>> Yeah. It's much more accessible right
+now.
+>> Yeah.
+Yeah, but like we thought being exposed
+to crypto itself. Because like crypto,
+you want to make money, but you can also
+make money buying the next Entropic,
+right?
+>> Yes.
+>> So you need to find it and you need to
+be exposed to private uh investment, but
+yeah, that's
+>> But then we had an an expose on X that
+maybe explained why the NSA was reacting
+so fast.
+>> Yes, sir. Uh
+this one.
+Uh oh [ __ ] Oh, I blocked. Ah no. Okay,
+it will be edited uh correctly, so
+that's fine.
+Uh tac, back to that. Are you talking
+about that?
+Like the the guy saying that, yeah, it's
+a backdoor.
+>> Yeah. Yeah, yeah, yeah. So if I
+understand it correctly,
+>> Yeah.
+>> uh the AI models, the newer ones in the
+lab found an issue with the encryption
+>> Mhm.
+>> and they posted about it. The NSA
+reacted so fast and eventually what we
+are seeing now is signals that people
+telling that it's not a hack. It's not a
+security issue. It's a backdoor that has
+been in it for the last I don't know, 10
+years or something.
+>> Yes.
+>> And
+uh the uh well, the other companies like
+the CIA and everything could use it to
+eavesdrop and listen to everything that
+you were sending.
+>> Exactly. Like the protocol that everyone
+used to encrypt
+has backdoor like knowingly-ish.
+Like if you are into a security
+uh company and you're like a white hack,
+white hat hacker, you know about those.
+Uh but yeah, it's government accessible
+anyway. But yeah, it looks like like you
+said, an AI model found those [ __ ]
+backdoor and um exploded them.
+>> Yes.
+>> And that's the plot twist of the story
+basically. [laughter]
+>> That the rockers got rocked.
+>> Like it's it's just crazy. Uh why is it
+Oh, I think I have Codex cancelling. No.
+What am I doing? Okay. Oh, wait.
+Eight. Oh, no, it's cool. Oh,
+sorry. I I was confused.
+>> No, no, no, but this is exactly what we
+were saying.
+>> Yes. That looks works pretty obvious
+what is what it is about. And this AI
+has discovered what I tried to ban 11
+years ago. Government have backdoors to
+encryption and uh stopping disclosure is
+futile. Uh they're just buying time. And
+then then they say consider requiring US
+government security clearance for AI
+researchers working to break encryption.
+This is nuts.
+>> Yeah. So you're not allowed to prove
+that we are eavesdropping.
+>> Yeah.
+Like I mean, from a government
+perspective, that makes sense too,
+right?
+Because
+um I I'm not even I don't even know if
+it's like uh legal to have government
+backdoors or is it like some CIA
+um
+ways of like yeah doing some computer
+shenanigans.
+>> I don't know. I don't know if it's
+legal. I don't know if it's illegal.
+They can always say it's for the greater
+good. So
+>> Yeah, no, exactly.
+>> But
+Yeah. That But just a different
+question.
+They have been telling us for the last
+11 years that this was safe. So they
+could read what we were typing.
+Just to make it easy.
+>> Hm.
+>> And now they tell us, no, no, no, this
+is no longer safe. You need to go to the
+next level of encryption.
+>> Hm.
+>> Who even can prove that that is safe and
+has no backdoors?
+>> Yeah, exactly. I mean, they probably
+yeah, like I mean, I think it's because
+now the AI model discovered those
+backdoors that they can be um exploited
+by uh foreign uh powers. Like for
+example, like the North Korean could use
+the that the little cloud subscription
+to to to um to try to fund those
+backdoors because they know it's
+possible. You know, it's like um
+>> And the cool thing is, uh once people
+have proven that it's possible, then
+other people can search much faster and
+try it and
+>> Exactly. Yes.
+>> The same issue will be found easier.
+>> Exactly. Like the um it's like in
+sports, like uh the when someone breaks
+a world record,
+um
+it push other athletes to try it and
+then they break record after record all
+like the same week. Like I think it it
+has a there is a story about that in
+sport where like one world record wasn't
+breakable for 10 years. One guy break it
+and then uh broke it and then um in a
+months, they broke this same world
+record like four times or something like
+that.
+>> Yeah. They are all using the same
+solution.
+>> Exactly. But like even like now it's
+it's even like in sports, it's like you
+know it's possible to break it. So it
+condition your mind to uh to try harder
+and then you break it and then you say,
+oh yeah, no, it was not impossible. I
+just didn't try enough.
+>> Oh. Instead of thinking I am the best
+and this is it, you just think, okay,
+let's go further.
+>> Exactly. And that's uh drive the
+champions. But yeah, like exactly like
+if North Korea knows that there is a
+backdoor in the encryption stuff and
+they have an idea of where to look at
+now, now they can listen to everyone.
+And that's why you need to upgrade to
+compute uh post quantum uh
+>> Yes.
+>> algorithm.
+>> Well, we need to upgrade for sure
+because big updates are coming.
+>> Yeah.
+>> And I think Google Chrome is in March
+2027 going to block all the websites
+still using this encryption on the TLS.
+And that's like hundreds and hundreds
+and millions of sites.
+So
+updates need to be done.
+>> Yeah.
+>> And people using like a big cloud
+operation like Cloudflare or Laravel
+Cloud, I don't know, whatever, they all
+do it by automatically, so you don't
+need to think about it, but if you are
+do have have your own server setup,
+>> Yeah.
+>> then this is one of the points where you
+need to make sure that it works
+perfectly.
+>> Uh it's going to be more uh a work for
+us. So yeah, if you want to secure your
+website, uh call us.
+>> Yeah. Let us know.
+>> Um slide in the DMs. Okay, so yeah, I
+say blocking RSA, but uh Google
+announced it will stop trusting ECDSA
+P256
+certificate authority keys in Chrome
+starting March uh 25th. Yeah, so that's
+exactly what you said. Uh
+what's being blocked? Elliptic curve
+cryptography ECC because the uh Entropic
+Labs already announced that uh they are
+going to crack it and it's not here, not
+here.
+Uh path.
+Um they found a weakness in the elliptic
+curve cryptography, the encryption that
+secure Bitcoin and banking, which alarm
+the NSA per the uh New York Times. Uh
+that was the a week after, so that's
+still a story that um uh it's still
+ongoing. Um
+but yeah, it's
+>> But they are not going to release it
+until they get a go that everything is
+safe.
+>> Yeah. No, exactly. It it's going to be
+like the whole like how do they call the
+wind glass? You you remember like the
+consortium they had with Fable 5?
+Uh
+>> Yes, they just blocked it.
+>> Yeah. Oh. Yeah, I know like that. Yeah,
+they blocked the release, but uh
+>> Yeah, yeah, the release.
+>> like what was the name of the consortium
+already?
+>> I don't know. I don't remember.
+>> Yeah. Like Firefox and say, oh yeah, no,
+we're going to we're going to hack you,
+brother. So
+we don't know if the model was capable
+of really doing it or if they organized
+all of that to just pump their stock
+basically. That's
+>> That would be smart as well.
+>> I mean, yeah, no, no, for sure. I mean
+like
+like okay, wait, it's going to be a good
+short.
+Um the strategy of Daio of saying, oh
+yeah, no, like uh my model is too
+powerful and uh if I release it, uh
+that's the end of humanity.
+Uh that's that could backfire soon
+enough. But for now, that's um what
+makes you like one of the most powerful
+company in the world, right? Like
+>> It it it makes your stock go uh pumping.
+>> He like literally meant like uh and
+stock price. Oh,
+okay.
+>> It didn't pump that good. [laughter]
+>> Uh and for peak Nasdaq and
+>> That's like a straight line down.
+>> Yeah. I mean, okay, no that that good.
+Uh usually you don't do that on a on a
+like short period of time uh on the IPO.
+It should take six months for okay, so
+70% that's that's not bad. Um
+yeah. Hey,
+man, like Entropy can say, okay, you
+know, like uh yeah, our model are just
+breaking the whole world, so use clothes
+to increase your security.
+But um other sample like what what are
+you going to do because you're using
+Opus 55 and they're using uh Fable 6
+already, right?
+>> Yeah.
+>> So
+>> Well,
+I really think that the the better
+models first go to the big companies
+like Cloudflare and everything. They get
+the better ones. They use it to improve.
+And once they know that everything is
+secure, they are going to give it to us.
+>> Yeah.
+Yeah, so you can distill. Oh, I mean,
+you not distill, but you can uh attack
+and yeah, it going to slow down and
+stuff. But yeah, so the goal is to uh
+build a company like Cloudflare so we
+can get uh Fable 6 before anyone else.
+>> Yeah. [laughter]
+>> But uh okay, it looks like uh we should
+have bought some Cloudflare, bro.
+>> Yeah.
+This is big.
+>> One year from 200 to 350.
+Yeah, that's comfy. Um,
+yeah. Like
+it Like right now what's happening with
+AI is like they redistribute all of
+those cards and like the company, again,
+in security or even like big pharma and
+stuff like that, they like the stock
+price will just like
+go to the north.
+[snorts]
+>> Yeah, it can explode like big.
+>> Yeah. I mean, S&P
+>> But then again, only the the the people
+who have like uh the first opportunities
+to buy when the rest of the world
+doesn't, those are the people that are
+making like the really big
+>> Yeah. I mean, yeah, like yeah, if you're
+rich, uh it's better than if you're
+broke, right? Like so yeah. And you can
+invest in like all of those company in
+the private market. So even like
+I think like the first investor made
+like uh in Antropic made like 2,000%
+their investment. And you know uh SBF
+from FTX?
+>> Yeah. He went bankrupt, but eventually
+he would be one of the biggest people on
+earth if he still had everything.
+>> Yeah.
+Did you watch on Netflix uh The Altrist?
+It's about FTX.
+>> No. Really? I didn't check it.
+>> Yeah. Have a look at it. It's fun. It's
+a bit like not romantized, but like
+fictional and stuff, but uh it's it's
+it's fun to uh to see them like going
+into crypto party and say, ah, I was
+there.
+>> Yeah.
+>> Um, [laughter]
+yeah. But like yeah, S&P 500, 5% on one
+year and five years.
+Five years like five years 53%.
+Like yeah. And okay, wait. Uh
+When was the
+Open AI released? Like it it was like
+four years recently, right?
+>> I don't know. But that makes sense.
+>> Yeah. Like is uh uh ChatGPT
+launch date.
+November 22. Lol.
+That's
+here.
+>> Yeah.
+>> That's ChatGPT.
+>> So that shows why it's going up so hard.
+>> Yeah. Like bro, like we're at 4,000.
+They have like double the S&P 500. Woah.
+Yeah,
+that's that's the bubble.
+>> Yeah. It makes sense, right, when people
+call it a bubble.
+>> Yeah. Yeah. Yeah, so November here. And
+now we That's That's crazy. And uh yeah,
+so please uh Jensen and Nvidia uh don't
+don't [ __ ] up.
+But, uh, okay, so relatively like then,
+that means even if, like, AI is a bubble
+and whatever and whatnot, uh, we could
+wipe out half of the uh S&P 500 and we,
+we would go back to just, like, we would
+lose, like, a couple of years, but
+that's not going to be the big crash or
+whatever. And that's not happening
+anyway because
+>> No.
+>> like
+>> It's still growing.
+>> Yeah. And uh like the value of AI is so
+obvious that it completely changed our
+uh way we walk and it changed the life
+of like a [ __ ] everyone on earth,
+right? So
+>> Yeah. And if you have to believe the
+people who are actually working in AI,
+like the big CEOs, they all say that we
+are still just at the beginning.
+>> Yeah, 100%. Like there is so much stuff
+to do. Like for example, like yeah, I
+spent like yesterday I spent like 100 uh
+dollars like uh prompting some videos to
+test GenVid and stuff. And I trash a lot
+of content.
+So there's still a lot to do in videos
+uh uh generation. So yeah, it's just the
+beginning, man. Like we're
+just getting started.
+>> Yes.
+>> Um yeah, but like it should like AI
+should be able to like should resist
+post quantum uh algorithm though.
+Hopefully.
+>> Well, we will see, but I don't think it
+will be a big issue.
+>> I mean, yeah. I mean, you're right. Like
+if they they have backdoors in the in
+also those encryption algorithm and
+stuff,
+an agent can find the door.
+>> Yes. And it won't I don't think it will
+even take that that long.
+>> Yeah.
+Yeah. Because let's say like Fable Six
+is like walking on encryption that would
+resist an AI agent, like that's above my
+pay grade right now.
+>> Oh, yeah. For sure. But that's why you
+have AI.
+>> Yeah. Yeah, no, no.
+>> If people could do it, it would already
+have been done.
+>> Yeah. I mean, that means it's above the
+pay grade of all humanity.
+>> Yeah, yeah, but it is just people using
+the AI who can do it.
+>> Yeah. But like, yeah. But imagine like,
+okay, so the Fable Six is um creating an
+algorithm that will only
+that will be like uh human like nobody
+on earth can decrypt it.
+And then they have like self recursive
+improvement.
+>> Mhm.
+>> So that means like the AI agent could
+use
+uh encrypted
+um connections that nobody on earth
+would even understand how that works.
+>> Yes. So then we go to the terminator
+scenarios, right?
+>> Yeah. Yeah. But [laughter]
+I mean like, yeah, imagine like a rogue
+AI that would encrypt and like the bank
+are using this encrypted uh way of uh
+like doing a bank transfer, whatever.
+And then the AI goes rogue and then cut
+all of us out of the banking system.
+>> Yeah. But then again, if you see like
+the uh the
+uh the last hacks or hacks or leaks of a
+model getting out of the
+at OpenAI that was not with the
+encryption that we could not decrypt,
+but it was just so many agents and so
+much stuff to do and to check.
+>> Yeah.
+>> If it really wants to, it can do it.
+>> Yeah. Yeah, the brute force uh the brute
+force they were in, right? Like uh
+>> Yeah.
+>> They they spent 5 million uh 15 million
+on the problem like the millennium
+problem for a cash price of 1 million.
+So obviously they don't do it for uh for
+the cash price itself.
+>> No, but to prove that it's possible.
+>> But Yeah, it it's possible and like like
+this [ __ ] is going to cure cancer in
+like five years.
+>> Yeah.
+>> Like
+if we are at the level of okay, uh we
+need uh quantum computing to resist AI
+agent. Uh a little tiny cancer cell has
+going are going to
+>> That should be no issue, right?
+>> Yeah, like it's it's Monday, bro. Like
+it's [laughter] Monday.
+Uh like
+it's it's it's fascinating like it it's
+the most uh exceptional error of like
+humankind basically.
+>> Yes.
+>> Yeah.
+>> With the biggest improvements ever.
+>> Yeah. No, it's it's crazy. Oh yeah, that
+would be a that would nice uh that would
+make a nice uh post like to list all of
+the improvements since AI uh came out.
+Okay, it's a nice idea. Uh Neon, uh if
+you're here and you will be here, uh
+please remind me to post that tweet.
+Uh necessary consider Okay, so consider
+clearance. We talk about that. Uh I
+don't care about that. About that.
+So what else do we have? Um what
+broke selling panic and Bitcoin crash
+and Oh yeah, yeah. So yeah, how do we
+turn uh those news into a business or
+like how do we protect our business
+against all of those little tiny issues
+that humanity face?
+>> Well, we just make sure that everything
+is up to date, right?
+>> Yeah.
+>> You update everything. You only work
+with the bigger companies like
+Cloudflare. Set everything up on a on a
+proper solution
+>> yeah
+>> and then
+for most of the time you don't have to
+worry about it
+>> yeah and that's true like and I saw that
+like from Navo like the founder of
+Posties um that he was saying that he
+will not trust a Vibe coded app that uh
+from a founder that it doesn't know
+>> mhm
+>> uh because like it can stake into like
+it could take like a security risk and
+then it takes like a money like to have
+WAF and all of those infrastructure that
+you can't really have when you don't
+have revenue yet on your app you know
+and
+>> yes
+>> and but like
+even if like you make money how do you
+compete with the security at Cloudflare
+or Vercel or whatever like it's yeah
+>> You can do some basic setups that just
+improve it's like the 80 20 rule
+>> yeah
+yeah
+>> like 80 percent of the security only
+takes 20 percent of the time and the
+other way around so you can do so much
+and then just keep scaling and keep
+improving over time
+>> mhm
+>> and otherwise trust a party who can
+arrange it for you
+>> yeah
+>> and just focus on what you're good at
+>> that that's wise
+>> yes
+>> I mean yeah that's like bro like if
+there is like a a problem with like
+encryption that banks are exposed to it
+uh your little SaaS at like 10 50 100k
+revenue per month that's fine we have
+bigger issues
+>> yeah yeah we have bigger and also if you
+are the person who sold all the bitcoin
+because encryption was hacked then
+please don't put data online with
+>> yeah
+>> that can be hacked and is a big issue
+trust somebody else to build it for you
+>> like yeah it it like it doesn't it's so
+big that it doesn't make sense to panic
+>> yeah
+>> same thing like like PHP like okay so
+you you didn't panic but you had work to
+do. But like uh when Node and PHP was
+like basically like a zero day uh
+exploit. Was it a zero day?
+>> Yeah, yeah, it was a zero day.
+>> Yeah. And plus like CV nine uh
+Armageddon. Like it was a [ __ ]
+Armageddon stuff. Um
+>> Yeah, Armageddon.
+>> everyone is going offline at the same
+time basically.
+>> Yeah. And then like right now with the
+encryption, Cloudflare said we are going
+to fix it for everything by default, but
+it will take us a few months to
+implement.
+>> Yeah. Yeah.
+>> Well, why are you going to run and do it
+in a week? Even if it's possible because
+a lot of platforms don't support it yet.
+>> Yeah.
+>> Um the biggest companies in the world
+are all going to do it and it will take
+months for them.
+>> Yeah.
+>> Yeah, it doesn't make that much of a
+difference.
+>> Yeah, you're not going to vibe code like
+a quantum encryption with your 200.
+>> No. No, no, no, exactly.
+>> So yeah, it's it's whatever. Um and
+yeah, I think I think that's it. Could
+be could be a short short short short.
+Do you want to cover anything else?
+>> Uh well, how is GenFeed going?
+>> Oh, yeah, it's good. Like uh I pushed
+some uh good content last week. And uh
+yeah, nothing related at all to
+encryption. But uh yeah, like I I still
+need to fix like the video generation
+because I'm trashing like too many too
+many videos and that's the purpose of
+GenFeed, like to have better video
+output than just uh the raw uh output.
+So yeah, still have some stuff to do.
+But uh I'm preparing your uh um account.
+>> Yes.
+>> Uh you you will have a a pretty mental
+uh public profile with some yeah,
+predefined content for you.
+>> Yes.
+>> It's coming.
+>> Okay, that's cool. And we will show it
+here, so that's perfect.
+>> Yeah. Oh yeah, we will because uh yes,
+we will.
+>> Yeah. And then for the other people who
+don't understand about all the
+encryption, just check our previous
+video with uh Yorick and we will show
+you awesome other things.
+>> Yes, exactly. So yeah, uh subscribe, uh
+watch and uh yeah, like the video, share
+it with your friends, share it on X and
+whatever.
+Uh and we will see you next week. Uh
+yeah, thanks Michel.
+>> Yes, thank you.
+>> And we We will see you uh next week uh
+same place, same time. Um
+yeah, to talk about something else.
+>> Yes, or maybe the next week.
+>> Yes. [laughter]
+Oh yeah, or maybe the next model or
+something. But yeah.
+>> Yes.
+>> Uh cheers. Bye-bye.
+>> Bye.

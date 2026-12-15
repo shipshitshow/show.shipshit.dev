@@ -1,0 +1,1146 @@
+And welcome back everyone on the Ship
+Ship show.
+>> Yes, yes. Welcome, welcome.
+>> How are you today?
+>> I'm doing well. I'm doing Yeah, I'm
+doing well. And
+uh I'm Yeah, I'm excited for the live
+stream and the video because uh yeah,
+we're going to talk about the models
+that have been released in the last 10
+days between Febble 5.2, Astra 6 6.2,
+yeah. And uh
+Gemini Neon. I don't know Did you try
+it?
+>> Nope, but you did, right?
+>> Yeah, I did. And uh it's great for uh
+some stuff that you're going to see in
+the video uh
+how we use all of those models. And uh
+yeah, that's it. Let's go.
+>> Yeah.
+>> Cool. Nice.
+>> Or how we not use them.
+[laughter]
+>> True. But yeah, man, like another like
+uh pacing the frontier and uh in 10 days
+we have
+all of the major labs releasing their
+yeah, frontier model.
+>> Yeah.
+>> Just before or around the IPO time, so
+that's fun.
+>> They need to do something, right? To
+pump the price.
+>> Yeah, or yeah, not ship like slash ship,
+right?
+>> Yeah. [laughter]
+Maybe you should have reviewed it more
+after.
+>> That will That will not help the post
+IPO price, I guess, but yeah.
+>> Nope.
+>> Free tweet.
+But yeah, okay. So uh yeah, I said,
+Fable 5.2
+Astra
+and 6.2 and Gemini Neon. So yeah, let's
+start with Fable 5.2.
+Okay, wait. Where is Oh, I lost the
+tweet because I'm stupid.
+Check. So
+path
+share
+from
+No, it's Claude, right?
+[clears throat]
+Fable 5.2
+Oh, that's us. Let's go. Oh, yes. Nice.
+Thanks,
+Okay, that that was like
+That was easy. Hey, this is your show.
+This is what you need.
+>> Yeah, exactly.
+>> That was like 10 days ago.
+15
+Okay, cool. So yeah,
+Claude Fable 5.2 and Claude Mythos 5.2.
+So yeah, Mythos we don't talk about it.
+We don't have access to it. We don't
+>> Impossible for us.
+>> Security company. Why? Okay, I don't
+want the sound.
+Stay muted, please. Yes, cool.
+Yeah, so Mythos, bye-bye.
+Fable 5.2 How do you use it yourself?
+>> I I used it only once.
+>> Oh, here we are again.
+Yeah, how do you use Fable 5.2 now?
+>> Well, I set it up and I did research
+with it and planning and then I said for
+every
+agent that you create, it has to be a
+Opus 5.5 agent. And the only thing you
+do is ask if they are ready and if they
+are ready, check the code and give them
+a new assignment.
+>> Yeah, okay. So that's your orchestrator.
+>> Yeah.
+>> Yeah. Do you use the Claude
+project UI in the app or you're still in
+terminal?
+>> Still in terminal.
+I did you I did install it last week
+because they are deleting the design
+function
+online.
+>> Wait, what?
+>> Yeah, yeah. You had the cloud.ai/design
+where you cloud would design everything.
+They are taking it offline from the
+online version. You have to do it in
+your cloud app.
+>> Oh.
+>> So I had to migrate everything and then
+it was put into the artifacts folder.
+I [clears throat] couldn't find
+anything.
+It was mixed up with so much other stuff
+that was in there that I didn't know was
+in there and then I lost almost
+everything.
+>> Jesus.
+Oh yeah, because you had everything on
+the cloud and they cut the access to it.
+So then you had to download everything.
+Damn.
+>> Yeah, well, you have until I think the
+14th of December, but
+they say you have to migrate now and if
+you click the button, you migrate and
+the access is lost online. So you need
+to do everything locally. And of course,
+I clicked it.
+>> Damn.
+That's that's a lot.
+>> But
+for the design, I use Mitos as sorry, I
+use Fable as well.
+>> Yeah. Oh, okay. Is that like doing like
+crazy good design for you or no?
+Do you see a difference between Opus 55
+and Fable?
+>> Yeah.
+>> Fable is not good.
+>> I do see difference.
+>> Okay.
+Nice. Okay. I need to sneeze a bit.
+>> But then my Fable went out of tokens. I
+switched to Opus and for coding,
+Opus is still so good.
+I never switch back to Fable because I
+just want to use as much as I can do.
+>> Yeah.
+Do you know you have you have Fable
+reset and cloud reset, right?
+>> Yeah, yeah, I do, but I didn't use it
+yet.
+>> Yeah. Okay.
+>> I don't know. Do they have a deadline
+after which they they
+you can't use them anymore?
+>> For the full weekly reset, you have
+until the 12th December
+>> Mhm. [clears throat]
+>> and March for Fable.
+>> Oh.
+[snorts]
+Ta-da.
+>> Sorry. I I can stop sneezing here.
+[laughter]
+>> But do you think before March we will
+have Fable 5.3 or 6.1?
+>> If they could align Fable to 55 that
+would be nice.
+>> Yeah, because then I'm keeping my reset
+for later.
+>> Yeah, true. I mean, no, but they always
+reset they give you a reset
+every time they release a new model.
+>> Yeah, well, I never used it, so.
+>> Okay, so bro, I'm
+I have two accounts and so I have two
+resets and I
+I get my both resets on Friday
+with Fable as an orchestrator and
+planning and auditing and stuff like
+that.
+On
+Saturday evening
+I'm already at 60% of my weekly
+subscription, so on
+Monday evening I reset
+>> Mhm.
+>> then I have two days of one account and
+then I I switch everything. I say, oh
+yeah, wrap it up everything here and
+then it's time to go to the next
+account.
+>> Yeah.
+>> So put your hand off like hand off on
+the desktop blah blah blah and then I
+will change the account
+read the desktop stuff and then I can go
+back. But also I think so under the
+cloud desktop app that there's a thread
+and session and stuff like that and you
+can always
+go back to the sessions before
+and the thread. And also I use that
+because it's in the cloud too. So I
+don't have
+all of the walk trees
+and stuff like that that are polluting
+my Mac and I need to reset every every 4
+hours. I needed like to merge the walk
+trees, push them to GitHub, clean them
+up.
+Now I'm doing everything on the cloud
+cloud basically and that that's that's
+dope because my Mac can stay around like
+60 gigabyte and then I don't need the
+RAM. Everything is in the cloud, so it's
+nice.
+>> Yeah, that's cool. But then also how
+much functions that we use by now
+compared to a few months ago.
+>> I don't know. Like I don't know.
+You just like just increasing all the
+time.
+And yeah, so basically I'm using the
+desktop app on both Codex and Claude.
+T3 code I I don't have use it anymore
+because I like the orchestrator layout
+on Claude.
+So yeah, that's what I do and yeah,
+Codex we can talk about OpenAI. It's
+going to be a short stream, bro.
+>> Yeah, if we talk about OpenAI, yes.
+>> Yeah, like
+[snorts]
+>> Have you been trying it?
+>> Yeah, and it's and it's bad.
+Like the 6.2 so yeah, same thing
+November 18 so yeah, a week after
+February 5.2
+that was some issues on the timeline for
+OpenAI and like a few where I hate GPT
+6.2 Astra
+two million impression.
+>> And first because I thought he is he is
+going for Claude always.
+>> Uh no, a couple months ago he
+unsubscribed to his Claude subscription
+left and right and a week after he said,
+oh yeah, my bad, it's still better so
+let's go back.
+>> Well, that's why I first thought he is
+just
+making a post for promoting Claude
+because everybody knows that he does it.
+He likes that more, but
+eventually I tried it
+>> Yeah.
+>> and I don't like it either.
+>> No, it's it's it's annoying like yeah,
+same thing like I was like so some
+people were saying like yeah, those
+influencer were like oh yeah, so Brian,
+every influencer today hate Astra, every
+normal person today Astra is blowing my
+mind.
+Sing for yourself. It was like the day
+before.
+I was a bit on that position too and
+then yeah, then I I tried to use the
+model and
+>> Yeah.
+>> like you bro like can can do [ __ ] with
+it.
+>> You start and the first thing you think
+is oh, it actually goes good. Oh, it
+finds a lot and then after some time you
+see it's making it's making so much
+mistakes, so many mistakes.
+It's so weird because it's one of the
+best models they have.
+>> I mean they still have one like a
+internal model. Like they're always like
+one familiar way of like the internal,
+but like
+again, they're probably like benchmark
+maxing it, and then you use it in your
+real life with a non-optimized setup or
+something or just like
+the same skills. Like for example, if
+you have skills for Claude on your local
+that Codex picked up, then it doesn't
+work the way OpenAI expected it, like
+then it's [ __ ]
+It's it's so weird because like I don't
+why are you pushing
+a model like that? Like for example,
+today
+I had a backlog of like human review
+column.
+I should rename that because I don't
+review
+it should just be review.
+Um
+[clears throat]
+I I had 95
+task in it, and there's like whatever,
+there's either like uh
+>> At the end of the day, just drag him to
+the next one. [laughter]
+>> They had like yeah, you need to
+subscribe to create an account on
+Facebook, Meta, blah blah blah. So that
+kind of stuff that I need to do. But
+uh so 95 issues like that. I ask Codex
+to run it because computer use is legit
+better than Claude.
+And
+Well, I did not get this one.
+>> You know, you didn't.
+We all hear you.
+>> That's okay.
+Uh so yes,
+[clears throat]
+uh yeah, computer use is better.
+I use it to do all of the account setup,
+etc.
+>> Mhm.
+>> um
+after 3 hours of running, it checked
+only seven task.
+And it started to fix the issues when I
+told it like five times do not code. You
+are just testing it.
+Do not code.
+>> Yes, read only.
+>> Yeah. And 3 hours and it checked like
+seven seven issues. So like what? What
+the [ __ ] did you do?
+>> Yes.
+>> Yeah, like and then I give it to Claude,
+and then it starts like it's still
+processing in the Claude, and it's doing
+his things like
+Yeah. [laughter]
+And I'm still busy. I'm still busy, and
+you just see check check check It's all
+going perfectly. But I have an issue
+with Claude where it's asking me like
+permissions on my Mac and my studio like
+and over the network because yeah,
+because I use Claude Desktop, which is
+in the cloud, and then when it needs
+something like credentials and stuff, I
+I think I need to change the settings. I
+think it's my fault.
+But sometime it's running like the Codex
+CLI to generate an image or something.
+And then
+so it need the permission on the
+folders.
+And every like I have
+10 threads, and six of them are just
+getting started because I need to
+authorize those
+folders to be accessible. It's annoying.
+It's probably a configuration that I
+need to fix, but I already like I had
+some session where
+I asked Claude like
+bro, we need to fix that because it's
+annoying. He said yeah, it's fixed now.
+The day after he's still asking me the
+same [ __ ]
+>> Yeah. Well,
+those are just I think one of the last
+bugs in AI because we had so many of
+these issues before.
+>> Yeah.
+>> And right now it's only a few left.
+>> Oh yeah, like it I was thinking about
+that today like
+the apps that I'm working on right now
+are in a
+state where if there is a bug
+the agent
+like Claude Claude will fix it
+and not going to break anything left and
+right.
+>> Yes.
+>> Like he is able like to surgically like
+like precisely make some updates on the
+codebase without breaking anything. And
+like the whole thesis of like the
+articles of from Potatoes and even like
+Theo made a video about it like, we are
+gardener and we need to keep our clone
+the codebase clean
+to help the agents uh work better and
+better
+like that's that's that's what we need
+to do right like that's that's the job.
+You have a human overview of the
+codebase and you need to keep it clean
+for the agents to be able to walk in
+your codebase.
+>> Yeah.
+So they don't get stuck in the weeds.
+>> Exactly exactly like uh yeah we are the
+weed skater.
+>> Yes. Well it makes sense because I think
+that's mostly what I'm doing right now.
+>> Yeah no no no 100% and like what do you
+do when you have a 6.2 Astra release
+that produced the frontier model and
+then it's completely
+unusable and even like 6.1 after 6.2
+launch is getting stupid too.
+>> Yeah I think they are taking away usage
+and get off a memory usage and give it
+to the newer one but
+>> It could be compute yeah you're right
+like the they're limiting compute and
+then that makes the model
+stupid.
+>> Yeah it should be
+because
+if you give a less compute it it can
+think less long
+or reason it needs to reason faster and
+in less
+rounds of reasoning.
+>> Mm.
+I don't think like 6.2 is faster
+with less reasoning or or maybe
+is faking the reasoning like it take the
+same amount of time but doesn't think
+that much.
+>> It's scamming you.
+>> Yeah.
+>> saying oh I did five rounds and then it
+just runs two laps that's it.
+>> I mean like yeah like doing that the a
+week before like the entropy cast IPO I
+don't know if it's a
+a good things to do.
+>> Yeah but then also I don't get it
+because even if the reasoning isn't that
+optimized and it isn't that smart
+>> Yeah.
+>> I asked it to make just
+easy calculations help me calculate my
+new prices in my company and make an
+estimate of what we're going to do and
+what's possible.
+And I was working on it for three or
+four hours, redoing everything, and it
+just didn't make sense. And eventually I
+asked Claude
+this is what I'm doing
+because I was kind of done with with
+with Codex. I said check everything and
+it gave me in the interview motors it
+gave me questions and it said oh is this
+what you want to do and I said no well
+that is what Astra wrote down.
+And we did like 10 or 15 of those and
+eventually it fixed everything within 15
+minutes. It rewrote the entire model and
+I was done.
+>> Even even like the comprehension of the
+prompt was [ __ ]
+What the hell?
+>> And that should work and it
+>> that that was solved last version.
+>> Yeah and how hard is it to do simple
+margin calculations and just do a
+multiplier on the amount of customers
+that you have?
+>> Yeah. that's a that yeah like it's seven
+like yeah yeah like how do you think
+about the the state of art in the 18th
+century? It's like [ __ ] math.
+>> Yeah.
+>> Like
+>> That shouldn't go wrong.
+>> Yeah.
+>> And normally I would set up an Excel
+file and just type it all in and make a
+calculation, make an estimate and I can
+make fast changes and see the result.
+That would have been so much faster than
+working with Astra.
+>> Mm.
+Yeah that's nuts.
+>> But then again Claude came and he also
+gave me a nice design so I'm happy.
+[laughter]
+>> Yeah like do you feel like Opus is way
+ahead done anything else right now out
+there?
+>> Um
+compared to everything I use and that is
+Codex Grok
+>> Yeah.
+>> well then it's further ahead for sure.
+>> Yeah. I mean okay so
+on the benchmark [snorts]
+yeah Fable 5.2 Max is still leading
+6.2 Astra Max like
+yeah. It's weird because again like I I
+can't really use Astra either.
+Right?
+And but like yeah like Gemini we're
+going to talk about that now. Like,
+Google is catching up like
+pretty damn fast.
+And yeah, so they launched it like last
+week. Um,
+but okay, we're going to talk about that
+in a minute, but like yeah, like even
+okay, Neon better than Opus? Okay, I
+don't know. Like okay, we're going to
+we're going to talk about that because
+it's going to be done.
+Um,
+yes, okay, let's go.
+And Opus open source model
+news.
+Kimi yeah, 40 like
+Kimi is basically at the level of Opus
+4.6 I think. Yeah.
+It's a bit
+some laggards behind that. But okay, so
+Gemini Neon.
+[snorts]
+Direc Direc
+path.
+Starting today at Gemini. Yes, cool.
+Um, so yeah, Google launched Gemini Neon
+um
+four days ago.
+Yeah, a week last week.
+And everyone is like
+surprised by it.
+And they like it a lot. Sharper writing
+than Grok in their context. So yeah, I I
+that's what I that's my main use case
+right now. Like I'm I'm writing my tweet
+with Neon and like spelling and stuff.
+Like basically every yeah, text based um
+looks like Neon is the way to go.
+Uh reliable I assess
+reliable research and analysis.
+I think it's like the
+the way Google indexed the web for like
+20 30 years that now allow those models
+to do that pretty well.
+That could be an unfair advantage for
+Google for sure.
+>> Yeah, I think Google can be ahead
+easily.
+>> Yeah.
+>> Because Kodak and and and and and
+need to get customers while Google has
+so many users and so many products used
+by millions, if they just integrate it
+and let people use it, they should get
+so much data.
+>> Yeah, but that's a
+that's that's a problem with that
+because okay, Anthropic has like a
+couple of million of users and OpenAI
+like a a billion.
+>> Mhm.
+>> That's
+with Google having like half of the
+planet
+in their product,
+they don't have enough compute to serve
+frontier [snorts]
+intelligence to all of those people.
+So even if you are a new mail and you
+want to refresh, uh,
+like the email or like Polish or
+whatever like there's a couple of like
+Polish emails,
+uh in, Gmail
+you are not getting the best frontier
+text component until they release Neon
+because, um,
+yeah, they can serve like
+four billion people
+and we don't have enough compute.
+>> Yeah, so just too many people using it.
+>> Exactly. Like there is like the surface
+of like uh like the customer base is too
+wild to be frontier model. Even Meta,
+right? Like you like Facebook, WhatsApp,
+Instagram, they try to dispatch AI
+features into it, but when you compare
+to what we have and
+what's the other like a GPT model,
+image, whatever are, it's a bit far
+away, but because it's a computer
+restraint, I think.
+>> Yeah, that makes sense.
+>> Yeah.
+And it's like
+comparing like a big corporate with like
+a startup. Yeah, okay, so you can
+you can be more efficient in a startup
+and you have more advantages because you
+have speed, but also like you don't have
+cost and you don't have a HR department.
+>> Yeah, yeah.
+You can just run.
+>> Exactly.
+Uh but yeah, like okay, so
+um
+maybe yeah, I I didn't use it for any
+coding task, but
+yeah, like the on the timeline, like
+people are really happy with it.
+Yeah, also that.
+Yeah, new model using Opus, new model
+launch back to Opus.
+>> Yeah.
+[clears throat]
+>> But okay, so for example, Theo, wait.
+He made a whole video about it.
+I want to
+Okay, benchmark, blah blah blah. And
+yeah,
+yeah, he's basically talking about
+how good it is. He like it.
+I don't I don't think he's making the
+switch, but yeah, at least he got a
+reply from Google. So that's that's
+cute.
+>> That's nice.
+>> Yeah.
+[clears throat]
+Yeah, do do you think like those
+influencers are like paid under the
+hood? Like I don't I don't think they
+can do that, man.
+Like
+>> don't [snorts] think so, but I think
+eventually Google will have some intern
+or some low-level marketing people there
+who would just say make sure we get
+enough views and they just react to the
+influencers.
+>> Yeah, like it's
+I mean, if the product is good, you will
+have all of the big influencer talking
+about it for free, right? Like you can
+>> if you then interact, they appreciate it
+as well. So
+>> Yeah. And you have like okay, you have
+maybe like some access
+that you can distribute, etc. like to to
+those guys, but after that like
+[clears throat]
+Yeah.
+With GTS 6, like there is a lot of
+reviews that say, oh yeah, it's the best
+game ever. And like the all like the
+gamers and the users are saying like,
+no, it's
+it's a
+car simulator. Yeah.
+It's wireless that we have been waiting
+way too long for that kind of game. And
+I think like people are just like
+transferring the fact that yeah, like
+big influencers like in the tech tech
+influencers can be bought by those but
+even like the
+uh
+m m a m a m k h g. I think that's his
+name. Like you know, like the
+uh big influencer who's testing all of
+the product, tech review and stuff like
+that. He had some
+[clears throat]
+uh beef about like his with his
+community saying like yeah he's bought
+by all of the company etc.
+Um but again like if you say all of the
+products are amazing and they are [ __ ]
+paid or not like you don't have
+credibility at all after that, right? So
+>> No.
+>> Yeah.
+>> But on the other hand people want to
+make money, right?
+>> Yeah, but it's then it's still in such
+short term, right? Like if you see your
+influence
+over the long term like
+refusing a big pay check on Monday can
+make you live until Christmas.
+>> Yeah yeah yeah. Well I think we can say
+same thing about us, right? If we get a
+request from somebody
+I don't know where who made software and
+say hey review this please in your show
+>> Mm.
+>> if it's really [ __ ] software
+then we are not going to review it.
+>> I mean yeah like I I got like some
+emails like from the mailbox uh in the
+like the email box
+about pay partnerships. So first I don't
+really understand why they but whatever
+to be okay fair enough.
+Uh but some products are like it's it's
+a feature include.
+>> Yeah.
+>> Why are you building a company
+where Entropic as your company
+in the app
+as a side feature?
+>> Yeah.
+>> Or why
+>> then ask us to review it because we are
+going to burn it down.
+>> Yeah. no it's it's it's yeah I can I can
+pretend.
+>> Yeah.
+>> Yeah. [laughter]
+>> But that doesn't work because
+then nobody will believe anything else
+we say.
+>> No no exactly. Plus also like on GitHub
+like I receive a lot of
+request about people who reach out to me
+because Gen Feed is open source.
+>> Mhm.
+>> And they say, oh yeah, I saw your issue
+1249 and blah blah blah and it about
+this topic.
+This is what I do. Uh do you want to
+try? Say no, bro. Like
+no because it's an issue.
+I will I will tell Claude to fix it
+and then it will be fixed.
+>> And if you want to help, ask your Claude
+to fix it and create a pull request.
+>> Yeah. Thanks exactly same thing like I'm
+pretty sure you have like some
+uh white hack people like sending you,
+oh yeah, you have some vulnerability.
+This is the scenario, blah blah blah.
+And then
+you drop it in Claude and then you ask,
+oh yeah, like is that the case?
+Say yeah, yeah, okay, fixing it, pull
+request, boom. Like
+>> Yeah.
+>> Like the guy tried to get some money to
+identify some stuff and then you can fix
+it like I don't know.
+It's
+now that the code is
+zero
+and we have like more agents than usage
+to
+to use in a week, uh more usage that we
+can use in a week.
+Yeah, it's it's it's a new world for
+sure. But yeah.
+>> Things things change fast right now.
+>> Yeah. Yeah, and I start to see a lot of
+videos on YouTube saying, oh yeah, I got
+fired and the guys are like developers.
+>> Yeah.
+So yeah, it's a good things we have all
+businesses.
+Um and I think that's where the world is
+going anyway. Uh okay, so
+yeah, so Peter yeah.
+>> think Neon
+>> Yes.
+>> the
+the Gemini Neon that you haven't been
+using it on Claude, right?
+>> Uh no, I'm just writing from tweets. I
+have checked spelling with it and uh
+those the the slope from Claude and
+Codex
+>> Mhm.
+>> to
+Neon on Anti-Gravity and I am just
+testing the subscription like that. And
+if it good at Claude and stuff, then I
+will probably
+have it to go. But I don't want to spend
+another like 200 months just
+to
+like
+yeah
+at this point I would even
+have another like cloud account
+>> Mhm.
+>> than another provider like
+>> Yeah.
+>> That makes sense.
+>> Oh yeah, it's like, I mean, that that's
+actually
+that's actually a good point. Where
+would you
+would we continue to to swap providers
+from one provider to another, or
+there is some like benefit to stay into
+one agent? Like, for example,
+yeah, you have your cloud skill, you
+have your Opus workflow, etc,
+and then you can stick with it instead
+of changing to Codex, like, you know.
+>> If it was stable, yes. But I think the
+biggest issue Grok is a good example. I
+was using Grok bot a lot and I'm
+actually it's worth paying two or $300
+without any any issues, but
+we had a lot of issues last and Elon
+even posted that he fixed everything
+>> Yeah.
+>> and my Grok bot still forgets so many
+things.
+>> Yeah.
+>> I have routines set up like three
+routines on a bot and he skips 50% of
+all the routines and the routines are
+just a few lines. So right now I
+downscaled everything
+until $30 because I don't want to delete
+it.
+I just want to wait [laughter]
+and because I am really happy if I can
+enable it again and if it works properly
+and then I'm willing to pay. But I think
+that's the issue right now. If next
+month a new version of Opus comes out
+and it doesn't deliver as it should be
+like Astra does now, then you're going
+to switch.
+>> No, exactly.
+That's true. Yeah, that's true. It's not
+stable yet. But I also I saw a tweet
+saying that
+dot from OpenAI like you know the Grok
+bot from OpenAI is getting available in
+Germany.
+So I think it will roll out in Europe
+soonish.
+So that could be also a good alternative
+and a good way to burn our usage that we
+can't even walk with on Astra.
+>> Oh, that's cool. I I'm still looking
+forward to the cloud ones.
+>> Jet?
+>> Yeah.
+>> If they put Opus 5.5 in it, that can be
+really good.
+>> Yeah, like I mean like on Grok bot you
+can change to Sony 55 like the model.
+>> Yeah.
+>> Yeah. So I think it's API price so it
+yeah, maybe it will it's too much usage
+instead of Grok 4.7 but yeah, still
+waiting for [ __ ] Grok, right?
+>> That will but that will be cool if they
+actually
+do a really good model on Grok
+and they just they use like 5% of usage
+per month and as soon as you switch it,
+you do 50.
+>> Yeah.
+>> Because they don't care. They just put
+everything in, don't optimize it. It's
+not ours. Let's go.
+>> Yeah.
+That yeah. But it's it's weird because
+like
+they also like Elon said that Grok bot
+didn't generate enough revenue based on
+the cost of the usage.
+So there is also that like they had to
+slow down the usage slash capability of
+the model
+to freaking like not bankrupt an empire
+that will take us to Mars, right?
+>> Yeah.
+>> It's
+>> You know that yeah.
+That can that's a big issue.
+>> Yeah, and like the sustainability of AI
+token and like the tokenomics of the AI
+industry.
+>> That's not not optimized.
+>> Nope. And yeah, there's still a lot to
+do. Even if so based on the
+IPO entropic IPO and the S1, you can see
+that the token price is not the same
+between the frontier intelligence and
+the other one. So
+for example, like the
+of the token for Fable or Opus will
+continue to increase or slow down a way
+slower than for example the token price
+for Sony.
+>> Mhm.
+>> So Sony 55 is doing all of my deployment
+in the like the cloud desktop app and
+it's good enough. And yeah, I have Opus
+55 as a orchestrator,
+Sony 55 as the executioner and Fable as
+the audit.
+So the token price for models like Sony
+could
+decrease faster than Opus and Fable.
+>> Mhm. [clears throat]
+>> So maybe there is some
+tokenomics behind that that will make
+the whole model sustainable, because
+again,
+all of the token except Frontier are
+going to zero. And for the big task, big
+brain stuff like brain cure cancer,
+blah blah blah, then the price per token
+will fly, but that's where Entropic can
+make most of his money.
+>> Yeah. Yeah yeah yeah. So those are the
+enterprises, enterprise solutions.
+>> Yeah. Yeah, like if you if you are an
+individual, like you you're going to get
+like a 200 and you have crazy usage, but
+if you have a big corporate, you're
+going to spend like half of your budget
+on
+Entropic
+API keys.
+>> Yes.
+>> That's going to be fun.
+So yeah.
+Okay, so did we talk about Neon? Yes, a
+little bit, but
+Claude Claude, when you edit, maybe we
+went on a tangent. So you can take this
+part and we're going to back out on Neon
+right now.
+>> Yes. [laughter]
+>> Okay, so Peter Yang, one of big
+YouTuber, here we had
+Brian on his channel.
+That was the the guy who hosted Brian.
+Gemini Neon is getting rave view, so I
+made a new video comparing to Opus 55,
+my favorite model for everyday work.
+Takeaway, it's still better at 3D and
+designed for my testing, but Neon is on
+par or better at writing and
+personality, which is a huge
+accomplishment.
+Uh, Gemini four have three models, but
+in reality I think I will use Neon for
+90% of the task.
+The 100 Gemini Ultra subscription is a
+steal. You get Gemini Advanced YouTube
+Premium family, yeah.
+Uh, 100% you will have Amazon Prime and
+you could have some models at some point
+with that. Like that should be fun.
+>> Yeah. It's like getting a bundle.
+>> Yeah.
+Like at free yeah yes.
+>> X does the same thing, right? You get
+you get a X subscription and you get
+Cursor.
+>> Uh, because also they have the compute
+for AI, so then when you have a Twitter
+which is basically a cron app where you
+post some [ __ ] and you upload some
+videos, then you have enough compute for
+that. So it's basically free.
+20 terabyte of storage, okay.
+Damn, that's cool.
+Uh,
+and watch Neon this is a Okay, cool. So
+we could even watch that later. But
+yeah, so watch Peter Yang people. This
+is a good guy.
+[laughter]
+Big YouTuber. You probably follow him
+anyway. But okay, so yeah, I think
+that's
+that also like if Neon is good at
+writing in English, maybe it's good at
+programming because it's basically the
+same [ __ ]
+>> It's all logical. It's just for a
+grammar Following grammar is the same
+thing as following rules in coding.
+>> Exactly. So yeah, there is a there is a
+>> Well, maybe we should just write.
+>> Yes, we should try for next week.
+>> And for sure, if you have the
+subscription,
+>> Yeah.
+>> then just do it.
+>> I yeah, I just have like I took the 20
+20 box one because like say okay
+>> Yeah, so you can create a homepage.
+>> Yeah, basically yes.
+Like review audit my monorepo Hey,
+bye-bye. Ciao.
+>> Done.
+>> See you next week.
+Um, okay, so that's cool. And what else
+do I have here?
+Uh
+I think that's it.
+Uh
+path
+Gemini Neon Yeah, okay um
+I mean artificial intelligence what did
+check it back
+uh Serpas Febro he's here I don't like
+it oh yeah [ __ ] I forgot that
+uh opinion just as well okay we we I
+think we talk about it.
+Okay cool.
+Um
+tank tank tank
+Yeah oh yeah so okay let's let's have
+some but so too so yeah should we is it
+or maybe we can wrap it up.
+>> Yeah also no problem because my
+Let me double check but I think right
+now it's out of usage.
+>> Oh yeah like
+Because at first I thought how big can
+the difference be between the the $30
+and the $200 subscription but it's big.
+>> Yeah.
+>> Yeah yeah yeah.
+First I only got to like 10% per week in
+usage with everything I did and now I'm
+at 100% within two days.
+>> Okay.
+I I went to 100% with my study
+subscription too in 4 hours without
+prompting it.
+>> Yes.
+>> I didn't open it and it was cursor code
+review background task and because I
+have like a
+I ship like 50 pull requests a day on
+different project
+it's got consumed like in 4 hours a
+weekly like crazy.
+And okay we have some chat
+what's up Diggs on Twitch thank you so
+much for joining us. Are you going to
+sell us some views or not?
+Are you real?
+>> Yeah.
+>> Are you human?
+>> One of the bots.
+>> Yeah oh maybe not because like sometimes
+usually they drop the message oh yeah
+bot of you here.
+>> Yeah.
+>> Yeah, so yeah before.
+But bro I think I think that's it right
+like we talk about it we yapped we
+yapped about the models.
+>> Cool and let's hope we got some new
+models for next week so we can do a good
+review.
+>> Yes.
+>> Maybe they update Astra who knows.
+>> Yeah we could we could do
+>> 5.1.1
+>> Yeah I don't think like I think they're
+going to take that time now that
+entropic IPO is done
+and it's below the introduction price so
+yeah.
+>> Yeah I'm happy I didn't buy.
+>> No no no I'm not touching that [ __ ] like
+but also then Jensen did you see the
+stock price for Nvidia?
+>> Yeah yeah because he's back
+he went up
+but that was a big gamble
+because if you bought hoping that he
+would go back
+>> Yeah
+>> because they said so in in South Park
+[laughter]
+if that's your only reason then yeah
+that that was a big gamble.
+>> It is just not and then he's coming back
+and then like the stock jumps like 35%
+and when he's he's leaving he's losing
+like 23%
+>> And I think he even got more stock
+right?
+>> I I don't know exactly that oh did he?
+>> I think he did I'm not sure before I say
+anything stupid about
+he did good.
+>> Okay yeah I mean like the only loser of
+that story is basically his wife.
+>> Yeah yeah yeah well if she gets a
+divorce and 50% then not but
+>> Yeah so at the end he will get less
+shares than before.
+>> Yes.
+[laughter]
+>> But he he could DM Bezos and say well
+how did you manage that bro?
+>> Well
+pay up.
+[laughter]
+>> But okay so I think that's it yeah I
+should be able to Claude should be able
+to make a good video out of it
+okay so what are the final so about
+those three release model like are we
+changing the way we're going to work?
+>> Nope.
+We still using Opus.
+>> Yes yes
+that's it bye everyone. [laughter]
+Yeah but sure like same thing like Opus
+is unbeatable, I still leading. So yeah.
+Love love Fable, a bit too expensive,
+too aggressive on the usage.
+>> Yes.
+>> Opus 55 it is.
+So yeah, that's it. Thank you Mitchell
+for your time. Appreciate it and
+yeah, see you next week. Same time, same
+place. Bye everyone, subscribe, like and
+share the video and see you in the short
+too.
