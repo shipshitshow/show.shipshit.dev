@@ -6,6 +6,7 @@ import { FilterSelect } from '@/components/FilterSelect';
 import { StatCard } from '@/components/StatCard';
 import type { ContentType } from '@/lib/content-library';
 import { formatNumber } from '@/lib/format';
+import { BENCHMARK_2027_NAMED_TOOL_MEDIAN } from '@/lib/funnel-2027';
 import type {
   CohortVerdict,
   GrowthReviewReport,
@@ -198,6 +199,174 @@ export function GrowthReviewClient() {
               </p>
             </div>
           ))}
+        </div>
+      )}
+
+      {report &&
+        (report.namedToolSplit?.length > 0 ||
+          report.shortsLengthSplit?.length > 0) && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="rounded-xl border border-surface-border bg-surface-card p-5 space-y-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <h3 className="text-xs font-semibold uppercase tracking-widest text-text-secondary">
+                  2027 Lever · Named Tool vs Generic
+                </h3>
+                <span className="text-[11px] font-mono text-text-muted">
+                  Main long-form · target ≥{BENCHMARK_2027_NAMED_TOOL_MEDIAN}v
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                {report.namedToolSplit.map((bucket, idx) => (
+                  <div
+                    key={bucket.label}
+                    className={cn(
+                      'rounded-lg border p-3.5 space-y-1',
+                      idx === 0
+                        ? 'border-green-500/25 bg-green-500/5'
+                        : 'border-surface-border bg-surface-elevated/40',
+                    )}
+                  >
+                    <p className="text-[11px] text-text-secondary">
+                      {bucket.label}
+                    </p>
+                    <p className="text-2xl font-bold text-text-primary tabular-nums">
+                      {formatNumber(bucket.medianViews)}
+                      <span className="ml-1 text-xs font-normal text-text-muted">
+                        med
+                      </span>
+                    </p>
+                    <p className="text-[11px] font-mono text-text-muted">
+                      {bucket.count} uploads · {formatNumber(bucket.totalViews)}{' '}
+                      views
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-surface-border bg-surface-card p-5 space-y-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <h3 className="text-xs font-semibold uppercase tracking-widest text-text-secondary">
+                  2027 Lever · Shorts Length Test
+                </h3>
+                <span className="text-[11px] font-mono text-text-muted">
+                  Main Shorts · Jan cap ≤35s
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-2.5">
+                {report.shortsLengthSplit.map((bucket) => (
+                  <div
+                    key={bucket.bucket}
+                    className={cn(
+                      'rounded-lg border p-3 space-y-1',
+                      bucket.bucket === 'under_35s'
+                        ? 'border-green-500/25 bg-green-500/5'
+                        : 'border-surface-border bg-surface-elevated/40',
+                    )}
+                  >
+                    <p className="text-[11px] text-text-secondary">
+                      {bucket.label}
+                    </p>
+                    <p className="text-xl font-bold text-text-primary tabular-nums">
+                      {formatNumber(bucket.medianViews)}
+                      <span className="ml-1 text-[10px] font-normal text-text-muted">
+                        med
+                      </span>
+                    </p>
+                    <p className="text-[10px] font-mono text-text-muted">
+                      {bucket.count} Shorts
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+      {report && report.weeklyFunnel && report.weeklyFunnel.length > 0 && (
+        <div className="rounded-xl border border-surface-border bg-surface-card overflow-hidden">
+          <div className="border-b border-surface-border px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-text-secondary">
+              Weekly Funnel Rollup (Last {report.weeklyFunnel.length} Weeks)
+            </h3>
+            <span className="text-[11px] text-text-muted">
+              1 weekly test = Live + Edited Video + Shorts · benchmark ≥
+              {BENCHMARK_2027_NAMED_TOOL_MEDIAN} long-form views
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-surface-border text-xs text-text-secondary">
+                  <th className="px-4 py-3 text-left font-medium">Week</th>
+                  <th className="px-4 py-3 text-left font-medium">
+                    Anchor Test
+                  </th>
+                  <th className="px-4 py-3 text-right font-medium">Live</th>
+                  <th className="px-4 py-3 text-right font-medium">Video</th>
+                  <th className="px-4 py-3 text-right font-medium">Shorts</th>
+                  <th className="px-4 py-3 text-right font-medium">Total</th>
+                  <th className="px-4 py-3 text-right font-medium">
+                    225+ Gate
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {report.weeklyFunnel.map((wk) => (
+                  <tr
+                    key={wk.weekStart}
+                    className="border-b border-surface-border/50 hover:bg-surface-elevated/40"
+                  >
+                    <td className="px-4 py-2.5 font-mono text-xs text-text-muted">
+                      {wk.weekStart}
+                    </td>
+                    <td className="px-4 py-2.5">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="truncate max-w-xs text-text-primary">
+                          {wk.anchorTitle}
+                        </span>
+                        {wk.hasNamedTool ? (
+                          <span className="rounded border border-green-500/30 bg-green-500/10 px-1.5 py-0.5 text-[10px] font-mono text-green-400 shrink-0">
+                            tool
+                          </span>
+                        ) : (
+                          <span className="rounded border border-surface-border bg-surface-elevated px-1.5 py-0.5 text-[10px] font-mono text-text-muted shrink-0">
+                            generic
+                          </span>
+                        )}
+                      </div>
+                    </td>
+                    <td className="px-4 py-2.5 text-right tabular-nums text-text-secondary">
+                      {wk.liveCount > 0 ? formatNumber(wk.liveViews) : '—'}
+                    </td>
+                    <td className="px-4 py-2.5 text-right tabular-nums text-text-secondary">
+                      {wk.videoCount > 0 ? formatNumber(wk.videoViews) : '—'}
+                    </td>
+                    <td className="px-4 py-2.5 text-right tabular-nums text-text-secondary">
+                      {wk.shortsCount > 0
+                        ? `${formatNumber(wk.shortsViews)} (${wk.shortsCount})`
+                        : '—'}
+                    </td>
+                    <td className="px-4 py-2.5 text-right font-medium tabular-nums text-text-primary">
+                      {formatNumber(wk.totalViews)}
+                    </td>
+                    <td className="px-4 py-2.5 text-right">
+                      <span
+                        className={cn(
+                          'inline-block rounded-full border px-2 py-0.5 text-[10px] font-medium',
+                          wk.meetsBenchmark
+                            ? 'border-green-500/30 bg-green-500/10 text-green-400'
+                            : 'border-accent-red/30 bg-accent-red/10 text-accent-red',
+                        )}
+                      >
+                        {wk.meetsBenchmark ? 'Pass' : 'Below'}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 

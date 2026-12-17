@@ -5,6 +5,12 @@
  * - 7 pipeline gates (covering Vincent's 5 sign-off points in weekly-pipeline.md)
  */
 
+import {
+  type PlannedShortHook,
+  SERIES_TEMPLATES,
+  type SeriesTemplateId,
+} from './funnel-2027';
+
 export type ProductionGateKey =
   | 'board'
   | 'grade_asr'
@@ -48,8 +54,24 @@ export interface HostVerdict {
 
 export interface EpisodePreflight {
   coldOpenHook: string;
+  nextEpisodeTease?: string;
+  proofAsset?: string;
+  seriesTemplate?: SeriesTemplateId | '';
+  shortHooks?: PlannedShortHook[];
   titlePromise: string;
   verdicts: HostVerdict[];
+}
+
+const VALID_SERIES_TEMPLATES = new Set<string>(
+  SERIES_TEMPLATES.map((t) => t.id),
+);
+
+export function defaultShortHooks(): PlannedShortHook[] {
+  return [
+    { hook: '', targetSeconds: 30, toolName: '' },
+    { hook: '', targetSeconds: 30, toolName: '' },
+    { hook: '', targetSeconds: 30, toolName: '' },
+  ];
 }
 
 export interface EpisodeProductionState {
@@ -75,6 +97,10 @@ export function emptyProductionState(date: string): EpisodeProductionState {
     markers: [],
     preflight: {
       coldOpenHook: '',
+      nextEpisodeTease: '',
+      proofAsset: '',
+      seriesTemplate: '',
+      shortHooks: defaultShortHooks(),
       titlePromise: '',
       verdicts: [],
     },
@@ -141,6 +167,35 @@ export function mergeProductionState(
           typeof patch.preflight.coldOpenHook === 'string'
             ? patch.preflight.coldOpenHook.slice(0, 300)
             : base.preflight.coldOpenHook,
+        nextEpisodeTease:
+          typeof patch.preflight.nextEpisodeTease === 'string'
+            ? patch.preflight.nextEpisodeTease.slice(0, 200)
+            : (base.preflight.nextEpisodeTease ?? ''),
+        proofAsset:
+          typeof patch.preflight.proofAsset === 'string'
+            ? patch.preflight.proofAsset.slice(0, 300)
+            : (base.preflight.proofAsset ?? ''),
+        seriesTemplate:
+          typeof patch.preflight.seriesTemplate === 'string' &&
+          (patch.preflight.seriesTemplate === '' ||
+            VALID_SERIES_TEMPLATES.has(patch.preflight.seriesTemplate))
+            ? (patch.preflight.seriesTemplate as SeriesTemplateId | '')
+            : (base.preflight.seriesTemplate ?? ''),
+        shortHooks: Array.isArray(patch.preflight.shortHooks)
+          ? patch.preflight.shortHooks.slice(0, 5).map((item) => ({
+              hook:
+                typeof item?.hook === 'string' ? item.hook.slice(0, 160) : '',
+              targetSeconds:
+                typeof item?.targetSeconds === 'number' &&
+                Number.isFinite(item.targetSeconds)
+                  ? Math.max(5, Math.min(90, Math.round(item.targetSeconds)))
+                  : 30,
+              toolName:
+                typeof item?.toolName === 'string'
+                  ? item.toolName.slice(0, 60)
+                  : '',
+            }))
+          : (base.preflight.shortHooks ?? defaultShortHooks()),
         titlePromise:
           typeof patch.preflight.titlePromise === 'string'
             ? patch.preflight.titlePromise.slice(0, 200)

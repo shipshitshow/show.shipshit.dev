@@ -20,13 +20,22 @@ import { ArrowLeft } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { fetchJson } from '@/lib/fetch-json';
 import {
+  build2027SeriesTopicDraft,
+  type SeriesTemplateId,
+  scoreTrendFor2027,
+} from '@/lib/funnel-2027';
+import {
   describeTopicPersistResult,
   persistTrendTopics,
 } from '@/lib/research-topics';
 import { DeepDivePanel } from './DeepDivePanel';
 import { TrendActionBar } from './TrendActionBar';
 import { TrendCard } from './TrendCard';
-import { type FilterValue, TrendFilters } from './TrendFilters';
+import {
+  type FilterValue,
+  type Trend2027Lens,
+  TrendFilters,
+} from './TrendFilters';
 
 function formatLocalDate(d: Date): string {
   const year = d.getFullYear();
@@ -118,6 +127,7 @@ export function TrendsView() {
       ? chosenItemId
       : (items[0]?.id ?? null);
   const [sourceFilter, setSourceFilter] = useState<FilterValue>('all');
+  const [lensFilter, setLensFilter] = useState<Trend2027Lens>('all');
   const [sortMode, setSortMode] = useState<TrendSortMode>('recommended');
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [deepDiveItems, setDeepDiveItems] = useState<TrendItem[]>([]);
@@ -139,12 +149,20 @@ export function TrendsView() {
   } | null>(null);
 
   const filteredItems = useMemo(() => {
-    const base =
+    const bySource =
       sourceFilter === 'all'
         ? items
         : items.filter((item) => item.source === sourceFilter);
-    return sortTrendItemsBy(base, sortMode);
-  }, [items, sourceFilter, sortMode]);
+    const byLens =
+      lensFilter === 'all'
+        ? bySource
+        : bySource.filter((item) => {
+            const tier = scoreTrendFor2027(item).tier;
+            if (lensFilter === 'test_ready') return tier === 'test_ready';
+            return tier === 'test_ready' || tier === 'named_tool';
+          });
+    return sortTrendItemsBy(byLens, sortMode);
+  }, [items, lensFilter, sourceFilter, sortMode]);
 
   const PAGE_SIZE = 15;
   const totalPages = Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE));
@@ -185,6 +203,29 @@ export function TrendsView() {
 
     return nextCounts;
   }, [items]);
+
+  const lensCounts = useMemo(() => {
+    const base =
+      sourceFilter === 'all'
+        ? items
+        : items.filter((item) => item.source === sourceFilter);
+    let namedTool = 0;
+    let testReady = 0;
+    for (const item of base) {
+      const tier = scoreTrendFor2027(item).tier;
+      if (tier === 'test_ready') {
+        testReady++;
+        namedTool++;
+      } else if (tier === 'named_tool') {
+        namedTool++;
+      }
+    }
+    return {
+      all: base.length,
+      named_tool: namedTool,
+      test_ready: testReady,
+    };
+  }, [items, sourceFilter]);
 
   const sourceSummary = useMemo(() => {
     if (!sources) return null;
@@ -432,6 +473,47 @@ export function TrendsView() {
     addToLivestream([item]);
   }
 
+  async function handlePromoteWithTemplate(
+    item: TrendItem,
+    templateId: SeriesTemplateId,
+  ) {
+    if (addingToLivestream) return;
+    setAddingToLivestream(true);
+    setAddFeedback(null);
+    const draft = build2027SeriesTopicDraft(templateId, item);
+    try {
+      const res = await fetch('/api/topics', {
+        body: JSON.stringify({
+          content: draft.body,
+          date: targetDate,
+          slug: slugify(draft.title),
+          source: draft.source,
+          title: draft.title,
+        }),
+        headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error ?? `Save failed (${res.status})`);
+      }
+      setAddedIds((prev) => new Set([...prev, item.id]));
+      setAddFeedback({
+        message: `Promoted “${draft.title}” to the ${targetDate} show backlog.`,
+        tone: 'success',
+      });
+    } catch (e) {
+      setAddFeedback({
+        message:
+          e instanceof Error ? e.message : 'Could not promote with template.',
+        retryItems: [],
+        tone: 'error',
+      });
+    } finally {
+      setAddingToLivestream(false);
+    }
+  }
+
   function handleRefresh() {
     setSelectedIds(new Set());
     setActiveItemId(null);
@@ -509,6 +591,12 @@ export function TrendsView() {
                   setPage(0);
                 }}
                 counts={counts}
+                lens={lensFilter}
+                lensCounts={lensCounts}
+                onLensChange={(value) => {
+                  setLensFilter(value);
+                  setPage(0);
+                }}
                 sort={sortMode}
                 onSortChange={(value) => {
                   setSortMode(value);
@@ -620,6 +708,7 @@ export function TrendsView() {
             query={deepDiveQuery}
             onToggleActive={(item) => toggleSelection(item.id)}
             onAddToLivestream={handleAddSingleToLivestream}
+            onPromoteWithTemplate={handlePromoteWithTemplate}
           />
         </section>
       </div>
