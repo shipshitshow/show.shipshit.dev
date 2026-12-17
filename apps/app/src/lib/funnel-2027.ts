@@ -232,10 +232,15 @@ export function build2027SeriesTopicDraft(
     `- **Named tool(s):** ${score.namedTools.length > 0 ? score.namedTools.join(', ') : 'TBD — name a real tool before locking'}`,
     `- **Source:** [${item.title}](${item.url})`,
     '',
-    '## Before Going Live (30-Min Test)',
+    '## Before Recording (30-Min Test)',
     '- [ ] Run one real business job with this tool',
     '- [ ] Capture proof (screenshot, invoice, bill, or failure)',
     '- [ ] Lock Vincent & Mitchell 1-line verdicts (find the split)',
+    '- [ ] Shoot the 20–30s Cold Open LAST (2–3 takes once the best result is known)',
+    '',
+    '## End-Screen Bridge & Next-Week Tease (10s close)',
+    '- **Watch next (end screen + pinned comment):** Link to our closest related tool test',
+    '- **Next week tease:** Name the exact tool + business job we are testing next week',
     '',
     '## Planned Shorts (20–35s cap, tool name in first 2s)',
     `1. **Short 1:** "${primaryTool} just replaced [job] — here is the real result."`,
@@ -308,6 +313,7 @@ export function evaluatePreflightReadiness(
   const titleLen = input.episodeTitle.trim().length;
   const coldOpenWords = wordCount(input.coldOpenHook);
   const proofFilled = (input.proofAsset ?? '').trim().length > 0;
+  const teaseFilled = (input.nextEpisodeTease ?? '').trim().length > 0;
 
   const filledVerdicts = input.verdicts.filter(
     (v) => isFilledVerdict(v.vincent) && isFilledVerdict(v.mitchell),
@@ -372,6 +378,14 @@ export function evaluatePreflightReadiness(
       id: 'short_hooks',
       label: `3 Short hooks (≤${SHORTS_JAN_TEST_MAX_SECONDS}s)`,
       passed: validShortHooks >= 3,
+    },
+    {
+      detail: teaseFilled
+        ? 'End-screen bridge & next-week tease locked'
+        : 'Add 10s bridge to a related video + next week’s tool test',
+      id: 'next_episode_tease',
+      label: 'End-screen bridge & next tease',
+      passed: teaseFilled,
     },
   ];
 

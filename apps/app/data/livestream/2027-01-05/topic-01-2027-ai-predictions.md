@@ -215,7 +215,9 @@ Fill one line per host before going live. Mark `Split` where predictions clash �
 - **The answer:** ChatGPT or Claude, one line per host.
 - **Monday action (11 Jan):** one job each host hands to one tool.
 - **Still unknown:** when Duet reaches Europe, and whether prices hold.
-- **Next week:** name the one tool and the one job we test.
+- **End-screen bridge (10 s verbal handoff + pinned comment):** Point viewers directly to *Grok Bot Finds Customers While I Sleep* ("If you want to see an AI assistant actually running a business job end-to-end, watch this next — we let Grok Bot hunt leads overnight and showed the real numbers.").
+- **Next week tease:** Name the exact tool and job we test next week ("Next week we follow up on Grok Bot's leads — did any of them actually buy?").
+- **Cold Open (shoot LAST, 2–3 takes):** Right after wrapping, shoot the 20–30 s Cold Open straight to lens using the sharpest pick and number from the recording, and splice it at `0:00`.
 
 ## After the Show — Parking Lot
 
@@ -225,12 +227,12 @@ Fill one line per host before going live. Mark `Split` where predictions clash �
 
 ## On-Air Checklist
 
-- [ ] Check stream, audio, and chat **before** going live — zero tech checks on air.
-- [ ] Approve one Cold Open first sentence (under 15s, said to the lens right after the 30s countdown).
+- [ ] Check cameras, audio, and screen-share **before** recording — zero tech checks on camera (record offline, not public live).
 - [ ] Morning-of refresh (5 Jan): re-read every row of the Four Assistants table and anything marked `CHECK BEFORE SAYING`.
 - [ ] Each host has one real result from one tool, with private details hidden.
-- [ ] Write each host's 3 bets before live; lean into `Split` bets.
+- [ ] Write each host's 3 bets before recording; lean into `Split` bets.
 - [ ] Open every segment on a firsthand story + one number before pulling up a link.
 - [ ] Every source on screen has been opened by both hosts; drop anything unread.
-- [ ] Re-hook every 8–10 minutes and read one chat question per segment aloud.
-- [ ] End on the verdicts before any after-show catch-up.
+- [ ] Re-hook every 8–10 minutes.
+- [ ] End on the verdicts, then deliver the 10 s **End-Screen Bridge** + **Next-Week Tease**.
+- [ ] **Shoot the 20–30 s Cold Open LAST** (2–3 takes straight to lens once the best result is locked) for `0:00`.

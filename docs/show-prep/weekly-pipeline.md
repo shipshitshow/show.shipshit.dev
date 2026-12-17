@@ -35,26 +35,36 @@ public. Nothing else waits on him.
    `bun run show:prep save --store local --file <draft.json> --if-revision new`
    ([local-show-preparation.md](../local-show-preparation.md)).
 3. Name 3–5 Shorts angles inside the segments, each with a claim, evidence,
-   the opposing read and a payoff. Carry their cues into `$cues`.
-4. Before going live, Vincent and Mitchell each write a one-line verdict per
-   segment and approve the first sentence. The board marks the segments where they
-   differ. Nobody writes a view for a host.
-5. Livestream thumbnail: red asterisk, per placement.md.
+   the opposing read and a payoff (Jan test: 20–35 s cap, tool name in first 2 s). Carry their cues into `$cues`.
+4. Before recording, Vincent and Mitchell each write a one-line verdict per
+   segment, attach firsthand proof (screen, bill, leads, or failure), and lock
+   the **End-Screen Bridge + Next-Week Tease** (which existing video to point to
+   at close + next week's named tool and job). The board marks the segments
+   where they differ. Nobody writes a view for a host.
+5. Episode thumbnail: white asterisk (`video`), per placement.md.
    - **Gate:** Vincent approves the board.
 
-## 2. Record day
+## 2. Record day (pre-recorded offline; Members-Only live at 500 subs)
 
-1. Check stream, audio and chat before going live, with `$cues` and the on-air
-   checklist open. The countdown is deliberate; the first sentence follows it
-   directly. Stream. Then put the recording at
+1. Check cameras, audio and screen-share **before** hitting record — zero tech
+   checks on camera. Record offline (no public livestream on `@ShipShitShow`;
+   raw livestreams return as Members-Only once the channel hits 500 subs / 3,000
+   watch hours).
+2. **Shoot the Cold Open last:** Once the episode wraps and you know the best
+   result and sharpest line, record 2–3 punchy takes of the 20–30 s intro
+   straight to lens and splice the best one at `0:00`.
+3. **End-Screen Bridge:** Close every recording with a 10 s verbal bridge to a
+   specific existing video (clickable end screen + pinned comment) and name next
+   week's tool + job.
+4. Put the recording at
    `~/content/brands/shipshitshow/projects/<YYYY-MM-DD>_<YYMMDD>/raw/` and create the projects:
    `python3 editing/scripts/workspace.py init <YYMMDD>/video`, plus
    one `init <YYMMDD>/shorts/<NN-slug>` per Short (this also creates
    `episode.json`).
-2. Fill `episode.json` with the livestream ID.
-3. Transcribe it to `raw/transcript.txt` and fix ASR names (Genfeed, Grok,
+5. Fill `episode.json` with the episode metadata.
+6. Transcribe it to `raw/transcript.txt` and fix ASR names (Genfeed, Grok,
    Claude, PHP, Cloudflare).
-4. Correct the colour once per recording:
+7. Correct the colour once per recording:
    `/usr/local/bin/python3 editing/scripts/grade/grade.py run <YYMMDD>`.
    It measures the recording's own footage (no fixed look), writes a
    corrected copy beside the recording in `raw/` and prints each host's skin
@@ -114,8 +124,9 @@ public. Nothing else waits on him.
    Spell-check it before upload.
 2. Run `bun run youtube:upload --file <video> --meta <meta.json> --channel
    main|clips --dry-run`, then run the same command without `--dry-run`.
-   Uploads go up private. The recap and the Shorts all go to main
-   (Vincent, 10 Nov 2026). The clips channel still exists but isn't maintained.
+   Uploads go up private. Flagship edited episodes and the best 3 Shorts/week
+   go to `main`; high-volume/experimental/raw stream Shorts go to a separate
+   clips channel so `@ShipShitShow` stays clean (Vincent, 17 Dec 2026).
 3. Record each video ID in `episode.json` (`youtube.video`,
    `youtube.shorts.<slug>`).
 4. Link each Short to the full episode: put the episode link in its
@@ -134,8 +145,11 @@ public. Nothing else waits on him.
    LinkedIn as it is.
 3. After 7 days, compare views against the inventory median
    ([growth checklist](growth-checklist.md)).
-4. Run `$coach` on the stream's transcript for each host's one-page scorecard.
+4. Run `$coach` on the episode's transcript for each host's one-page scorecard.
    It stays in the episode folder (`<media root>/projects/<YYYY-MM-DD>_<YYMMDD>/coach.md`), not in git.
+5. **Annual channel hygiene (December):** Propose unlisting public long-form
+   uploads under 50 views and older than 28 days (plus duplicate raw lives).
+   Never delete; wait for Vincent's explicit go-ahead on the list.
 
 ## Open (6 Nov 2026)
 

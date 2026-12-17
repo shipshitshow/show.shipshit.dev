@@ -50,14 +50,16 @@ describe('funnel-2027', () => {
     });
     expect(draft.title.length).toBeLessThanOrEqual(45);
     expect(draft.title).toContain('Claude');
+    expect(draft.body).toContain('End-Screen Bridge & Next-Week Tease');
     expect(draft.body).toContain('Planned Shorts (20–35s cap');
     expect(draft.source).toBe('https://example.com/compare');
   });
 
-  it('evaluates pre-flight readiness across all 6 gates', () => {
+  it('evaluates pre-flight readiness across all 7 gates', () => {
     const incomplete = evaluatePreflightReadiness({
       coldOpenHook: '',
       episodeTitle: '2026: The Year AI Changed Everything',
+      nextEpisodeTease: '',
       proofAsset: '',
       shortHooks: [],
       titlePromise: '',
@@ -70,6 +72,8 @@ describe('funnel-2027', () => {
       coldOpenHook:
         'ChatGPT and Claude both want your inbox. Here is which one earned it.',
       episodeTitle: 'ChatGPT vs Claude: 2027 Picks',
+      nextEpisodeTease:
+        'Watch Grok Bot Finds Customers next; next week we audit our Grok Bot bill.',
       proofAsset: 'https://show.shipshit.dev/proof/bill.png',
       shortHooks: [
         {
@@ -99,6 +103,6 @@ describe('funnel-2027', () => {
       ],
     });
     expect(complete.ready).toBe(true);
-    expect(complete.passedCount).toBe(6);
+    expect(complete.passedCount).toBe(7);
   });
 });
