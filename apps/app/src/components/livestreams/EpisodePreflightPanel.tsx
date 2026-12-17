@@ -12,12 +12,20 @@ import {
 } from '@shipshitshow/ui';
 import { useState } from 'react';
 import {
+  defaultShortHooks,
   type EpisodeProductionState,
   type HostVerdict,
   PRODUCTION_GATES,
   type ProductionGateKey,
   type ProductionGateStatus,
 } from '@/lib/episode-production';
+import {
+  evaluatePreflightReadiness,
+  type PlannedShortHook,
+  SERIES_TEMPLATES,
+  type SeriesTemplateId,
+  SHORTS_JAN_TEST_MAX_SECONDS,
+} from '@/lib/funnel-2027';
 
 const GATE_STATUSES: Array<{ label: string; value: ProductionGateStatus }> = [
   { label: 'Pending', value: 'pending' },
@@ -49,12 +57,24 @@ function ensureVerdicts(
   return result;
 }
 
+function ensureShortHooks(saved?: PlannedShortHook[]): PlannedShortHook[] {
+  const defaults = defaultShortHooks();
+  if (!saved || saved.length === 0) return defaults;
+  const copy = saved.map((s) => ({ ...s }));
+  while (copy.length < 3) {
+    copy.push({ hook: '', targetSeconds: 30, toolName: '' });
+  }
+  return copy;
+}
+
 export function EpisodePreflightPanel({
+  episodeTitle = '',
   initialState,
   isWritable,
   slug,
   topicTitles,
 }: {
+  episodeTitle?: string;
   initialState: EpisodeProductionState;
   isWritable: boolean;
   slug: string;
@@ -64,6 +84,10 @@ export function EpisodePreflightPanel({
     ...initialState,
     preflight: {
       ...initialState.preflight,
+      nextEpisodeTease: initialState.preflight.nextEpisodeTease ?? '',
+      proofAsset: initialState.preflight.proofAsset ?? '',
+      seriesTemplate: initialState.preflight.seriesTemplate ?? '',
+      shortHooks: ensureShortHooks(initialState.preflight.shortHooks),
       verdicts: ensureVerdicts(initialState.preflight.verdicts, topicTitles),
     },
   }));
@@ -96,6 +120,10 @@ export function EpisodePreflightPanel({
         ...body.state,
         preflight: {
           ...body.state.preflight,
+          nextEpisodeTease: body.state.preflight.nextEpisodeTease ?? '',
+          proofAsset: body.state.preflight.proofAsset ?? '',
+          seriesTemplate: body.state.preflight.seriesTemplate ?? '',
+          shortHooks: ensureShortHooks(body.state.preflight.shortHooks),
           verdicts: ensureVerdicts(body.state.preflight.verdicts, topicTitles),
         },
       });
@@ -129,6 +157,36 @@ export function EpisodePreflightPanel({
     }));
   }
 
+  function updateShortHook(
+    index: number,
+    field: keyof PlannedShortHook,
+    value: string | number,
+  ) {
+    setState((prev) => {
+      const hooks = ensureShortHooks(prev.preflight.shortHooks);
+      return {
+        ...prev,
+        preflight: {
+          ...prev.preflight,
+          shortHooks: hooks.map((item, i) =>
+            i === index ? { ...item, [field]: value } : item,
+          ),
+        },
+      };
+    });
+  }
+
+  const readiness = evaluatePreflightReadiness({
+    coldOpenHook: state.preflight.coldOpenHook,
+    episodeTitle,
+    nextEpisodeTease: state.preflight.nextEpisodeTease,
+    proofAsset: state.preflight.proofAsset,
+    shortHooks: state.preflight.shortHooks,
+    titlePromise: state.preflight.titlePromise,
+    verdicts: state.preflight.verdicts,
+  });
+  const shortHooks = ensureShortHooks(state.preflight.shortHooks);
+
   const approvedSignoffs = PRODUCTION_GATES.filter(
     (g) => g.signoff && state.gates[g.key] === 'approved',
   ).length;
@@ -136,6 +194,55 @@ export function EpisodePreflightPanel({
 
   return (
     <div className="space-y-8">
+      <section className="rounded-xl border border-surface-border bg-surface-card p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold text-text-primary">
+              2027 Pre-Flight Readiness
+            </h2>
+            <p className="text-xs text-text-muted">
+              Lock the named tool, firsthand proof, host split, and 3 Short
+              hooks (≤{SHORTS_JAN_TEST_MAX_SECONDS}s) before going live.
+            </p>
+          </div>
+          <span
+            className={cn(
+              'rounded-full border px-2.5 py-1 text-xs font-mono',
+              readiness.ready
+                ? 'border-green-500/30 bg-green-500/10 text-green-400'
+                : 'border-amber-500/30 bg-amber-500/10 text-amber-300',
+            )}
+          >
+            {readiness.passedCount}/{readiness.totalCount} ready
+          </span>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {readiness.checks.map((check) => (
+            <div
+              key={check.id}
+              className={cn(
+                'rounded-lg border px-3 py-2 text-xs',
+                check.passed
+                  ? 'border-green-500/20 bg-green-500/5 text-text-primary'
+                  : 'border-surface-border bg-surface-elevated/40 text-text-secondary',
+              )}
+            >
+              <div className="flex items-center gap-2 font-medium">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'size-1.5 rounded-full shrink-0',
+                    check.passed ? 'bg-green-400' : 'bg-accent-red',
+                  )}
+                />
+                <span className="truncate">{check.label}</span>
+              </div>
+              <p className="mt-1 text-[11px] text-text-muted">{check.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="rounded-xl border border-surface-border bg-surface-card p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -197,6 +304,134 @@ export function EpisodePreflightPanel({
               }
             />
           </label>
+          <div className="space-y-1">
+            <span className="text-[10px] uppercase tracking-widest text-text-muted">
+              2027 Series Template
+            </span>
+            <Select
+              disabled={!isWritable}
+              value={state.preflight.seriesTemplate || 'none'}
+              onValueChange={(value) =>
+                setState((prev) => ({
+                  ...prev,
+                  preflight: {
+                    ...prev.preflight,
+                    seriesTemplate:
+                      value === 'none' ? '' : (value as SeriesTemplateId),
+                  },
+                }))
+              }
+            >
+              <SelectTrigger
+                aria-label="2027 Series Template"
+                className="h-9 text-xs"
+              >
+                <SelectValue placeholder="Choose repeatable format…" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="none">No template selected</SelectItem>
+                {SERIES_TEMPLATES.map((tpl) => (
+                  <SelectItem key={tpl.id} value={tpl.id}>
+                    {tpl.label} — {tpl.titlePattern}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <label className="space-y-1">
+            <span className="text-[10px] uppercase tracking-widest text-text-muted">
+              Firsthand proof (screen, bill, leads, or failure)
+            </span>
+            <Input
+              disabled={!isWritable}
+              placeholder="e.g. Stripe invoice screenshot, Grok Bot lead sheet, or live demo URL"
+              value={state.preflight.proofAsset ?? ''}
+              onChange={(e) =>
+                setState((prev) => ({
+                  ...prev,
+                  preflight: {
+                    ...prev.preflight,
+                    proofAsset: e.target.value,
+                  },
+                }))
+              }
+            />
+          </label>
+          <label className="space-y-1 md:col-span-2">
+            <span className="text-[10px] uppercase tracking-widest text-text-muted">
+              Next-week tease (named at close to build returning viewers)
+            </span>
+            <Input
+              disabled={!isWritable}
+              placeholder="Next week we test [Tool] on [Business Job] — subscribe so you see the bill."
+              value={state.preflight.nextEpisodeTease ?? ''}
+              onChange={(e) =>
+                setState((prev) => ({
+                  ...prev,
+                  preflight: {
+                    ...prev.preflight,
+                    nextEpisodeTease: e.target.value,
+                  },
+                }))
+              }
+            />
+          </label>
+        </div>
+
+        <div className="space-y-2.5 pt-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="text-[10px] font-semibold uppercase tracking-widest text-text-muted">
+              Planned Shorts Hooks (Jan test: 20–{SHORTS_JAN_TEST_MAX_SECONDS}s
+              cap, tool name in first 2s)
+            </h3>
+          </div>
+          <div className="space-y-2">
+            {shortHooks.map((item, index) => {
+              const overCap = item.targetSeconds > SHORTS_JAN_TEST_MAX_SECONDS;
+              return (
+                <div
+                  key={index}
+                  className="grid gap-2 rounded-lg border border-surface-border bg-surface-elevated/30 p-2.5 md:grid-cols-[1fr_140px_84px]"
+                >
+                  <Input
+                    disabled={!isWritable}
+                    placeholder={`Short #${index + 1} opening line (first 2s)…`}
+                    value={item.hook}
+                    onChange={(e) =>
+                      updateShortHook(index, 'hook', e.target.value)
+                    }
+                  />
+                  <Input
+                    disabled={!isWritable}
+                    placeholder="Named tool"
+                    value={item.toolName}
+                    onChange={(e) =>
+                      updateShortHook(index, 'toolName', e.target.value)
+                    }
+                  />
+                  <Input
+                    type="number"
+                    min={10}
+                    max={90}
+                    disabled={!isWritable}
+                    aria-label={`Short ${index + 1} target seconds`}
+                    className={cn(
+                      'font-mono text-right',
+                      overCap && 'border-accent-red text-accent-red',
+                    )}
+                    value={item.targetSeconds}
+                    onChange={(e) =>
+                      updateShortHook(
+                        index,
+                        'targetSeconds',
+                        Number(e.target.value) || 30,
+                      )
+                    }
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {state.preflight.verdicts.length > 0 && (

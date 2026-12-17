@@ -84,6 +84,7 @@ export default async function NextShowPage() {
       </nav>
 
       <EpisodePreflightPanel
+        episodeTitle={show.title}
         initialState={production}
         isWritable={isWritable}
         slug={show.slug}

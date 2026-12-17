@@ -5,6 +5,7 @@ import { Button } from '@shipshitshow/ui';
 import { formatDistanceToNow } from 'date-fns';
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
+import { scoreTrendFor2027 } from '@/lib/funnel-2027';
 import { SourceLogo } from './SourceLogo';
 
 interface TrendCardProps {
@@ -41,6 +42,7 @@ export function TrendCard({
   const timeAgo = formatDistanceToNow(new Date(item.timestamp), {
     addSuffix: true,
   });
+  const score2027 = scoreTrendFor2027(item);
 
   return (
     <div
@@ -100,6 +102,22 @@ export function TrendCard({
             {(item.outlierScore ?? 0) >= 2 && (
               <span className="rounded bg-green-500/15 px-1.5 py-0.5 text-[10px] font-mono text-green-400">
                 {item.outlierScore}x median
+              </span>
+            )}
+            {score2027.tier === 'test_ready' && (
+              <span
+                title={score2027.reason}
+                className="rounded border border-green-500/30 bg-green-500/10 px-1.5 py-0.5 text-[10px] font-mono text-green-400"
+              >
+                Test-ready · {score2027.namedTools[0]}
+              </span>
+            )}
+            {score2027.tier === 'named_tool' && (
+              <span
+                title={score2027.reason}
+                className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-mono text-amber-300"
+              >
+                Tool · {score2027.namedTools[0]}
               </span>
             )}
             {item.coveredBy && (

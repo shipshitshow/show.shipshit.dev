@@ -6,6 +6,11 @@ import { formatDistanceToNow } from 'date-fns';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CopyButton } from '@/components/CopyButton';
+import {
+  SERIES_TEMPLATES,
+  type SeriesTemplateId,
+  scoreTrendFor2027,
+} from '@/lib/funnel-2027';
 import { SourceLogo } from './SourceLogo';
 import { TrendCard } from './TrendCard';
 
@@ -41,6 +46,10 @@ interface DeepDivePanelProps {
   query: string | null;
   onToggleActive: (item: TrendItem) => void;
   onAddToLivestream: (item: TrendItem) => void;
+  onPromoteWithTemplate?: (
+    item: TrendItem,
+    templateId: SeriesTemplateId,
+  ) => void;
 }
 
 export function DeepDivePanel({
@@ -58,6 +67,7 @@ export function DeepDivePanel({
   query,
   onToggleActive,
   onAddToLivestream,
+  onPromoteWithTemplate,
 }: DeepDivePanelProps) {
   if (loading) {
     return (
@@ -238,6 +248,56 @@ export function DeepDivePanel({
                   'No inline preview for this source. Open the original content to read the full post.'}
               </p>
             </div>
+
+            {onPromoteWithTemplate &&
+              (() => {
+                const score2027 = scoreTrendFor2027(activeItem);
+                return (
+                  <div className="rounded-lg border border-surface-border bg-surface-elevated/40 p-3 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-[10px] font-semibold uppercase tracking-widest text-text-secondary">
+                        2027 Series Promotion
+                      </span>
+                      <span
+                        className={`rounded-full border px-2 py-0.5 text-[10px] font-mono ${
+                          score2027.tier === 'test_ready'
+                            ? 'border-green-500/30 bg-green-500/10 text-green-400'
+                            : score2027.tier === 'named_tool'
+                              ? 'border-amber-500/30 bg-amber-500/10 text-amber-300'
+                              : 'border-surface-border bg-surface-elevated text-text-muted'
+                        }`}
+                      >
+                        {score2027.reason}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {SERIES_TEMPLATES.map((tpl) => {
+                        const isSuggested =
+                          tpl.id === score2027.suggestedTemplateId;
+                        return (
+                          <Button
+                            key={tpl.id}
+                            type="button"
+                            size="sm"
+                            variant={isSuggested ? 'accent' : 'default'}
+                            disabled={adding}
+                            title={tpl.titlePattern}
+                            className="h-auto justify-start px-2.5 py-1.5 text-left text-[11px]"
+                            onClick={() =>
+                              onPromoteWithTemplate(activeItem, tpl.id)
+                            }
+                          >
+                            <span className="truncate">
+                              {tpl.label}
+                              {isSuggested ? ' ★' : ''}
+                            </span>
+                          </Button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })()}
 
             <div className="flex flex-wrap items-center gap-2">
               <a

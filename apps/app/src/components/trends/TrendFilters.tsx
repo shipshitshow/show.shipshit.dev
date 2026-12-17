@@ -5,6 +5,7 @@ import type { TrendSource } from '@shipshitshow/types';
 import { FilterSelect } from '@/components/FilterSelect';
 
 type FilterValue = 'all' | TrendSource;
+type Trend2027Lens = 'all' | 'named_tool' | 'test_ready';
 
 const FILTERS: FilterValue[] = [
   'all',
@@ -38,6 +39,9 @@ interface TrendFiltersProps {
   active: FilterValue;
   onChange: (value: FilterValue) => void;
   counts: Partial<Record<FilterValue, number>>;
+  lens?: Trend2027Lens;
+  lensCounts?: Partial<Record<Trend2027Lens, number>>;
+  onLensChange?: (value: Trend2027Lens) => void;
   sort?: TrendSortMode;
   onSortChange?: (value: TrendSortMode) => void;
 }
@@ -46,6 +50,9 @@ export function TrendFilters({
   active,
   onChange,
   counts,
+  lens = 'all',
+  lensCounts,
+  onLensChange,
   sort = 'recommended',
   onSortChange,
 }: TrendFiltersProps) {
@@ -60,6 +67,27 @@ export function TrendFilters({
           value,
         }))}
       />
+      {onLensChange && (
+        <FilterSelect
+          label="2027 Lens"
+          value={lens}
+          onChange={onLensChange}
+          options={[
+            {
+              label: `All trends · ${lensCounts?.all ?? counts.all ?? 0}`,
+              value: 'all',
+            },
+            {
+              label: `Test-ready (tool + job) · ${lensCounts?.test_ready ?? 0}`,
+              value: 'test_ready',
+            },
+            {
+              label: `Named tool (5×) · ${lensCounts?.named_tool ?? 0}`,
+              value: 'named_tool',
+            },
+          ]}
+        />
+      )}
       {onSortChange && (
         <FilterSelect
           label="Sort"
@@ -72,4 +100,4 @@ export function TrendFilters({
   );
 }
 
-export type { FilterValue };
+export type { FilterValue, Trend2027Lens };

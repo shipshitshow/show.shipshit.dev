@@ -7,6 +7,11 @@
  */
 import type { ContentType } from './content-library';
 import { classifyUpload, OUTLIER_THRESHOLD } from './content-library';
+import {
+  BENCHMARK_2027_NAMED_TOOL_MEDIAN,
+  detectNamedTools,
+  SHORTS_JAN_TEST_MAX_SECONDS,
+} from './funnel-2027';
 import { aggregateReach, type VideoReachSnapshot } from './video-reach';
 import type { VideoStat } from './video-stats';
 import {
@@ -21,8 +26,10 @@ export interface GrowthVideoRow {
   ageDays: number;
   channel: 'main' | 'clips';
   ctr: number | null;
+  durationSeconds: number;
   impressions: number | null;
   likesPerThousand: number | null;
+  namedTools: string[];
   peerCount: number;
   peerRatio: number | null;
   publishedAt: string;
@@ -76,14 +83,46 @@ export interface BeforeAfterCtr {
   videoId: string;
 }
 
+export interface NamedToolSplitBucket {
+  count: number;
+  label: string;
+  medianViews: number;
+  totalViews: number;
+}
+
+export interface ShortsLengthBucket {
+  bucket: 'under_35s' | '36_to_60s' | 'over_60s';
+  count: number;
+  label: string;
+  medianViews: number;
+  totalViews: number;
+}
+
+export interface WeeklyFunnelRow {
+  anchorTitle: string;
+  hasNamedTool: boolean;
+  liveCount: number;
+  liveViews: number;
+  meetsBenchmark: boolean;
+  shortsCount: number;
+  shortsViews: number;
+  totalViews: number;
+  videoCount: number;
+  videoViews: number;
+  weekStart: string;
+}
+
 export interface GrowthReviewReport {
   formatBreakdown: FormatBreakdown[];
   generatedAt: string;
   historyDaysTracked: number;
+  namedToolSplit: NamedToolSplitBucket[];
   rows: GrowthVideoRow[];
   shortsFunnelGaps: ShortsFunnelGap[];
+  shortsLengthSplit: ShortsLengthBucket[];
   statsFetchedAt: string | null;
   unlistCandidates: UnlistCandidate[];
+  weeklyFunnel: WeeklyFunnelRow[];
 }
 
 const MIN_AGE_FOR_VERDICT_DAYS = 7;
@@ -101,6 +140,16 @@ function median(values: number[]): number {
 function shiftDay(isoDay: string, delta: number): string {
   const date = new Date(`${isoDay}T00:00:00Z`);
   date.setUTCDate(date.getUTCDate() + delta);
+  return date.toISOString().slice(0, 10);
+}
+
+/** Monday (YYYY-MM-DD) of the ISO week containing `isoDate`. */
+function weekStartMonday(isoDate: string): string {
+  const day = isoDate.slice(0, 10);
+  const date = new Date(`${day}T00:00:00Z`);
+  if (!Number.isFinite(date.getTime())) return day;
+  const dow = (date.getUTCDay() + 6) % 7;
+  date.setUTCDate(date.getUTCDate() - dow);
   return date.toISOString().slice(0, 10);
 }
 
@@ -233,8 +282,10 @@ export function buildGrowthReview({
         ageDays: entry.ageDays,
         channel: entry.channel,
         ctr: r ? Number(r.ctr.toFixed(1)) : null,
+        durationSeconds: entry.stat.durationSeconds ?? 0,
         impressions: r ? r.impressions : null,
         likesPerThousand,
+        namedTools: detectNamedTools(title),
         peerCount: peers.length,
         peerRatio,
         publishedAt: entry.publishedAt,
@@ -321,13 +372,120 @@ export function buildGrowthReview({
     for (const day of Object.keys(perDay)) uniqueDays.add(day);
   }
 
+  // 2027 Lever 1: Named tool vs generic long-form uploads (main channel)
+  const mainLongForm = rows.filter(
+    (row) => row.channel === 'main' && row.type !== 'short',
+  );
+  const namedRows = mainLongForm.filter((row) => row.namedTools.length > 0);
+  const genericRows = mainLongForm.filter((row) => row.namedTools.length === 0);
+  const namedToolSplit: NamedToolSplitBucket[] = [
+    {
+      count: namedRows.length,
+      label: 'Named tool in title',
+      medianViews: Math.round(median(namedRows.map((r) => r.views))),
+      totalViews: namedRows.reduce((sum, r) => sum + r.views, 0),
+    },
+    {
+      count: genericRows.length,
+      label: 'Generic / no tool',
+      medianViews: Math.round(median(genericRows.map((r) => r.views))),
+      totalViews: genericRows.reduce((sum, r) => sum + r.views, 0),
+    },
+  ];
+
+  // 2027 Lever 2: Shorts length test (<=35s vs 36-60s vs >60s, main channel)
+  const mainShorts = rows.filter(
+    (row) => row.channel === 'main' && row.type === 'short',
+  );
+  const shortUnder35 = mainShorts.filter(
+    (r) =>
+      r.durationSeconds > 0 && r.durationSeconds <= SHORTS_JAN_TEST_MAX_SECONDS,
+  );
+  const short36To60 = mainShorts.filter(
+    (r) =>
+      r.durationSeconds > SHORTS_JAN_TEST_MAX_SECONDS &&
+      r.durationSeconds <= 60,
+  );
+  const shortOver60 = mainShorts.filter((r) => r.durationSeconds > 60);
+  const shortsLengthSplit: ShortsLengthBucket[] = [
+    {
+      bucket: 'under_35s',
+      count: shortUnder35.length,
+      label: `≤${SHORTS_JAN_TEST_MAX_SECONDS}s (Jan test)`,
+      medianViews: Math.round(median(shortUnder35.map((r) => r.views))),
+      totalViews: shortUnder35.reduce((sum, r) => sum + r.views, 0),
+    },
+    {
+      bucket: '36_to_60s',
+      count: short36To60.length,
+      label: '36–60s',
+      medianViews: Math.round(median(short36To60.map((r) => r.views))),
+      totalViews: short36To60.reduce((sum, r) => sum + r.views, 0),
+    },
+    {
+      bucket: 'over_60s',
+      count: shortOver60.length,
+      label: '>60s',
+      medianViews: Math.round(median(shortOver60.map((r) => r.views))),
+      totalViews: shortOver60.reduce((sum, r) => sum + r.views, 0),
+    },
+  ];
+
+  // 2027 Weekly Funnel Rollup: group each ISO week's main-channel uploads
+  const weekBuckets = new Map<string, GrowthVideoRow[]>();
+  for (const row of rows) {
+    if (row.channel !== 'main' || !row.publishedAt) continue;
+    const wk = weekStartMonday(row.publishedAt);
+    const list = weekBuckets.get(wk) ?? [];
+    list.push(row);
+    weekBuckets.set(wk, list);
+  }
+  const weeklyFunnel: WeeklyFunnelRow[] = Array.from(weekBuckets.entries())
+    .map(([weekStart, items]) => {
+      const lives = items.filter((r) => r.type === 'livestream');
+      const videos = items.filter((r) => r.type === 'video');
+      const shorts = items.filter((r) => r.type === 'short');
+      const anchor =
+        videos[0] ??
+        lives[0] ??
+        [...items].sort((a, b) => b.views - a.views)[0];
+      const liveViews = lives.reduce((s, r) => s + r.views, 0);
+      const videoViews = videos.reduce((s, r) => s + r.views, 0);
+      const shortsViews = shorts.reduce((s, r) => s + r.views, 0);
+      const bestLongForm = Math.max(
+        0,
+        ...videos.map((r) => r.views),
+        ...lives.map((r) => r.views),
+      );
+      return {
+        anchorTitle: anchor?.title ?? weekStart,
+        hasNamedTool: items.some(
+          (r) => r.type !== 'short' && r.namedTools.length > 0,
+        ),
+        liveCount: lives.length,
+        liveViews,
+        meetsBenchmark: bestLongForm >= BENCHMARK_2027_NAMED_TOOL_MEDIAN,
+        shortsCount: shorts.length,
+        shortsViews,
+        totalViews: liveViews + videoViews + shortsViews,
+        videoCount: videos.length,
+        videoViews,
+        weekStart,
+      };
+    })
+    .sort((a, b) => b.weekStart.localeCompare(a.weekStart))
+    .slice(0, 12);
+
   return {
     formatBreakdown,
     generatedAt: now.toISOString(),
     historyDaysTracked: uniqueDays.size,
+    namedToolSplit,
     rows,
     shortsFunnelGaps,
+    shortsLengthSplit,
     statsFetchedAt,
     unlistCandidates,
+    weeklyFunnel,
   };
 }
