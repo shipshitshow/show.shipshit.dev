@@ -1,6 +1,6 @@
 {
   "channel": "@shipshitshow",
-  "fetchedAt": "2026-12-15",
+  "fetchedAt": "2026-12-17",
   "items": [
     {
       "actualEndTime": "2026-12-15T15:13:20Z",
@@ -11,13 +11,13 @@
       "cleanTranscriptPath": null,
       "commentCount": 0,
       "description": "SpaceX bought Cursor, Anthropic went public above $1 trillion, coding agents hit 30,000 merges a day, and OpenAI shipped GPT-6.3 Astra just 24 days after GPT-6.2 flopped.\n\nWhat actually changed in 2026?\n\nIn our last livestream of the year, we sort the AI milestones that permanently changed how founders build, spend and work from the hype that already faded: chatbots giving way to overnight agents, the trillion-dollar shakeout, and the security, slop and junior-dev fallout.\n\nBring your questions to the chat.\n\n#AI #2026 #Founders",
-      "duration": "PT1H4M58S",
-      "duration_seconds_flat": 3898,
-      "duration_string_flat": "1:04:58",
+      "duration": "PT1H5M2S",
+      "duration_seconds_flat": 3902,
+      "duration_string_flat": "1:05:02",
       "id": "_NW4xKsFeEM",
       "likeCount": 0,
       "privacyStatus": "public",
-      "publishedAt": "2026-12-14T14:10:20Z",
+      "publishedAt": "2026-12-16T03:16:17Z",
       "rawTranscriptPath": null,
       "tags": [],
       "thumbnail": "https://i.ytimg.com/vi/_NW4xKsFeEM/maxresdefault.jpg",
@@ -25,7 +25,7 @@
       "transcriptStatus": "missing",
       "type": "livestream",
       "url": "https://www.youtube.com/watch?v=_NW4xKsFeEM",
-      "viewCount": 10
+      "viewCount": 49
     },
     {
       "actualEndTime": null,
@@ -97,7 +97,7 @@
       "transcriptStatus": "clean",
       "type": "short",
       "url": "https://www.youtube.com/watch?v=HPVJ2ISe0NQ",
-      "viewCount": 25
+      "viewCount": 27
     },
     {
       "actualEndTime": null,
@@ -218,7 +218,7 @@
       "transcriptStatus": "clean",
       "type": "video",
       "url": "https://www.youtube.com/watch?v=p37ZTHHzgA8",
-      "viewCount": 20
+      "viewCount": 21
     },
     {
       "actualEndTime": null,
@@ -439,7 +439,12 @@
       "privacyStatus": "public",
       "publishedAt": "2026-12-03T03:00:35Z",
       "rawTranscriptPath": "apps/app/data/transcripts/shorts/XlGlfapa0pw.en.vtt",
-      "tags": ["AI", "Claude", "Ship Shit Show", "Shorts"],
+      "tags": [
+        "AI",
+        "Claude",
+        "Ship Shit Show",
+        "Shorts"
+      ],
       "thumbnail": "https://i.ytimg.com/vi/XlGlfapa0pw/maxresdefault.jpg",
       "title": "If You're Faster, You Invoice Less",
       "transcriptStatus": "clean",
@@ -464,7 +469,12 @@
       "privacyStatus": "public",
       "publishedAt": "2026-12-02T23:00:29Z",
       "rawTranscriptPath": "apps/app/data/transcripts/shorts/wI2oNESEwlI.en.vtt",
-      "tags": ["AI", "Claude", "Ship Shit Show", "Shorts"],
+      "tags": [
+        "AI",
+        "Claude",
+        "Ship Shit Show",
+        "Shorts"
+      ],
       "thumbnail": "https://i.ytimg.com/vi/wI2oNESEwlI/maxresdefault.jpg",
       "title": "Middle Management Is Going Bye-Bye",
       "transcriptStatus": "clean",
@@ -489,7 +499,12 @@
       "privacyStatus": "public",
       "publishedAt": "2026-12-02T19:00:24Z",
       "rawTranscriptPath": "apps/app/data/transcripts/shorts/e8v9wDLSE7M.en.vtt",
-      "tags": ["AI", "Claude", "Ship Shit Show", "Shorts"],
+      "tags": [
+        "AI",
+        "Claude",
+        "Ship Shit Show",
+        "Shorts"
+      ],
       "thumbnail": "https://i.ytimg.com/vi/e8v9wDLSE7M/maxresdefault.jpg",
       "title": "AI Won't Fix Your Bad Taste",
       "transcriptStatus": "clean",
@@ -514,7 +529,12 @@
       "privacyStatus": "public",
       "publishedAt": "2026-12-02T15:00:33Z",
       "rawTranscriptPath": "apps/app/data/transcripts/shorts/apcU3wWI-fk.en.vtt",
-      "tags": ["AI", "Claude", "Ship Shit Show", "Shorts"],
+      "tags": [
+        "AI",
+        "Claude",
+        "Ship Shit Show",
+        "Shorts"
+      ],
       "thumbnail": "https://i.ytimg.com/vi/apcU3wWI-fk/maxresdefault.jpg",
       "title": "I Forgot About My Mac Mini",
       "transcriptStatus": "clean",
@@ -564,7 +584,12 @@
       "privacyStatus": "public",
       "publishedAt": "2026-11-29T20:00:34Z",
       "rawTranscriptPath": "apps/app/data/transcripts/shorts/Djrh0iZzhFs.en.vtt",
-      "tags": ["AI", "Claude", "Ship Shit Show", "Shorts"],
+      "tags": [
+        "AI",
+        "Claude",
+        "Ship Shit Show",
+        "Shorts"
+      ],
       "thumbnail": "https://i.ytimg.com/vi/Djrh0iZzhFs/maxresdefault.jpg",
       "title": "Tech Influencers Are Losing Their Credibility",
       "transcriptStatus": "clean",
@@ -589,7 +614,12 @@
       "privacyStatus": "public",
       "publishedAt": "2026-11-28T13:00:21Z",
       "rawTranscriptPath": "apps/app/data/transcripts/shorts/JCP59eLGXJo.en.vtt",
-      "tags": ["AI", "Claude", "Ship Shit Show", "Shorts"],
+      "tags": [
+        "AI",
+        "Claude",
+        "Ship Shit Show",
+        "Shorts"
+      ],
       "thumbnail": "https://i.ytimg.com/vi/JCP59eLGXJo/maxresdefault.jpg",
       "title": "Developers Are Gardeners Now",
       "transcriptStatus": "clean",
@@ -614,7 +644,12 @@
       "privacyStatus": "public",
       "publishedAt": "2026-11-27T17:00:33Z",
       "rawTranscriptPath": "apps/app/data/transcripts/shorts/7gtACStw9Zo.en.vtt",
-      "tags": ["AI", "Claude", "Ship Shit Show", "Shorts"],
+      "tags": [
+        "AI",
+        "Claude",
+        "Ship Shit Show",
+        "Shorts"
+      ],
       "thumbnail": "https://i.ytimg.com/vi/7gtACStw9Zo/maxresdefault.jpg",
       "title": "GPT Astra Doesn't Listen to Me!",
       "transcriptStatus": "clean",
@@ -639,7 +674,12 @@
       "privacyStatus": "public",
       "publishedAt": "2026-11-26T19:00:28Z",
       "rawTranscriptPath": "apps/app/data/transcripts/shorts/ZhXjZG6Q_Bs.en.vtt",
-      "tags": ["AI", "Claude", "Ship Shit Show", "Shorts"],
+      "tags": [
+        "AI",
+        "Claude",
+        "Ship Shit Show",
+        "Shorts"
+      ],
       "thumbnail": "https://i.ytimg.com/vi/ZhXjZG6Q_Bs/maxresdefault.jpg",
       "title": "Do Token Costs Go To Zero?",
       "transcriptStatus": "clean",
@@ -723,13 +763,18 @@
       "privacyStatus": "public",
       "publishedAt": "2026-11-25T09:49:01Z",
       "rawTranscriptPath": "apps/app/data/transcripts/shorts/ZnH8cnlxGRQ.en.vtt",
-      "tags": ["AI", "Claude", "Ship Shit Show", "Shorts"],
+      "tags": [
+        "AI",
+        "Claude",
+        "Ship Shit Show",
+        "Shorts"
+      ],
       "thumbnail": "https://i.ytimg.com/vi/ZnH8cnlxGRQ/maxresdefault.jpg",
       "title": "Astra 6.2 Can't Even Do Math!",
       "transcriptStatus": "clean",
       "type": "short",
       "url": "https://www.youtube.com/watch?v=ZnH8cnlxGRQ",
-      "viewCount": 49
+      "viewCount": 50
     },
     {
       "actualEndTime": "2026-11-24T14:49:32Z",
@@ -806,7 +851,12 @@
       "privacyStatus": "public",
       "publishedAt": "2026-11-20T00:00:26Z",
       "rawTranscriptPath": "apps/app/data/transcripts/shorts/CR01GpkfT0o.en.vtt",
-      "tags": ["AI", "AI editing", "Ship Shit Show", "video editing"],
+      "tags": [
+        "AI",
+        "AI editing",
+        "Ship Shit Show",
+        "video editing"
+      ],
       "thumbnail": "https://i.ytimg.com/vi/CR01GpkfT0o/maxresdefault.jpg",
       "title": "AI Editing Can Take Longer",
       "transcriptStatus": "clean",
@@ -863,7 +913,12 @@
       "privacyStatus": "public",
       "publishedAt": "2026-11-19T20:00:05Z",
       "rawTranscriptPath": "apps/app/data/transcripts/shorts/-TpzrpGu_30.en.vtt",
-      "tags": ["AI", "AI editing", "Ship Shit Show", "video editing"],
+      "tags": [
+        "AI",
+        "AI editing",
+        "Ship Shit Show",
+        "video editing"
+      ],
       "thumbnail": "https://i.ytimg.com/vi/-TpzrpGu_30/maxresdefault.jpg",
       "title": "Editing With Dictation",
       "transcriptStatus": "clean",
@@ -920,7 +975,7 @@
       "transcriptStatus": "clean",
       "type": "video",
       "url": "https://www.youtube.com/watch?v=p5zLmgCtxdo",
-      "viewCount": 455
+      "viewCount": 457
     },
     {
       "actualEndTime": null,
@@ -970,7 +1025,7 @@
       "transcriptStatus": "clean",
       "type": "livestream",
       "url": "https://www.youtube.com/watch?v=Q5Q7MokBblo",
-      "viewCount": 42
+      "viewCount": 43
     },
     {
       "actualEndTime": null,
@@ -1107,7 +1162,7 @@
       "transcriptStatus": "clean",
       "type": "video",
       "url": "https://www.youtube.com/watch?v=Pq1ZjMIQ3rg",
-      "viewCount": 392
+      "viewCount": 398
     },
     {
       "actualEndTime": null,
@@ -1171,7 +1226,7 @@
       "transcriptStatus": "clean",
       "type": "short",
       "url": "https://www.youtube.com/watch?v=mPowD-bF8QU",
-      "viewCount": 1453
+      "viewCount": 1474
     },
     {
       "actualEndTime": "2026-11-11T13:53:55Z",
@@ -1572,7 +1627,7 @@
       "transcriptStatus": "clean",
       "type": "video",
       "url": "https://www.youtube.com/watch?v=kH3jy7CK1YU",
-      "viewCount": 294
+      "viewCount": 295
     },
     {
       "actualEndTime": "2026-10-27T14:56:24Z",
@@ -1647,7 +1702,7 @@
       "duration_string_flat": "10:45",
       "id": "MTbYJ4o2EQg",
       "likeCount": 0,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-10-21T15:00:24Z",
       "rawTranscriptPath": "apps/app/data/transcripts/MTbYJ4o2EQg.en.vtt",
       "tags": [
@@ -1791,7 +1846,7 @@
       "duration_string_flat": "46:58",
       "id": "M1EEEl4M6-4",
       "likeCount": 0,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-10-14T02:06:04Z",
       "rawTranscriptPath": "apps/app/data/transcripts/M1EEEl4M6-4.en.vtt",
       "tags": [
@@ -1960,7 +2015,7 @@
       "transcriptStatus": "clean",
       "type": "livestream",
       "url": "https://www.youtube.com/watch?v=uSuqoiEaB1k",
-      "viewCount": 675
+      "viewCount": 677
     },
     {
       "actualEndTime": null,
@@ -2112,7 +2167,7 @@
       "transcriptStatus": "clean",
       "type": "video",
       "url": "https://www.youtube.com/watch?v=1ZbR2qie8rk",
-      "viewCount": 4941
+      "viewCount": 4993
     },
     {
       "actualEndTime": "2026-09-01T13:12:08Z",
@@ -2318,7 +2373,7 @@
       "transcriptStatus": "clean",
       "type": "livestream",
       "url": "https://www.youtube.com/watch?v=-qsSddwzjpY",
-      "viewCount": 1474
+      "viewCount": 1475
     },
     {
       "actualEndTime": null,
@@ -2334,7 +2389,7 @@
       "duration_string_flat": "10:07",
       "id": "tdxdLBxAJ0Q",
       "likeCount": 2,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-08-14T15:00:26Z",
       "rawTranscriptPath": "apps/app/data/transcripts/tdxdLBxAJ0Q.en.vtt",
       "tags": [
@@ -2435,7 +2490,7 @@
       "duration_string_flat": "56:00",
       "id": "AeTj2uU8J9U",
       "likeCount": 3,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-08-12T03:09:34Z",
       "rawTranscriptPath": "apps/app/data/transcripts/AeTj2uU8J9U.en.vtt",
       "tags": [
@@ -2468,7 +2523,7 @@
       "duration_string_flat": "51:24",
       "id": "ppcMDBiJ5xc",
       "likeCount": 2,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-08-05T00:59:42Z",
       "rawTranscriptPath": "apps/app/data/transcripts/ppcMDBiJ5xc.en.vtt",
       "tags": [],
@@ -2493,7 +2548,7 @@
       "duration_string_flat": "55:41",
       "id": "kRUwZSY7IN8",
       "likeCount": 1,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-07-29T01:04:36Z",
       "rawTranscriptPath": "apps/app/data/transcripts/kRUwZSY7IN8.en.vtt",
       "tags": [
@@ -2529,7 +2584,7 @@
       "duration_string_flat": "10:21",
       "id": "0BsdC05aQp4",
       "likeCount": 1,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-07-08T15:00:30Z",
       "rawTranscriptPath": "apps/app/data/transcripts/0BsdC05aQp4.en.vtt",
       "tags": [
@@ -2585,10 +2640,16 @@
       "duration_string_flat": "46:47",
       "id": "h0EzR9Sqkz0",
       "likeCount": 0,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-07-08T00:57:46Z",
       "rawTranscriptPath": "apps/app/data/transcripts/h0EzR9Sqkz0.en.vtt",
-      "tags": ["AI agents", "AI podcast", "Codex", "Fable 5", "Ship Shit Show"],
+      "tags": [
+        "AI agents",
+        "AI podcast",
+        "Codex",
+        "Fable 5",
+        "Ship Shit Show"
+      ],
       "thumbnail": "https://i.ytimg.com/vi/h0EzR9Sqkz0/maxresdefault.jpg",
       "title": "Your AI Model Can Vanish. Prepare For It.",
       "transcriptStatus": "clean",
@@ -2610,7 +2671,7 @@
       "duration_string_flat": "10:13",
       "id": "mTMojeiIX0o",
       "likeCount": 0,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-07-03T01:00:26Z",
       "rawTranscriptPath": "apps/app/data/transcripts/mTMojeiIX0o.en.vtt",
       "tags": [
@@ -2664,7 +2725,7 @@
       "duration_string_flat": "56:07",
       "id": "K1ftXLD5lrg",
       "likeCount": 0,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-07-02T01:20:06Z",
       "rawTranscriptPath": "apps/app/data/transcripts/K1ftXLD5lrg.en.vtt",
       "tags": [
@@ -2785,7 +2846,7 @@
       "duration_string_flat": "7:36",
       "id": "85sRdO3khR0",
       "likeCount": 1,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-06-17T17:00:32Z",
       "rawTranscriptPath": "apps/app/data/transcripts/85sRdO3khR0.en.vtt",
       "tags": [
@@ -2845,7 +2906,7 @@
       "duration_string_flat": "1:00:02",
       "id": "fJl3YoRIvuQ",
       "likeCount": 1,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-06-17T01:18:26Z",
       "rawTranscriptPath": "apps/app/data/transcripts/fJl3YoRIvuQ.en.vtt",
       "tags": [
@@ -3186,7 +3247,7 @@
       "duration_string_flat": "55:35",
       "id": "PuIJaW_YRdg",
       "likeCount": 1,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-05-20T00:12:48Z",
       "rawTranscriptPath": "apps/app/data/transcripts/PuIJaW_YRdg.en.vtt",
       "tags": [
@@ -3269,7 +3330,7 @@
       "duration_string_flat": "1:08:04",
       "id": "vI0VlQ5lULo",
       "likeCount": 1,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-05-13T01:21:51Z",
       "rawTranscriptPath": "apps/app/data/transcripts/vI0VlQ5lULo.en.vtt",
       "tags": [
@@ -3303,7 +3364,7 @@
       "duration_string_flat": "7:41",
       "id": "jFztuYduv5w",
       "likeCount": 2,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-05-08T04:00:46Z",
       "rawTranscriptPath": "apps/app/data/transcripts/jFztuYduv5w.en.vtt",
       "tags": [
@@ -3546,7 +3607,7 @@
       "duration_string_flat": "7:55",
       "id": "hZQTJsi6Asw",
       "likeCount": 3,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-04-17T14:01:24Z",
       "rawTranscriptPath": "apps/app/data/transcripts/hZQTJsi6Asw.en.vtt",
       "tags": [
@@ -3609,7 +3670,12 @@
       "privacyStatus": "public",
       "publishedAt": "2026-04-16T10:40:02Z",
       "rawTranscriptPath": "apps/app/data/transcripts/kBMQnF38-RU.en.vtt",
-      "tags": ["AI backlash", "AI jobs", "AI podcast", "Ship Shit Show"],
+      "tags": [
+        "AI backlash",
+        "AI jobs",
+        "AI podcast",
+        "Ship Shit Show"
+      ],
       "thumbnail": "https://i.ytimg.com/vi/kBMQnF38-RU/maxresdefault.jpg",
       "title": "You Reject AI. It Doesn’t Matter.",
       "transcriptStatus": "clean",
@@ -3631,7 +3697,7 @@
       "duration_string_flat": "13:51",
       "id": "gbv3sghrAU4",
       "likeCount": 2,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-04-08T14:01:09Z",
       "rawTranscriptPath": "apps/app/data/transcripts/gbv3sghrAU4.en.vtt",
       "tags": [
@@ -3864,7 +3930,7 @@
       "transcriptStatus": "clean",
       "type": "video",
       "url": "https://www.youtube.com/watch?v=gnfJl0YfNHc",
-      "viewCount": 1263
+      "viewCount": 1264
     },
     {
       "actualEndTime": "2026-03-24T22:59:09Z",
@@ -3967,7 +4033,7 @@
       "duration_string_flat": "1:03:46",
       "id": "y4cgzYQLltQ",
       "likeCount": 0,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-03-18T12:01:22Z",
       "rawTranscriptPath": "apps/app/data/transcripts/y4cgzYQLltQ.en.vtt",
       "tags": [
@@ -4074,7 +4140,7 @@
       "duration_string_flat": "52:09",
       "id": "j1GsJ0CYN3Y",
       "likeCount": 1,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-03-11T11:16:53Z",
       "rawTranscriptPath": "apps/app/data/transcripts/j1GsJ0CYN3Y.en.vtt",
       "tags": [
@@ -4161,7 +4227,7 @@
       "duration_string_flat": "47:47",
       "id": "adYWnWTJibs",
       "likeCount": 2,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-03-04T11:10:16Z",
       "rawTranscriptPath": "apps/app/data/transcripts/adYWnWTJibs.en.vtt",
       "tags": [
@@ -4207,7 +4273,7 @@
       "duration_string_flat": "55:52",
       "id": "ashs_xXPwE8",
       "likeCount": 2,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-02-25T11:17:50Z",
       "rawTranscriptPath": "apps/app/data/transcripts/ashs_xXPwE8.en.vtt",
       "tags": [
@@ -4335,7 +4401,7 @@
       "duration_string_flat": "52:33",
       "id": "sPiz8DSWyu0",
       "likeCount": 1,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-02-11T11:19:20Z",
       "rawTranscriptPath": "apps/app/data/transcripts/sPiz8DSWyu0.en.vtt",
       "tags": [
@@ -4402,7 +4468,7 @@
       "transcriptStatus": "clean",
       "type": "video",
       "url": "https://www.youtube.com/watch?v=K1nwHfOonDw",
-      "viewCount": 456
+      "viewCount": 457
     },
     {
       "actualEndTime": "2026-02-03T22:53:51Z",
@@ -4418,7 +4484,7 @@
       "duration_string_flat": "51:39",
       "id": "tdZO0zxwtP8",
       "likeCount": 6,
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "publishedAt": "2026-02-04T10:57:42Z",
       "rawTranscriptPath": "apps/app/data/transcripts/tdZO0zxwtP8.en.vtt",
       "tags": [
