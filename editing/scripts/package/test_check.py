@@ -23,7 +23,15 @@ def levels(items, cid):
     return [i["level"] for i in items if i["id"] == cid]
 
 
+def write_report(base, **changes):
+    cap = {"kind": "words", "max_words": 3, "chunks": 2, "active_color": "#E83B3B",
+           "extent": [210, 817, 1710, 887], "unfit": [], "violations": [], **changes}
+    (base / "dual-report.json").write_text(json.dumps({
+        "outputs": {"x": "x.mp4"}, "profile": "landscape", "captions": cap}))
+
+
 def good_package(base):
+    write_report(base)
     for n in ("a.mp4", "t1.png", "t2.png", "t3.png", "x.mp4"):
         (base / n).write_bytes(b"x")
     return {
@@ -33,7 +41,7 @@ def good_package(base):
         "thumbnails": ["t1.png", "t2.png", "t3.png"],
         "shorts": [{"id": f"short-0{i}", "title": f"AI Breaks Stack {i}", "file": "a.mp4", "duration_s": 60,
                     "layout": "stacked", "captions": {"cap_h": 62, "cy": 960, "width": 760}} for i in range(1, 6)],
-        "x_copy": {"file": "x.mp4", "profile": "landscape", "cap_h": 48, "cy": 872, "width": 1500},
+        "x_copy": {"file": "x.mp4", "profile": "landscape", "report": "dual-report.json"},
     }
 
 
@@ -217,7 +225,7 @@ class Package(unittest.TestCase):
         pkg = good_package(self.base)
         pkg["shorts"][0]["captions"] = {"cap_h": 62, "cy": 1100, "width": 760}   # off the seam
         pkg["shorts"][1].pop("captions")                                         # unspecified
-        pkg["x_copy"].update(cy=700)                                             # over the faces
+        write_report(self.base, extent=[210, 650, 1710, 720])
         rep = K.run_checks(pkg, self.base)
         zones = [c for c in rep["checks"] if c["id"] == "captions.zone"]
         self.assertEqual([c["level"] for c in zones].count(K.FAIL), 2)
@@ -228,20 +236,31 @@ class Package(unittest.TestCase):
         pkg["shorts"][0]["captions"]["chunks"] = ["one two three", "this is four words"]
         pkg["shorts"][1]["captions"]["chunks"] = ["one two three"]
         pkg["shorts"][2]["captions"]["max_words"] = 5
-        pkg["x_copy"]["chunks"] = ["a long landscape caption chunk of many words"]   # landscape has no word rule
         rep = K.run_checks(pkg, self.base)
         words = [c for c in rep["checks"] if c["id"] == "captions.words"]
         self.assertEqual([c["level"] for c in words].count(K.WARN), 2)
-        self.assertEqual([c["level"] for c in words].count(K.PASS), 1)
-        self.assertEqual(len(words), 3)
+        self.assertEqual([c["level"] for c in words].count(K.PASS), 2)
+        self.assertEqual(len(words), 4)
         self.assertNotIn(K.FAIL, [c["level"] for c in rep["checks"] if c["id"] == "captions.zone"])
 
     def test_measured_extent_from_the_dual_report_wins(self):
         pkg = good_package(self.base)
-        (self.base / "dual-report.json").write_text(json.dumps({"captions": {"extent": [100, 700, 1800, 760]}}))
+        write_report(self.base, extent=[100, 700, 1800, 760])
         pkg["x_copy"].update(report="dual-report.json", cy=872)   # declared values would pass; the measurement does not
         rep = K.run_checks(pkg, self.base)
-        self.assertEqual(levels([c for c in rep["checks"] if c["subject"] == "X/LinkedIn copy"], "captions.zone"), [K.FAIL])
+        self.assertEqual(levels([c for c in rep["checks"] if c["subject"] == "X copy"], "captions.zone"), [K.FAIL])
+
+    def test_x_requires_matching_report_and_branded_word_timings(self):
+        x = good_package(self.base)["x_copy"]
+        for changes in ({"kind": "phrases"}, {"active_color": "#FFFFFF"}, {"max_words": 4},
+                        {"chunks": 0}, {"extent": None}, {"violations": ["overlap"]}):
+            with self.subTest(changes=changes):
+                write_report(self.base, **changes)
+                self.assertEqual(levels(K.check_x_copy(x, self.base, False), "xcopy.report"), [K.FAIL])
+        write_report(self.base)
+        for override in ({"file": "a.mp4"}, {"report": "missing.json"}, {"report": None}):
+            checks = K.check_x_copy({**x, **override}, self.base, False)
+            self.assertEqual(levels(checks, "xcopy.report"), [K.FAIL])
 
     def test_from_episode_reads_the_upload_plan(self):
         (self.base / "upload-plan.json").write_text(json.dumps({"items": [

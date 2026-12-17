@@ -1,6 +1,6 @@
 # Package check
 
-`check.py` checks the release package of an episode before upload: the title, the tweet, the five Shorts, the three thumbnails and the burned-caption safe zones. It is step 5 of the edit automation (after the cut audit, `../cutaudit/`). It reports; it never edits, renders or uploads. Stdlib Python; `ffprobe` only with `--probe`.
+`check.py` checks the release package of an episode before upload: the title, the tweet, the five Shorts, the three thumbnails and the burned-caption safe zones. Run it after the dual render (after the cut audit, `../cutaudit/`). It reports; it never edits, renders or uploads. Stdlib Python; `ffprobe` only with `--probe`.
 
 Nobody watches or listens to anything when it runs. It reads names, lengths, text and (with `--probe`) durations and sizes. A PASS means the package meets the written rules, not that the title is good or the tweet reads well.
 
@@ -31,7 +31,7 @@ Output: `package-check.json` and `package-check.md` (PASS / WARN / FAIL per chec
 Every field is optional; what is missing is reported (FAIL for a missing title or tweet, WARN for a missing optional detail), not guessed.
 
 - `shorts[].layout` is `stacked` (default) or `full`. `captions` is either a declared `{cap_h, cy, width}` or a measured `{extent: [x0, y0, x1, y1]}`.
-- `x_copy.report` is the `dual-report.json` written by `../render/dual.py`; its measured caption `extent` is checked against the landscape zone, so a PASS there is measured on the burned file's caption layout, not declared.
+- For an X export, include [the dual render](../render/README.md) report in `x_copy.report`. The output name and profile must match. A missing report, phrase-only timing, wrong active colour, more than three words or an unsafe measured extent fails the check.
 - `--episode` with no package reads only `upload-plan.json` (the `main` item's title and the `short` items). It does not use anything else from that file.
 
 ## Rules checked and where they come from
@@ -44,7 +44,7 @@ Every field is optional; what is missing is reported (FAIL for a missing title o
 | Shorts | five; each has a title (YouTube's 100 character limit), a file, a duration of 45 to 90 s (WARN outside) | vault `brand/editing.md` |
 | Shorts captions | inside the Shorts caption zone (x48-888, y288-1248, centred on x468); a chunk over 3 words WARNs when the package lists `captions.chunks` or `captions.max_words` | `shorts/stacked.py`, `shorts/build.py` (read through `safezone.py`, not copied) |
 | Thumbnails | three, files present | vault audit `2026-11-14/editing-automation-audit.md`, gap 5 |
-| X/LinkedIn copy | file present, full size (1920x1080 with `--probe`), burned captions inside the landscape zone | vault `brand/editing.md` |
+| X copy | file present, full size (1920x1080 with `--probe`), burned captions inside the landscape zone | vault `brand/editing.md` |
 
 The link-in-reply rule is the vault's, so a link in the tweet body FAILs here even where an owner brief may say the tweet "carries the link". Check the vault page if that looks wrong.
 
@@ -56,7 +56,7 @@ Written to `package-check.json` as `unspecified` and not turned into rules:
 - Tweet length has no vault rule; 240 and 280 come from `skills/x` and X.
 - Title Case for the Shorts titles is not specified, so it is not checked.
 - Three thumbnails is an audit gap, not a vault rule, so another count WARNs. Thumbnail content and pixel size are not checked; the check only counts files.
-- The X/LinkedIn copy caption style and zone are an open gap in `brand/editing.md`. `safezone.py` holds a house default measured on the 261111 two-shot (faces end at about y650, name labels from y920, caption centred on y872, 96 px margin, the 16:9 asterisk box). It is a starting value, not a vault rule, and a different framing needs a different profile.
+- Check the actual moving highlight and clearance from faces and graphics in playback. The report measures layout and records render settings. It cannot verify sync or identify every overlay.
 
 ## Files
 

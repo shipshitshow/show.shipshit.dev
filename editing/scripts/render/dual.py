@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""Dual render: one finished master to a clean YouTube copy and a burned-caption X/LinkedIn copy.
+"""Dual render: one finished master to a clean YouTube copy and a burned-caption X copy.
 
-Step 6 of the edit automation. Both copies are full quality (no size cap, no downscale) and carry the same audio
+Both copies are full quality (no size cap, no downscale) and carry the same audio
 stream: the master's audio is measured against the Shorts target (I=-14 LUFS, TP=-1.5 dBTP) and either copied as it is
 (already on target) or normalised once with the two-pass loudnorm and a limiter, then muxed into both files.
   clean   video stream copied from the master, no captions.
   x       video re-encoded once (libx264 crf 16, source frame rate and size) with captions burned in.
 
-Captions come from a whisper.cpp word JSON (-oj -ml 1 -sow), a words.json ([[word, start, end], ...]), a Shorts
-capsw.json ([[a, b, text, [[word, start], ...]], ...]) or an SRT. With word timing they are karaoke: white with the
-active word red (the Shorts captions: Arial Bold, uppercase, 3 px dark outline, soft shadow). An SRT only has phrase
-times, so its captions are plain white. The caption zone is package/safezone.py, the one the package check uses; every
-chunk is stepped down through the Shorts cap heights, then split, until it fits, and the measured extent goes in the report.
+Captions come from a whisper.cpp word JSON (-oj -ml 1 -sow), a words.json ([[word, start, end], ...]), or a Shorts
+capsw.json ([[a, b, text, [[word, start], ...]], ...]) on the final edit clock. Every word is highlighted in red while spoken.
+Keep phrase-level SRT files for YouTube. The caption zone is package/safezone.py, the one the package check uses. Every
+chunk is stepped down through the profile’s cap heights, then split, until it fits, and the measured extent goes in the report.
 
 Usage:
   dual.py MASTER --captions FILE --out DIR [--profile landscape|stacked|full] [--caption-offset S] [--dry-run]
-  dual.py --episode <dir|YYMMDD> [--captions FILE] [--out DIR]   # master out/video/final/video-final.mp4, its .srt
+  dual.py --episode <dir|YYMMDD> [--captions FILE] [--out DIR]   # master out/video/final/video-final.mp4, its .capsw.json
 Writes <out>/<name>-youtube.mp4, <name>-x.mp4, <name>-captions.ass and dual-report.json; refuses to overwrite.
 --dry-run prints the ffmpeg commands and writes nothing. Needs ffmpeg-full (libass) and, to fit captions, Pillow.
 Nobody listens to the output when this runs: the loudness is measured, not heard.
@@ -23,6 +22,7 @@ Nobody listens to the output when this runs: the loudness is measured, not heard
 import argparse
 import hashlib
 import json
+import math
 import re
 import shlex
 import subprocess
@@ -48,28 +48,10 @@ AAC_AUDIO = ["-c:a", "aac", "-b:a", "256k", "-ar", "48000"]
 LIMIT_DB = -2.0                            # limiter ceiling, 0.5 dB under the -1.5 dBTP target: headroom for the AAC encode
 TP_LIMIT = 10 ** (LIMIT_DB / 20)
 LU_TOLERANCE, TP_TARGET = 0.5, -1.5
-MAX_WORDS, MAX_CHARS, PAUSE = 6, 32, 0.35  # caption chunking for word timing
+MAX_WORDS, MAX_CHARS, PAUSE = Z.CAP_MAX_WORDS, 32, 0.35  # caption chunking for word timing
 
 
 # ---- caption inputs ---------------------------------------------------------------------------------------
-
-def parse_srt(text):
-    """[(start, end, text)] from SRT text; tolerant of CRLF and of a BOM."""
-    cues = []
-    for block in re.split(r"\n\s*\n", text.replace("\r", "").lstrip("﻿").strip()):
-        lines = [ln for ln in block.split("\n") if ln.strip()]
-        for i, ln in enumerate(lines):
-            m = re.match(r"(\d+):(\d\d):(\d\d)[,.](\d{1,3})\s*-->\s*(\d+):(\d\d):(\d\d)[,.](\d{1,3})", ln)
-            if m:
-                g = [int(x) if k not in (3, 7) else int(x.ljust(3, "0")) for k, x in enumerate(m.groups())]
-                a = g[0] * 3600 + g[1] * 60 + g[2] + g[3] / 1000
-                b = g[4] * 3600 + g[5] * 60 + g[6] + g[7] / 1000
-                body = " ".join(lines[i + 1:]).strip()
-                if body and b > a:
-                    cues.append((a, b, body))
-                break
-    return cues
-
 
 def chunk(tokens, starts, a, b):
     return {"a": a, "b": b, "tokens": tokens, "starts": starts}
@@ -77,7 +59,7 @@ def chunk(tokens, starts, a, b):
 
 def words_to_chunks(words):
     """Word list [(text, start, end)] to caption chunks of at most MAX_WORDS words and MAX_CHARS characters, broken at
-    pauses over PAUSE seconds and after sentence ends once a chunk has three words."""
+    pauses over PAUSE seconds and after sentence ends."""
     out, cur = [], []
 
     def flush():
@@ -91,56 +73,74 @@ def words_to_chunks(words):
             if len(cur) >= MAX_WORDS or chars > MAX_CHARS or w[1] - cur[-1][2] > PAUSE:
                 flush()
         cur.append(w)
-        if len(cur) >= 3 and w[0].rstrip("\"')").endswith((".", "?", "!")):
+        if w[0].rstrip("\"')").endswith((".", "?", "!")):
             flush()
     flush()
     return out
 
 
 def load_captions(path):
-    """Caption chunks from a whisper JSON, words.json, capsw.json or SRT. Returns (chunks, kind); kind is 'words'
-    (karaoke) or 'phrases' (plain). Times are the file's own, in seconds."""
+    """Only final-edit word timings can drive the red highlight."""
     p = Path(path)
     if p.suffix.lower() == ".srt":
-        return [chunk(t.split(), None, a, b) for a, b, t in parse_srt(p.read_text())], "phrases"
-    data = json.loads(p.read_text())
-    if isinstance(data, dict) and "transcription" in data:           # whisper.cpp -oj
-        words = []
-        for s in data["transcription"]:
-            t = s["text"].strip()
-            if t and not re.fullmatch(r"\[.*\]", t):
-                words.append((t, s["offsets"]["from"] / 1000, s["offsets"]["to"] / 1000))
-        return words_to_chunks(words), "words"
-    rows = data if isinstance(data, list) and data and isinstance(data[0], list) else []
-    if rows and len(rows[0]) == 4:                                    # capsw.json
-        out = []
-        for a, b, text, ws in rows:
-            toks = text.split()
-            ok = len(toks) == len(ws)
-            out.append(chunk(toks, [s for _, s in ws] if ok else None, a, b))
-        return out, "words" if all(c["starts"] for c in out) else "phrases"
-    if rows and len(rows[0]) == 3:                                    # words.json
-        return words_to_chunks([(w, s, e) for w, s, e in rows]), "words"
-    C.die(f"{path}: not a whisper JSON, words.json, capsw.json or SRT")
+        C.die("SRT is for YouTube. Align the finished audio and pass --captions with word timings (see render/README.md).")
+    try:
+        rows = json.loads(p.read_text())
+        if isinstance(rows, dict):
+            rows = [[s["text"].strip(), s["offsets"]["from"] / 1000, s["offsets"]["to"] / 1000]
+                    for s in rows["transcription"] if s["text"].strip() and not re.fullmatch(r"\[.*\]", s["text"].strip())]
+        if not rows or not isinstance(rows, list) or not isinstance(rows[0], list):
+            raise ValueError("expected word rows")
+        if len(rows[0]) == 4:
+            chunks = []
+            for a, b, text, ws in rows:
+                tokens = text.split()
+                if [w.casefold() for w, _ in ws] != [t.casefold() for t in tokens]:
+                    raise ValueError(f"caption and word timings disagree at {a}s")
+                chunks.append(chunk(tokens, [s for _, s in ws], a, b))
+        else:
+            for word, start, end in rows:
+                if not (math.isfinite(end) and 0 <= start < end):
+                    raise ValueError(f"invalid interval for {word}")
+            chunks = words_to_chunks(rows)
+        previous = 0
+        for c in chunks:
+            starts = c["starts"]
+            if not starts or not (previous <= c["a"] <= starts[0]) or not math.isfinite(c["b"]):
+                raise ValueError(f"empty or overlapping cue at {c['a']}s")
+            for start, end in zip(starts, starts[1:] + [c["b"]]):
+                if not start < end or ass_time(start) == ass_time(end):
+                    raise ValueError(f"invalid word timing at {start}s")
+            c["tokens"] = [t.strip().rstrip(".…") for t in c["tokens"]]
+            if any(len(esc(t).split()) != 1 for t in c["tokens"]):
+                raise ValueError("each timestamp must identify one word")
+            previous = c["b"]
+        return chunks, "words"
+    except (ValueError, KeyError, TypeError, AttributeError, OverflowError) as exc:
+        C.die(f"{path}: check word alignment on the final edit ({exc})")
 
 
 def shift(chunks, offset):
-    """Add `offset` seconds to every time (the slice or the trim moved the captions); drops what falls before zero."""
+    """Retain the word playing at the cut, excluding earlier words."""
     out = []
     for c in chunks:
-        a, b = c["a"] + offset, c["b"] + offset
-        starts = [s + offset for s in c["starts"]] if c["starts"] else None
-        if b <= 0:
+        if c["b"] + offset <= 0:
             continue
-        if a < 0:
-            a = 0.0
-        out.append(chunk(c["tokens"], starts, a, b))
+        starts = [s + offset for s in c["starts"]]
+        first = max(0, sum(s <= 0 for s in starts) - 1)
+        starts[first] = max(0, starts[first])
+        out.append(chunk(c["tokens"][first:], starts[first:], max(0, c["a"] + offset), c["b"] + offset))
     return out
 
 
 def clip(chunks, duration):
-    """Drop captions that start after the video ends and end the last one at the end (a slice of a longer caption file)."""
-    return [{**c, "b": min(c["b"], duration)} for c in chunks if c["a"] < duration]
+    """Exclude words that start beyond the end of a slice."""
+    out = []
+    for c in chunks:
+        starts = [s for s in c["starts"] if s < duration]
+        if starts:
+            out.append(chunk(c["tokens"][:len(starts)], starts, c["a"], min(c["b"], duration)))
+    return out
 
 
 # ---- fitting to the safe zone -----------------------------------------------------------------------------
@@ -165,7 +165,7 @@ def pil_measure(font_path=FONT_FILE):
 
 
 def split_chunk(c):
-    """Split a chunk near the middle of its text; time follows the word starts, or the character share for plain captions."""
+    """Split a chunk near the middle of its text; use the next word start for the cut."""
     toks = c["tokens"]
     if len(toks) < 2:
         return [c]
@@ -176,12 +176,8 @@ def split_chunk(c):
         k = i
         if acc >= total / 2:
             break
-    if c["starts"]:
-        mid = c["starts"][k]
-        return [chunk(toks[:k], c["starts"][:k], c["a"], mid), chunk(toks[k:], c["starts"][k:], mid, c["b"])]
-    left = sum(len(t) + 1 for t in toks[:k]) / total
-    mid = c["a"] + (c["b"] - c["a"]) * left
-    return [chunk(toks[:k], None, c["a"], mid), chunk(toks[k:], None, mid, c["b"])]
+    mid = c["starts"][k]
+    return [chunk(toks[:k], c["starts"][:k], c["a"], mid), chunk(toks[k:], c["starts"][k:], mid, c["b"])]
 
 
 def fit(chunks, profile, measure):
@@ -192,7 +188,7 @@ def fit(chunks, profile, measure):
     out, unfit, todo = [], [], list(reversed(chunks))
     while todo:
         c = todo.pop()
-        if max_words and len(c["tokens"]) > max_words:        # Shorts: at most 3 words a chunk
+        if max_words and len(c["tokens"]) > max_words:        # use the shared caption limit
             todo.extend(reversed(split_chunk(c)))
             continue
         text = " ".join(c["tokens"]).upper()
@@ -234,8 +230,8 @@ def esc(tok):
     return tok.replace("\\", "").replace("{", "").replace("}", "")
 
 
-def ass_text(fitted_tokens, active=None):
-    """Event text: the chunk in white, word `active` in red (all white when None)."""
+def ass_text(fitted_tokens, active):
+    """Event text: the chunk in white, word `active` in red."""
     parts = []
     for i, t in enumerate(fitted_tokens):
         t = esc(t)
@@ -255,14 +251,14 @@ def build_ass(fitted, profile, kind):
     for c in fitted:
         fs = round(em_size(c["cap_h"]) * ASS_CELL)
         pre = f"{{\\an5\\pos({round(Z.center_x(profile))},{profile['cy']})\\fs{fs}\\bord3\\xshad3\\yshad4}}"
-        toks = [esc(t).upper() for t in c["tokens"]]
-        if c["starts"]:
-            ends = c["starts"][1:] + [c["b"]]
-            for k, (s, e) in enumerate(zip(c["starts"], ends)):
-                if ass_time(e) != ass_time(s) and e > s:      # skip words that fall before zero or last under a centisecond
-                    ev.append(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{pre}{ass_text(toks, k)}")
-        else:
-            ev.append(f"Dialogue: 0,{ass_time(c['a'])},{ass_time(c['b'])},Cap,,0,0,0,,{pre}{ass_text(toks)}")
+        toks = [t.upper() for t in c["tokens"]]
+        starts = c["starts"]
+        if kind != "words" or not starts or len(starts) != len(toks) or len(toks) > MAX_WORDS:
+            C.die("X captions need one timestamp per word and at most three words per cue")
+        for k, (s, e) in enumerate(zip(starts, starts[1:] + [c["b"]])):
+            if not 0 <= s < e or ass_time(s) == ass_time(e):
+                C.die(f"Unrenderable word timing at {s}s")
+            ev.append(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{pre}{ass_text(toks, k)}")
     return head + "\n".join(ev) + "\n"
 
 
@@ -327,7 +323,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("master", nargs="?", help="the finished master video")
     ap.add_argument("--episode", help="episode folder or YYMMDD: master, captions and --out default from it")
-    ap.add_argument("--captions", help="whisper JSON, words.json, capsw.json or SRT")
+    ap.add_argument("--captions", help="word-level whisper JSON, words.json or capsw.json")
     ap.add_argument("--out", help="output folder")
     ap.add_argument("--name", help="output file stem (default: the master's)")
     ap.add_argument("--profile", choices=sorted(Z.PROFILES), help="caption safe zone (default: by orientation of the master)")
@@ -342,7 +338,7 @@ def main(argv=None):
     master = Path(a.master) if a.master else (ep / "out" / "video" / "final" / "video-final.mp4" if ep else None)
     if not master:
         ap.error("give a master video or --episode")
-    caps = Path(a.captions) if a.captions else master.with_suffix(".srt")
+    caps = Path(a.captions) if a.captions else master.with_suffix(".capsw.json")
     out = Path(a.out) if a.out else (ep / "out" / "video" / "dual" if ep else None)
     if not out:
         ap.error("give --out (or --episode)")
@@ -350,7 +346,7 @@ def main(argv=None):
     if not master.exists():
         C.die(f"{master} not found")
     if not caps.exists():
-        C.die(f"{caps} not found (pass --captions)")
+        C.die(f"{caps} not found (align final audio and pass --captions with word timings)")
     ff, fp = C.find_bin("ffmpeg", a.ffmpeg), C.find_bin("ffprobe", a.ffprobe)
     name = a.name or master.stem
     outs = {"clean": out / f"{name}-youtube.mp4", "x": out / f"{name}-x.mp4"}
@@ -366,7 +362,7 @@ def main(argv=None):
     if not chunks:
         C.die(f"{caps}: no captions after the offset")
     if not a.dry_run:
-        for p in (*outs.values(), ass):
+        for p in (*outs.values(), ass, out / "dual-report.json"):
             if p.exists():
                 C.die(f"{p} already exists; refusing to overwrite (pass a different --out or --name)")
 
@@ -390,15 +386,16 @@ def main(argv=None):
 
     out.mkdir(parents=True, exist_ok=True)
     fitted, unfit = fit(chunks, profile, pil_measure())
-    ass.write_text(build_ass(fitted, profile, kind))
     ext = extent(fitted, profile)
     bad = Z.violations(profile, tuple(ext)) if ext else []
-    for u in unfit:
-        print(f"warning: caption does not fit at the smallest size: {' '.join(u['tokens'])}", file=sys.stderr)
+    if bad or unfit:
+        C.die(f"Unsafe captions before export: {bad}, unfit words: {[u['tokens'] for u in unfit]}")
+    ass.write_text(build_ass(fitted, profile, kind))
     for k, c in cmds.items():
         subprocess.run(c, check=True, cwd=out if k == "x" else None)    # cwd so ass=<name> needs no path escaping
     report = {"schema": 1, "master": master.name, "outputs": {k: v.name for k, v in outs.items()}, "profile": profile["name"],
               "captions": {"source": caps.name, "kind": kind, "offset_s": a.caption_offset, "chunks": len(fitted),
+                           "max_words": max(len(c["tokens"]) for c in fitted), "active_color": Z.ACTIVE_COLOR,
                            "cap_h_used": {str(h): sum(1 for c in fitted if c["cap_h"] == h) for h in sorted({c["cap_h"] for c in fitted})},
                            "extent": ext, "unfit": [" ".join(u["tokens"]) for u in unfit], "violations": bad},
               "audio": {"before": {k: m[k] for k in ("input_i", "input_tp", "input_lra")}, "action": "normalised" if norm else "copied unchanged"},
@@ -410,7 +407,7 @@ def main(argv=None):
         report["durations_s"] = {"master": pinfo["duration"], **{k: probe(fp, p)["duration"] for k, p in outs.items()}}
     (out / "dual-report.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
-    return 1 if bad or unfit else 0
+    return 0
 
 
 if __name__ == "__main__":

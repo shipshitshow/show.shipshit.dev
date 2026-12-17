@@ -22,18 +22,6 @@ def mono(text, cap_h):
     return len(text) * 0.6 * D.em_size(cap_h)
 
 
-class Srt(unittest.TestCase):
-    def test_parse(self):
-        cues = D.parse_srt("﻿1\r\n00:00:01,500 --> 00:00:03,000\r\nHello there\r\nfriend\r\n\r\n2\r\n01:00:00,000 --> 01:00:01,250\r\nLate\r\n")
-        self.assertEqual(cues, [(1.5, 3.0, "Hello there friend"), (3600.0, 3601.25, "Late")])
-
-    def test_millis_pad(self):
-        self.assertEqual(D.parse_srt("1\n00:00:01,5 --> 00:00:02,25\nx\n")[0][:2], (1.5, 2.25))
-
-    def test_skips_empty_and_backwards(self):
-        self.assertEqual(D.parse_srt("1\n00:00:02,000 --> 00:00:01,000\nback\n\n2\n00:00:03,000 --> 00:00:04,000\n"), [])
-
-
 class Chunks(unittest.TestCase):
     def words(self, n, step=0.3, dur=0.25):
         return [(f"w{i}", i * step, i * step + dur) for i in range(n)]
@@ -62,9 +50,13 @@ class Load(unittest.TestCase):
         p.write_text(body if isinstance(body, str) else json.dumps(body))
         return p
 
-    def test_srt_is_phrase_level(self):
-        cs, kind = D.load_captions(self.write("a.srt", "1\n00:00:00,000 --> 00:00:02,000\nhi there\n"))
-        self.assertEqual((kind, cs[0]["tokens"], cs[0]["starts"]), ("phrases", ["hi", "there"], None))
+    def test_srt_cannot_be_burned_on_x(self):
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            D.load_captions(self.write("a.srt", "1\n00:00:00,000 --> 00:00:02,000\nhi there\n"))
+
+    def test_version_dot_survives(self):
+        cs, _ = D.load_captions(self.write("words.json", [["5.5.", 0, 0.5], ["wins…", 0.55, 1]]))
+        self.assertEqual([w for c in cs for w in c["tokens"]], ["5.5", "wins"])
 
     def test_whisper_json(self):
         data = {"transcription": [{"text": "[_BEG_]", "offsets": {"from": 0, "to": 100}},
@@ -81,9 +73,13 @@ class Load(unittest.TestCase):
         cs, kind = D.load_captions(self.write("capsw.json", [[1.0, 2.0, "go now", [["go", 1.0], ["now", 1.5]]]]))
         self.assertEqual((kind, cs[0]["starts"], cs[0]["b"]), ("words", [1.0, 1.5], 2.0))
 
-    def test_capsw_word_count_mismatch_degrades_to_phrase(self):
-        cs, kind = D.load_captions(self.write("capsw.json", [[1.0, 2.0, "go now please", [["go", 1.0]]]]))
-        self.assertEqual((kind, cs[0]["starts"]), ("phrases", None))
+    def test_invalid_times_and_phrase_tokens_stop_export(self):
+        for rows in ([[1, 2, "go now", [["go", 1]]]], [[1, 2, "go", [["stop", 1]]]],
+                     [["go now", 1, 2]], [["go", 1, 2], ["now", 1, 3]],
+                     [["go", 2, 1]], [["go", 1, 1.001]], [["go", 1, float("nan")]],
+                     [[0, 1, "go", [["go", 0]]], [0.5, 2, "now", [["now", 0.5]]]]):
+            with self.subTest(rows=rows), self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                D.load_captions(self.write("bad.json", rows))
 
     def test_unknown_format_dies(self):
         with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
@@ -92,17 +88,17 @@ class Load(unittest.TestCase):
 
 class Timing(unittest.TestCase):
     def test_shift_and_drop(self):
-        cs = [D.chunk(["a"], None, 1.0, 2.0), D.chunk(["b", "c"], [3.0, 3.5], 3.0, 4.0)]
+        cs = [D.chunk(["a"], [1], 1.0, 2.0), D.chunk(["b", "c"], [3.0, 3.5], 3.0, 4.0)]
         out = D.shift(cs, -2.5)
         self.assertEqual([(c["tokens"], round(c["a"], 2), round(c["b"], 2)) for c in out], [(["b", "c"], 0.5, 1.5)])
         self.assertEqual(out[0]["starts"], [0.5, 1.0])
 
     def test_shift_clamps_start_at_zero(self):
-        out = D.shift([D.chunk(["a"], None, 1.0, 3.0)], -2.0)
+        out = D.shift([D.chunk(["a"], [1], 1.0, 3.0)], -2.0)
         self.assertEqual((out[0]["a"], out[0]["b"]), (0.0, 1.0))
 
     def test_clip(self):
-        cs = [D.chunk(["a"], None, 1, 9), D.chunk(["b"], None, 12, 14)]
+        cs = [D.chunk(["a"], [1], 1, 9), D.chunk(["b"], [12], 12, 14)]
         out = D.clip(cs, 10)
         self.assertEqual([(c["tokens"], c["b"]) for c in out], [(["a"], 9)])
 
@@ -113,10 +109,9 @@ class Fit(unittest.TestCase):
         self.assertEqual((out[0]["cap_h"], out[0]["text"], unfit), (LAND["cap_h"], "HELLO WORLD", []))
 
     def test_long_line_steps_down_then_fits(self):
-        toks = ["x" * 5] * 6            # 35 chars: 35*.6*67 = 1407 at 48; fits at 48
-        c = D.chunk(toks, None, 0, 1)
-        wide = D.chunk(["y" * 6] * 6, None, 0, 1)   # 41 chars: 41*.6*67 = 1648 at 48, fits at 48; 6*7=41
-        out, _ = D.fit([c, wide], LAND, mono)
+        wide = D.chunk(["y" * 12] * 3, [0, 0.3, 0.6], 0, 1)
+        out, _ = D.fit([wide], LAND, mono)
+        self.assertLess(out[0]["cap_h"], LAND["cap_h"])
         self.assertTrue(all(o["width"] <= LAND["max_w"] for o in out))
 
     def test_overlong_line_is_split_with_times(self):
@@ -129,10 +124,10 @@ class Fit(unittest.TestCase):
         self.assertEqual(out[0]["b"], out[1]["a"])
         self.assertTrue(all(o["width"] <= LAND["max_w"] for o in out))
 
-    def test_plain_split_shares_time_by_characters(self):
-        out = D.split_chunk(D.chunk(["aa", "bb", "cc", "dd"], None, 0, 4.0))
+    def test_split_uses_word_timestamp(self):
+        out = D.split_chunk(D.chunk(["aa", "bb", "cc", "dd"], [0, 1, 2.5, 3], 0, 4.0))
         self.assertEqual([o["tokens"] for o in out], [["aa", "bb"], ["cc", "dd"]])
-        self.assertAlmostEqual(out[0]["b"], 2.0)
+        self.assertAlmostEqual(out[0]["b"], 2.5)
 
     def test_single_word_too_wide_is_reported(self):
         out, unfit = D.fit([D.chunk(["x"], None, 0, 1)], LAND, lambda t, h: 5000)
@@ -146,14 +141,14 @@ class Fit(unittest.TestCase):
 
     def test_shorts_chunks_are_split_to_three_words_and_fit_the_zone(self):
         full = Z.PROFILES["full"]
-        c = D.chunk(["one", "two", "three", "four", "five"], None, 0, 5.0)
+        c = D.chunk(["one", "two", "three", "four", "five"], [0, 1, 2, 3, 4], 0, 5.0)
         out, unfit = D.fit([c], full, mono)
         self.assertEqual(unfit, [])
         self.assertTrue(all(len(o["tokens"]) <= 3 for o in out))
         self.assertEqual([t for o in out for t in o["tokens"]], c["tokens"])
         self.assertEqual(Z.violations(full, tuple(D.extent(out, full))), [])
-        land, _ = D.fit([c], LAND, mono)       # landscape keeps its own rule: one line
-        self.assertEqual(len(land), 1)
+        land, _ = D.fit([c], LAND, mono)
+        self.assertTrue(all(len(o["tokens"]) <= 3 for o in land))
 
     def test_extent_empty(self):
         self.assertIsNone(D.extent([], LAND))
@@ -181,37 +176,34 @@ class Ass(unittest.TestCase):
         self.assertTrue(lines[0].startswith("Dialogue: 0,0:00:01.00,0:00:01.40"))
         self.assertTrue(lines[2].endswith("OK{\\c&HFFFFFF&}") and lines[2].count("\\c&H3B3BE8&") == 1)
 
-    def test_phrases_are_plain_white(self):
-        ass = D.build_ass(self.fitted(None), LAND, "phrases")
-        lines = [ln for ln in ass.splitlines() if ln.startswith("Dialogue")]
-        self.assertEqual(len(lines), 1)
-        self.assertNotIn("3B3BE8", lines[0])
-        self.assertTrue(lines[0].endswith("GO NOW OK"))
+    def test_missing_word_timing_cannot_fall_back_to_white(self):
+        for kind in ("phrases", "words"):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                D.build_ass(self.fitted(None), LAND, kind)
 
     def test_position_size_and_canvas(self):
-        ass = D.build_ass(self.fitted(None), LAND, "phrases")
+        ass = D.build_ass(self.fitted([1, 1.4, 1.7]), LAND, "words")
         self.assertIn("PlayResX: 1920", ass)
         self.assertIn("PlayResY: 1080", ass)
         self.assertIn(f"\\an5\\pos(960,{LAND['cy']})", ass)
-        self.assertIn(f"\\fs{round(D.em_size(48) * D.ASS_CELL)}", ass)
+        self.assertIn(f"\\fs{round(D.em_size(LAND['cap_h']) * D.ASS_CELL)}", ass)
         self.assertIn("\\bord3\\xshad3\\yshad4", ass)
 
     def test_shorts_caption_is_centred_on_the_safe_zone_x(self):
         full = Z.PROFILES["full"]
-        out, _ = D.fit([D.chunk(["go", "now"], None, 1.0, 2.0)], full, mono)
-        ass = D.build_ass(out, full, "phrases")
+        out, _ = D.fit([D.chunk(["go", "now"], [1, 1.5], 1.0, 2.0)], full, mono)
+        ass = D.build_ass(out, full, "words")
         self.assertIn(f"\\an5\\pos(468,{full['cy']})", ass)      # not x540, the middle of the canvas
 
     def test_override_braces_are_stripped(self):
-        c = D.chunk(["a{\\b1}b"], None, 0, 1)
-        ass = D.build_ass(D.fit([c], LAND, mono)[0], LAND, "phrases")
+        c = D.chunk(["a{\\b1}b"], [0], 0, 1)
+        ass = D.build_ass(D.fit([c], LAND, mono)[0], LAND, "words")
         self.assertNotIn("{\\b1}", ass)
 
-    def test_zero_length_word_events_skipped(self):
-        c = D.chunk(["a", "b"], [-3.0, -2.0], 0.0, 1.0)
-        out, _ = D.fit([c], LAND, mono)
-        lines = [ln for ln in D.build_ass(out, LAND, "words").splitlines() if ln.startswith("Dialogue")]
-        self.assertEqual(len(lines), 1)     # word "a" (-3..-2) is entirely before zero; "b" runs -2..1
+    def test_slice_excludes_words_outside_the_cut(self):
+        c = D.chunk(["a", "b", "c"], [0, 1, 2], 0, 3)
+        out = D.clip(D.shift([c], -1.5), 0.4)
+        self.assertEqual(out, [D.chunk(["b"], [0], 0, 0.4)])
 
 
 class Audio(unittest.TestCase):
@@ -282,6 +274,7 @@ class Main(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         (self.tmp / "m.mp4").write_bytes(b"x")
+        (self.tmp / "m.capsw.json").write_text(json.dumps([["hello", 1, 1.5], ["there", 1.5, 2]]))
         (self.tmp / "m.srt").write_text("1\n00:00:01,000 --> 00:00:02,000\nhello there\n")
 
     def test_dry_run_prints_commands_and_writes_nothing(self):
@@ -294,6 +287,13 @@ class Main(unittest.TestCase):
         self.assertIn("libx264", text)
         self.assertIn("m-youtube.mp4", text)
         self.assertIn("m-x.mp4", text)
+
+    def test_srt_alone_does_not_trigger_a_fallback(self):
+        (self.tmp / "m.capsw.json").unlink()
+        out = self.tmp / "out"
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            self.run_main([str(self.tmp / "m.mp4"), "--out", str(out), "--dry-run"])
+        self.assertFalse(out.exists())
 
     def test_refuses_to_overwrite(self):
         out = self.tmp / "out"
