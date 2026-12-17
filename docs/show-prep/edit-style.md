@@ -112,3 +112,12 @@ apply to both layouts.
 - Chapters, gates, transitions, outro and the matte are in the vault page;
   scripts are in `editing/scripts/` (`matte/` for the host matte, `chapters/` for
   the chapter-by-chapter runner).
+
+## Native X recap handoff
+
+Follow the [vault checklist](https://github.com/shipshitshow/vault/blob/master/brand/editing.md#tweet-and-x-copy). Keep the approved YouTube master clean and its SRT separate.
+
+1. Align the finished audio at word level. Check names and groups of one to three words. Supply the word timings to the [dual renderer](../../editing/scripts/render/README.md).
+2. Preview an encoded sample with speech, screen shares and logos where present. Check uppercase bold white text, the red highlight moving with speech, the outline and shadow. Keep faces, badges and names clear before exporting at source size and frame rate.
+3. Run the [package check](../../editing/scripts/package/README.md) with the X file and matching `dual-report.json`. Check five spoken words per chapter within 0.1 seconds on the encoded export, plus audio and overlays. Record what you checked.
+4. Use the [X workflow](../../skills/x/SKILL.md#episode-tweet-standard) for the post and separate first reply. Preserve Vincent’s wording. Hand off the video and copy in `final/x/` for manual scheduling on @shipshitdev. Once he confirms scheduling, record that and stop. Skip the Genfeed queue.
