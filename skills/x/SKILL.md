@@ -154,7 +154,7 @@ Follow the [vault’s native recap checklist](https://github.com/shipshitshow/va
 
 Read it aloud once. Cut the runtime, editing process, attachment announcement, generic hype and request to watch. Keep attachment details in the handoff. Put the YouTube link in a separate first reply for when the video is public.
 
-If Vincent supplies final copy, preserve it verbatim, including line breaks. Flag source discrepancies separately. Deliver one post with the verified captioned export from the [recap workflow](../recap/SKILL.md). Vincent schedules natively. Record his confirmation in the episode handoff and stop. Never duplicate the native recap in Genfeed.
+If Vincent supplies final copy, preserve it verbatim, including line breaks. Flag source discrepancies separately. Deliver one post with the verified captioned export from the [recap workflow](../../docs/show-prep/edit-style.md#native-x-recap-handoff). Vincent schedules natively. Record his confirmation in the episode handoff and stop. Never duplicate the native recap in Genfeed.
 
 ## Link Placement
 

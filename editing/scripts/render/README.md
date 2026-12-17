@@ -43,7 +43,7 @@ Check names, splits and word boundaries against the edit. Pass the corrected wor
 
 - All profiles use one to three uppercase Arial Bold words, a 3 px dark outline and shadow, white neighbours and the spoken word in red (#E83B3B). Landscape starts at y852 with a 62 px cap height on 1080p. The renderer measures width, reduces the size and splits at word boundaries as needed.
 - Preview a short encode before the full pass. Check speech, screen shares, logos, lower thirds and cutaways. Adjust placement for any collision and recheck the composite. The measured safe zone cannot detect changing graphics.
-- Check the X export against the clean master for resolution, frame rate and audio. Verify five spoken words per chapter within 0.1 seconds. Pass the matching `dual-report.json` to the package check and follow the [native handoff](../../../skills/recap/SKILL.md#native-x-recap-handoff).
+- Check the X export against the clean master for resolution, frame rate and audio. Verify five spoken words per chapter within 0.1 seconds. Pass the matching `dual-report.json` to the package check and follow the [native handoff](../../../docs/show-prep/edit-style.md#native-x-recap-handoff).
 
 ## Files
 

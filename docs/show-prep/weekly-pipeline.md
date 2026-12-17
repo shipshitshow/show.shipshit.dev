@@ -141,7 +141,7 @@ public. Nothing else waits on him.
 1. Add the transcript with `bun run transcripts:import --write` (files are
    keyed on the video id and `index.json` carries the title), and add the
    livestream talking points if they're missing.
-2. Prepare LinkedIn copy with `$linkedin`. For X, follow the [native recap handoff](../../skills/recap/SKILL.md#native-x-recap-handoff)
+2. Prepare LinkedIn copy with `$linkedin`. For X, follow the [native recap handoff](edit-style.md#native-x-recap-handoff)
    and `$x`. Vincent schedules the captioned video on @shipshitdev. Record his
    confirmation and skip Genfeed for that recap.
 3. After 7 days, compare views against the inventory median
