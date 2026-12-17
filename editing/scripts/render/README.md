@@ -1,12 +1,12 @@
 # Dual render
 
-`dual.py` takes one finished master and writes two copies that share the same audio and the same quality: a clean YouTube copy with no captions, and an X/LinkedIn copy with the captions burned in. It is step 6 of the edit automation, after the package check (`../package/`). Stdlib Python plus ffmpeg (an `ffmpeg-full` build with libass is found like `shorts/common.py` does). Pillow is needed to fit the captions and is imported only then.
+`dual.py` takes one finished master and writes two copies that share the same audio and the same quality: a clean YouTube copy with no captions, and an X copy with the captions burned in. Run the [package check](../package/README.md) with the report after rendering. Stdlib Python plus ffmpeg (an `ffmpeg-full` build with libass is found like `shorts/common.py` does). Pillow is needed to fit the captions and is imported only then.
 
 Nobody listens to the output when the script runs. Loudness is measured, not heard: listen to both copies before posting.
 
 ```bash
 python3 editing/scripts/render/dual.py MASTER --captions FILE --out DIR [--profile landscape|stacked|full] [--caption-offset S]
-python3 editing/scripts/render/dual.py --episode <dir|YYMMDD>      # master out/video/final/video-final.mp4 and its .srt
+python3 editing/scripts/render/dual.py --episode <dir|YYMMDD>      # master out/video/final/video-final.mp4 and its .capsw.json
 python3 editing/scripts/render/dual.py MASTER --captions FILE --out DIR --dry-run   # print the ffmpeg commands, write nothing
 python3 -m unittest discover -s editing/scripts/render -p 'test_*.py'               # tests (also run in CI)
 ```
@@ -32,18 +32,18 @@ One encode, muxed into both files, so the two copies cannot differ in sound. The
 
 ## Captions
 
-Input formats, detected from the file: whisper.cpp `-oj` (word level, `-ml 1 -sow`), `words.json` (`[[word, start, end], ...]`), a Shorts `capsw.json` (`[[a, b, text, [[word, start], ...]], ...]`), or an SRT.
+Use the [shared X caption design](https://github.com/shipshitshow/vault/blob/master/brand/editing.md#tweet-and-x-copy). Keep the SRT for YouTube. If only phrase times exist, align against the final audio first. For example, with a local whisper.cpp model, run the following in a fresh episode work folder.
 
-- With word timing: karaoke, white with the active word red.
-- With an SRT: phrase times only, so plain white. There is no way to invent word timing from it.
-- Style follows the Shorts: Arial Bold, uppercase, 3 px dark outline, soft shadow, at most 6 words or 32 characters per line, a new line after a 0.35 s pause. Rendered with the libass `ass` filter; the font size is the Shorts cap height converted to the ASS cell (cap height 48 gives a 48 px cap measured on the render).
-- Zone: `../package/safezone.py`, the same definition the package check uses. Every chunk is measured, stepped down through the Shorts cap heights (48, 44, 40, 36), then split in two, until it fits; anything that still does not fit, or leaves the zone, makes the run exit 1 and is listed in the report.
-- The Shorts profiles (`stacked`, `full`) also split any chunk over 3 words and centre the ASS position on x468, the middle of the safe x range (48-888); landscape is unchanged.
-- The profile defaults by orientation (landscape for a 16:9 master, the stacked Shorts layout otherwise).
+```bash
+ffmpeg -i "$MASTER" -vn -ac 1 -ar 16000 -c:a pcm_s16le final.wav
+whisper-cli -m "$MODEL" -f final.wav -ml 1 -sow -oj -of final
+```
 
-## Verified and not
+Check names, splits and word boundaries against the edit. Pass the corrected word-level JSON with `--captions`, or supply `[[word, start, end], ...]` in seconds. To keep hand-edited beats use `<master>.capsw.json` with `[[a, b, text, [[word, start], ...]], ...]`. Never spread phrase duration evenly across the words. Missing or inconsistent timing stops the export.
 
-Checked by measurement on a 30 s slice of the 261111 master: the clean copy's video stream hash equals the master's; both copies measure the same loudness; the burned captions' cap height and centre match the zone, and stills show captions in the middle band clear of faces and name labels, with none in the clean copy. Not checked: audio by ear, X and LinkedIn's own upload limits and re-encoding, `stacked` and `full` renders (their commands are dry-run only), and word-level accuracy of a real whisper file (the karaoke path was exercised with synthetic word timing).
+- All profiles use one to three uppercase Arial Bold words, a 3 px dark outline and shadow, white neighbours and the spoken word in red (#E83B3B). Landscape starts at y852 with a 62 px cap height on 1080p. The renderer measures width, reduces the size and splits at word boundaries as needed.
+- Preview a short encode before the full pass. Check speech, screen shares, logos, lower thirds and cutaways. Adjust placement for any collision and recheck the composite. The measured safe zone cannot detect changing graphics.
+- Check the X export against the clean master for resolution, frame rate and audio. Verify five spoken words per chapter within 0.1 seconds. Pass the matching `dual-report.json` to the package check and follow the [native handoff](../../../skills/recap/SKILL.md#native-x-recap-handoff).
 
 ## Files
 

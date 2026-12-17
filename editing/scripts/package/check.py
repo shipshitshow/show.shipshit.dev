@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Release-package check: title, tweet, Shorts, thumbnails and caption safe zones, as a PASS/WARN/FAIL report.
 
-Step 5 of the edit automation. It reports; it never edits, renders or uploads. Stdlib Python; ffprobe only with --probe.
+It reports; it never edits, renders or uploads. Stdlib Python; ffprobe only with --probe.
 Every rule is cited to the vault (`brand/editing.md`, `brand/thumbnail-safe-zones.md`) or to the public `skills/` notes.
 Where no rule exists the check says so and does not invent one (see UNSPECIFIED, also written to the JSON).
 
@@ -13,6 +13,7 @@ Output: package-check.json and package-check.md in --out (default: next to the p
 """
 import argparse
 import json
+import math
 import re
 import subprocess
 import sys
@@ -46,7 +47,6 @@ UNSPECIFIED = [
     "Tweet link: the vault and skills/x put the link in the first reply and not in the tweet, so a link in the tweet FAILs here.",
     "Three thumbnails: an audit gap (gap 5), not a rule in brand/editing.md; a different count WARNs.",
     "Thumbnail content (hosts at the edges, no title text) and size: not checked; the check only counts files.",
-    "X/LinkedIn copy caption style and zone: brand/editing.md lists it as an open gap; the landscape zone in safezone.py is a measured house default, not a vault rule.",
     "Words per Shorts caption chunk: only checked when the package lists the chunks (captions.chunks) or the longest chunk (captions.max_words); a chunk over 3 words WARNs.",
     "Overlay graphics (asterisk, b-roll, mascot) inside the Shorts graphics safe box x48-888 / y400-1248: the package carries no graphics data, so this is not checked here (unit-tested for the asterisk, documented for the rest).",
     "Burned captions over host faces: only the face band measured on the 261111 two-shot is known; a different framing needs a different profile.",
@@ -194,7 +194,7 @@ def check_caption_words(profile, spec, subject, rule):
     over = [n for n in counts if n > limit]
     if over:
         return [item(WARN, "captions.words", subject,
-                     f"{len(over)} caption chunk(s) over {limit} words (longest {max(over)}); the Shorts rule is {limit} words a chunk at most", rule)]
+                     f"{len(over)} caption chunk(s) over {limit} words (longest {max(over)}); the caption limit is {limit} words a chunk at most", rule)]
     return [item(PASS, "captions.words", subject, f"every caption chunk has {limit} words or fewer", rule)]
 
 
@@ -275,9 +275,9 @@ def check_thumbnails(thumbs, base):
 
 
 def check_x_copy(x, base, do_probe, ffprobe="ffprobe"):
-    s = "X/LinkedIn copy"
+    s = "X copy"
     if not x:
-        return [item(WARN, "xcopy.present", s, "no X/LinkedIn copy in the package", R_XCOPY)]
+        return [item(WARN, "xcopy.present", s, "no X copy in the package", R_XCOPY)]
     out = []
     f = x.get("file")
     if not f:
@@ -287,20 +287,25 @@ def check_x_copy(x, base, do_probe, ffprobe="ffprobe"):
     else:
         out.append(item(PASS, "xcopy.file", s, f"file present ({Path(f).name})", R_XCOPY))
     prof = Z.profile_for((1920, 1080), x.get("profile") or "landscape")
-    spec = dict(x)
-    rep = x.get("report")
-    if rep:
-        rp = _exists(rep, base)
-        if rp.exists():
-            try:
-                cap = json.loads(rp.read_text()).get("captions") or {}
-                if cap.get("extent"):
-                    spec = {"extent": cap["extent"]}
-            except ValueError:
-                out.append(item(WARN, "xcopy.report", s, f"{rp.name} is not valid JSON", R_XCOPY))
-        else:
-            out.append(item(WARN, "xcopy.report", s, f"render report not found: {Path(rep).name}", R_XCOPY))
-    out += check_captions(prof, spec, s, R_XCOPY)
+    try:
+        report = json.loads(_exists(x["report"], base).read_text())
+        cap = report["captions"]
+        extent = cap["extent"]
+        if not isinstance(extent, list) or len(extent) != 4 or not all(math.isfinite(n) for n in extent):
+            raise ValueError("invalid caption extent")
+        if not (extent[0] < extent[2] and extent[1] < extent[3]):
+            raise ValueError("empty caption extent")
+        if report["outputs"]["x"] != Path(f).name or report["profile"] != prof["name"]:
+            raise ValueError("render report belongs to a different export")
+        if (cap["kind"] != "words" or cap["active_color"] != Z.ACTIVE_COLOR
+                or type(cap["max_words"]) is not int or not 1 <= cap["max_words"] <= prof["max_words"]
+                or type(cap["chunks"]) is not int or cap["chunks"] < 1 or cap["unfit"] or cap["violations"]):
+            raise ValueError("expected one to three words per cue with the active word in brand red and no violations")
+    except (OSError, KeyError, TypeError, ValueError, OverflowError) as exc:
+        out.append(item(FAIL, "xcopy.report", s, f"provide a matching word-timed dual-report.json ({exc})", R_XCOPY))
+    else:
+        out.append(item(PASS, "xcopy.report", s, f"{cap['chunks']} word-timed cues, active word {Z.ACTIVE_COLOR}", R_XCOPY))
+        out += check_captions(prof, {"extent": extent, "max_words": cap["max_words"]}, s, R_XCOPY)
     if do_probe and f and _exists(f, base).exists():
         info = probe(_exists(f, base), ffprobe)
         if info and (info["width"], info["height"]) != tuple(prof["canvas"]):

@@ -34,6 +34,16 @@ Use the existing local folder/version contract. Native project, export, external
 
 Return the editable project/export when requested plus cuts, final transcript, chapter cues and description context. Report technical checks separately from playback/listening review. Draft title/thumbnail briefs from the final edit; derive Shorts as complete points with their own clocks, using `$clips`. Shorts publish on the main channel and link the full episode.
 
+## Native X recap handoff
+
+For Ship Sh*t Show, follow the [vault checklist](https://github.com/shipshitshow/vault/blob/master/brand/editing.md#tweet-and-x-copy). Keep the approved YouTube master clean and its SRT separate.
+
+1. Align the finished edit at word level. Correct names and review natural groups of one to three words. Use the [dual renderer](../../editing/scripts/render/README.md). If only SRT times exist, align the final audio before continuing.
+2. Preview an encoded sample with actual dialogue, screen shares and logos where present. Confirm bold uppercase white text, the spoken word moving in brand red, outline and shadow. Check face, badge and name clearance. Adjust and recheck any conflicts before exporting at source size and frame rate.
+3. Run the [package check](../../editing/scripts/package/README.md) with the X file and matching render report. Check five spoken words per chapter within 0.1 seconds on the encoded export, plus audio and overlays. Record what you actually checked.
+4. Use [$x](../x/SKILL.md) for the post and separate first reply. Preserve Vincent’s final text exactly. Hand off the video and copy for manual scheduling on @shipshitdev. Once he confirms scheduling, record that and stop. Skip the Genfeed queue.
+
+
 ## Current editor
 
 Tesseract, through its installed plugin and CLI. Read its video guidance for operations and verify the pinned CLI version once per session; do not copy its schema or assume API names. If it is unavailable, prepare the brief and cut map and report the limitation instead of substituting another editor.

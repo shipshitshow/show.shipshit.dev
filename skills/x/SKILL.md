@@ -1,6 +1,6 @@
 ---
 name: x
-description: Turn Ship Shit Show episodes and real ships into X-ready drafts — single posts, threads, and X Articles — in the show voice, ranked against the Aug 2026 For You algorithm. Use when writing or rewriting an X post, thread, announcement tweet, quote-tweet, reply, or X Article; when packaging an episode for @vincentshipsit; or when checking a draft against xai-org/x-algorithm. Drafts only. Never post.
+description: Turn Ship Shit Show episodes and real ships into X-ready drafts — single posts, threads, and X Articles — in the show voice, ranked against the Aug 2026 For You algorithm. Use when writing or rewriting an X post, thread, announcement tweet, quote-tweet, reply, or X Article; when packaging a native recap for @shipshitdev or a personal post for @vincentshipsit; or when checking a draft against xai-org/x-algorithm. Drafts only. Never post.
 ---
 
 # X Pipeline
@@ -12,6 +12,8 @@ X is the show's builder-native channel. Voice is the same as `prep` (`references
 This skill **drafts**. It never posts, never drives the X UI, never fires the X connector as a write.
 
 ## Quick Start
+
+For a native recap, go directly to the [Episode Tweet Standard](#episode-tweet-standard). Use the final edit and handoff, even before the YouTube link is public. If Vincent already scheduled the post, record that and stop.
 
 1. Load episode context: `apps/app/data/livestream/YYYY-MM-DD/topic-*.md`, clean transcript in `apps/app/data/transcripts/clean/`, published flagship/livestream URLs.
 2. Read `../prep/references/brand-voice.md` and `../prep/references/live-voice-extraction.md` before writing a line.
@@ -133,9 +135,7 @@ Allowed when the topic has pull. Never replaces the recap post.
 
 ### 5. Recap post — flagship day
 
-Problem as the reader feels it. What was built. Honest result. Same story as LinkedIn's Build Recap, show voice not buyer register.
-
-The episode tweet follows the **Episode Tweet Standard**: the take first, one real receipt, the burned-caption video attached, and the flagship link with UTM in the first reply.
+Use the Episode Tweet Standard below for the native @shipshitdev post. Vincent can quote it from his other accounts.
 
 ## Cadence
 
@@ -146,20 +146,15 @@ The episode tweet follows the **Episode Tweet Standard**: the take first, one re
 
 ## Episode Tweet Standard
 
-Owner decision, 14 Nov 2026. The source is the "Tweet and X copy" section of the
-[vault edit rules](https://github.com/shipshitshow/vault/blob/master/brand/editing.md);
-if this page and the vault differ, the vault wins.
+Follow the [vault’s native recap checklist](https://github.com/shipshitshow/vault/blob/master/brand/editing.md#tweet-and-x-copy). For a new draft, use three short paragraphs.
 
-- Open on the take.
-- One real receipt from the episode: a real line, a number or the hosts' clash.
-- Attach the burned-caption copy of the video: the final video with captions burned in, at full quality.
-- The episode's YouTube link goes in the first reply, not in the tweet.
+1. Say what changed in our work. Start with a concrete opinion in the hosts’ voice.
+2. Give one example from the conversation. Check the source timestamp. Quote exact words only, or paraphrase without quotation marks.
+3. Close on what viewers learn. Name the tools when they matter.
 
-Three checks before a draft reaches Vincent:
+Read it aloud once. Cut the runtime, editing process, attachment announcement, generic hype and request to watch. Keep attachment details in the handoff. Put the YouTube link in a separate first reply for when the video is public.
 
-1. It quotes a real line, number or host clash from the episode.
-2. It leads with the opinion, not with how the video was made.
-3. It is short and blunt, in Vincent's voice, and does not read as AI-written.
+If Vincent supplies final copy, preserve it verbatim, including line breaks. Flag source discrepancies separately. Deliver one post with the verified captioned export from the [recap workflow](../recap/SKILL.md). Vincent schedules natively. Record his confirmation in the episode handoff and stop. Never duplicate the native recap in Genfeed.
 
 ## Link Placement
 
@@ -179,8 +174,9 @@ No untagged links. The tag goes on the link in the first reply.
 
 ## Where Output Goes
 
-- **Announcement / recap / clip lines / thread / article** → `## X Pipeline` on the topic file (internal `##` section, `###` inside — same rule as `## LinkedIn Pipeline`).
-- Recap, announcement, thread, and article drafts live under `## X Pipeline`. `prep` keeps paste-live clip lines only (`## Tweets — Paste Live`). Do not rewrite those clip lines into announcement copy from this skill, and do not put recap/article drafts in talking-points.
+- **Native recap** → the episode’s `final/x/` folder holds the captioned MP4, `post.txt` and `first-reply.txt`. Record the file paths and scheduling status in the episode handoff.
+- **Announcement / clip lines / thread / article** → `## X Pipeline` on the topic file (internal `##` section, `###` inside — same rule as `## LinkedIn Pipeline`).
+- Announcement, thread, and article drafts live under `## X Pipeline`. `prep` keeps paste-live clip lines only (`## Tweets — Paste Live`). Do not rewrite those clip lines into announcement copy from this skill, and do not put recap/article drafts in talking-points.
 - Full X Article markdown → `.agents/drafts/YYYY-MM-DD-x-article-<slug>.md`, and link that path from `## X Pipeline`.
 - Preserve frontmatter and unrelated sections.
 - Do **not** invent a generated `x_post` field unless the types already have one.
@@ -195,7 +191,7 @@ All must pass before a draft leaves this skill:
 - [ ] Voice matches brand-voice / live-voice-extraction, not the LinkedIn buyer register, not `x-content` bait patterns.
 - [ ] Algorithm check: written for reply / dwell / profile click / share. Not for like-farming or report-bait. No stacked originals in one hour.
 - [ ] No link in the post. The link is drafted as the first reply and is UTM-tagged. Clip lines stay link-free.
-- [ ] Episode tweet: passes the three checks in **Episode Tweet Standard** and names the burned-caption video as its attachment.
+- [ ] Episode tweet: follows the **Episode Tweet Standard**. The handoff identifies the captioned video separately.
 - [ ] Article (if any) has a stealable close and 3-5 extractable clip lines.
 - [ ] Draft only. Nothing was posted.
 

@@ -14,8 +14,7 @@ for the asterisk (template.py AST_9x16) and documented for the rest.
 
 The Shorts numbers are read from shorts/stacked.py and shorts/build.py, not copied. build.py imports Pillow, which
 CI does not have, so its locked constants are read from its source with `ast` instead of importing it.
-The landscape numbers are measured on the 261111 two-shot (see LANDSCAPE below); the vault names no caption style or
-caption zone for the 16:9 X copy (brand/editing.md, "Known gaps"), so they are house starting values, not rules.
+Landscape placement starts from the 261215 recap. Check each edit against its actual graphics.
 """
 import ast
 import sys
@@ -51,6 +50,7 @@ def build_constants(path=SHORTS / "build.py"):
 
 
 B = build_constants()
+ACTIVE_COLOR = "#%02X%02X%02X" % B["RED"][:3]
 
 
 def _asterisk_rect():
@@ -67,7 +67,7 @@ def _asterisk_rect():
 # the way the 13 Nov X copy did, not over a face.
 LANDSCAPE = dict(
     name="landscape", canvas=(1920, 1080), margin=96,
-    cy=872, cap_h=48, cap_h_fallbacks=(44, 40, 36), max_w=1728,
+    cy=852, cap_h=62, cap_h_fallbacks=(52, 48, 44, 40, 36), max_w=1728, max_words=CAP_MAX_WORDS,
     face_bottom=760, label_top=920, label_gap=15,
     keepouts={"asterisk": T.AST_16x9},
 )
