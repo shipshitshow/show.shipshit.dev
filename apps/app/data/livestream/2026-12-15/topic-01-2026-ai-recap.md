@@ -228,3 +228,155 @@ Fill one line per host before going live. Where verdicts differ, mark `Split` an
 - [ ] Every source on screen has been opened by both hosts; drop anything unread.
 - [ ] Re-hook every 8–10 minutes and read one chat question per segment aloud.
 - [ ] End on the verdicts (what changes Monday + what remains unknown) before any after-show catch-up.
+
+## Plain-Language Set — Business Owners
+
+Drafts only. Nothing here has been posted or scheduled. Audience: people who run a normal business and do not follow AI. Every line comes from the 15 Dec livestream (https://www.youtube.com/watch?v=_NW4xKsFeEM) or the sources above. The transcript is automatic and has no speaker names, so check each quoted line and speaker against the video before posting. UTM campaign assumes this is episode 36; fix the number if that is wrong.
+
+### 2026 without the jargon
+
+1. **AI went from answering to doing.** In January you asked a chatbot a question. By August an assistant like Grok Bot could take a list of tasks and work through it.
+2. **Making things got cheap. Keeping them running did not.** Anyone can get a website from one prompt. Updates, security and hosting still need someone responsible.
+3. **You can talk to it.** Mitchell hands his assistant tasks by voice while stuck in traffic. Speaking also gives the AI more context than typing.
+4. **Jobs are being reorganised, not erased.** Block cut about 40% of its staff in February and its CEO credited AI. Vincent's read: "not the apocalypse", with more reorganisation in 2027.
+5. **Being careful matters more.** Every tool you install is one more thing to keep checking, and an ordinary document can carry harmful code.
+
+| Story | Source range | Suggested day |
+|---|---|---|
+| A. The website that costs pennies | 41:30–43:52, 46:33–46:53 | Thu 17 Dec |
+| B. The assistant that wrote first | 34:24–36:05, 44:32–45:12 | Tue 22 Dec |
+| C. The file you should not open | 51:59–52:40 | Tue 29 Dec |
+
+There is no livestream on 22 or 29 December, so B and C fill the gap before 5 January.
+
+## LinkedIn Pipeline
+
+Vincent's profile, first person. Link to the episode, never upload the video.
+
+### A. The website that costs pennies (Lesson)
+
+> AI can build you a website for pennies. So what are you still paying an agency for?
+>
+> A viewer asked us that live this week. It is a fair question.
+>
+> Making the website is now worth close to zero. I say that as someone who builds software for a living.
+>
+> What still costs money is everything after launch day:
+>
+> - Who updates it when a security hole is found?
+> - Who keeps every page looking the same after ten people have edited it?
+> - Who answers when it goes down on your busiest day of the year?
+>
+> My co-host Mitchell looks after websites that take more than a million visitors a day. Building them was the easy part. Keeping them online is the job.
+>
+> If you are buying: ask what happens in month six.
+> If you are selling: stop charging for the making. Charge for the keeping.
+>
+> The full conversation: https://www.youtube.com/watch?v=_NW4xKsFeEM&utm_source=linkedin&utm_medium=social&utm_campaign=ep-36-2026-ai-recap
+
+### B. The assistant that wrote first (Lesson)
+
+> This year, an AI assistant messaged my co-host without being asked.
+>
+> Mitchell had just switched it on. It offered him tickets to a sports event. His word for it: "freaky".
+>
+> That is the real change of 2026 for anyone running a business. AI stopped waiting for questions.
+>
+> The useful version is less strange. Mitchell gets stuck in traffic, tells his assistant what needs doing, and it starts. No typing.
+>
+> If you want to try it, start with one task you repeat every week. Explain it out loud, the way you would to a new employee. Check the result yourself before it reaches a customer.
+>
+> We talked through the whole year here: https://www.youtube.com/watch?v=_NW4xKsFeEM&utm_source=linkedin&utm_medium=social&utm_campaign=ep-36-2026-ai-recap
+
+### C. The file you should not open (Playbook)
+
+> A PDF can carry harmful code. So can a Word document or an Excel sheet.
+>
+> My co-host Mitchell's advice on our last show of the year: do not open them on the computer you work on every day.
+>
+> Most small companies cannot go that far. These four habits get you closer:
+>
+> 1. If you did not expect the file, call the sender before you open it.
+> 2. Preview it in your email instead of downloading it. That is safer, but still don't click links inside it.
+> 3. Never click "Enable content" in a document somebody sent you.
+> 4. Remove the apps and browser add-ons you no longer use. Each one is something you have to keep checking.
+>
+> Send this to whoever opens the invoices in your company.
+>
+> From our 2026 review: https://www.youtube.com/watch?v=_NW4xKsFeEM&utm_source=linkedin&utm_medium=social&utm_campaign=ep-36-2026-ai-recap
+
+The four habits in C are our own practical version, not something said on the show.
+
+## X Pipeline
+
+Show account @shipshitdev. Attach the matching captioned clip. The link goes in the first reply: `https://www.youtube.com/watch?v=_NW4xKsFeEM&utm_source=x&utm_medium=social&utm_campaign=ep-36-2026-ai-recap`
+
+**A**
+
+> A website costs pennies now.
+>
+> Keeping it online when a million people show up in one day does not.
+>
+> That second part is what you're paying for.
+
+**B**
+
+> Our co-host Mitchell switched on an AI assistant. Without being asked, it offered him tickets to a sports event.
+>
+> 2026 in one notification.
+
+**C**
+
+> That invoice PDF can carry harmful code. So can the Excel file.
+>
+> Our co-host Mitchell's rule: don't open them on the computer you work on every day.
+
+## Facebook Pipeline
+
+For friends, family and local business owners. The clip is uploaded natively and the link goes in the first comment: `https://www.youtube.com/watch?v=_NW4xKsFeEM&utm_source=facebook&utm_medium=social&utm_campaign=ep-36-2026-ai-recap`
+
+**A**
+
+> If you own a shop, a restaurant or a small company, someone has probably told you AI can build your website for almost nothing.
+>
+> They're right. It can.
+>
+> Before you cancel the person who looks after yours, ask who will fix it when it breaks on a Saturday night. That's the part you were paying for.
+>
+> Who looks after your website today?
+
+**B**
+
+> My co-host Mitchell turned on a new AI assistant. Without being asked, it messaged him about tickets to a sports event.
+>
+> He called it freaky. He also gives another assistant his to-do list by voice when he's stuck in traffic. That one he calls perfect.
+>
+> Would you want one that writes to you first?
+
+**C**
+
+> Please send this to the person in your family who opens every attachment.
+>
+> A PDF, a Word document or an Excel file can carry harmful code. If you weren't expecting it, call the person who sent it before you open it.
+
+## YouTube Pipeline
+
+Candidate Shorts for the Shorts thread in #312. Each range needs cutting to 45–90 seconds.
+
+| Story | Title | First line to open on | Range |
+|---|---|---|---|
+| A | Websites Cost Pennies Now (25) | "The craft is worth zero now." | 41:30–43:52 |
+| B | His AI Messaged Him First (25) | "Out of nothing, it comes with a notification." | 35:25–36:05, then 44:52–45:12 |
+| C | Don't Open That PDF (19) | "Not open a PDF on your day-to-day computer." | 51:59–52:40 |
+
+C runs about 40 seconds in the source, so it needs a line from elsewhere in the security segment or stays under the usual length.
+
+Standalone video from 41:30–46:53: **AI Built Your Website. Now What?** (32)
+
+> AI can build your website for pennies, so what are you still paying for?
+>
+> Would you trust a website nobody looks after?
+>
+> We're discussing what a business owner still needs a person for: updates, security and keeping the site online on your busiest day.
+>
+> #SmallBusiness #Websites #AI
