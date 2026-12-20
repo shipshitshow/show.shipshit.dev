@@ -104,6 +104,11 @@ Without Restream there is no merged chat: each platform keeps its own. Keep the
 YouTube and Kick chat windows on the producer screen and check LinkedIn comments at
 the breaks, or evaluate a chat aggregator separately.
 
+## 7. Live clips
+
+Clip the show, replay it on air and post it on X from the Stream Deck: see
+[live-clips.md](live-clips.md).
+
 ## Pre-show check
 
 - [ ] Private 10-minute test with both hosts: audio sync, echo, cohost delay.
@@ -111,3 +116,4 @@ the breaks, or evaluate a chat aggregator separately.
 - [ ] YouTube, Kick and LinkedIn targets show green in the Multiple output dock.
 - [ ] LinkedIn event preview is visible; **Go live** is clicked at the start.
 - [ ] OBS Stats: no dropped frames from the network or the encoder.
+- [ ] `bun run --cwd apps/app live:clip` is running and the Live clips dock does not say "OBS is not connected".
