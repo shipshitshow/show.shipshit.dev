@@ -57,6 +57,7 @@
     "edits:push": "bun src/cli/edits-push.ts",
     "episode:push": "bun src/cli/episode-state-push.ts",
     "genfeed:stage": "bun src/cli/genfeed-stage.ts",
+    "live:clip": "bun src/cli/live-clip.ts",
     "show:prep": "bun src/cli/show-prep.ts",
     "start": "next start -p 3001",
     "storage:export": "bun src/cli/storage-export.ts",
