@@ -1,19 +1,21 @@
 /** The OBS dock and the post card shown on air. Plain pages, local only. */
+import { BRAND_COLORS } from '@shipshitshow/ui/brand';
+
 import { MAX_POST_LENGTH } from './selection';
 
-const BASE = `*{box-sizing:border-box;margin:0}body{font:15px/1.45 -apple-system,system-ui,sans-serif;color:#f4f4f4}`;
+const BASE = `*{box-sizing:border-box;margin:0}body{font:15px/1.45 -apple-system,system-ui,sans-serif;color:${BRAND_COLORS.white}}`;
 
 export const DOCK_PAGE = `<!doctype html><html lang="en"><meta charset="utf-8"><title>Live clips</title>
 <style>${BASE}
-body{background:#141414;padding:12px;display:grid;gap:10px}
-video{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px}
-textarea{width:100%;min-height:124px;resize:vertical;background:#1f1f1f;color:inherit;border:1px solid #444;border-radius:6px;padding:8px;font:inherit}
+body{background:${BRAND_COLORS.surface_elevated};padding:12px;display:grid;gap:10px}
+video{width:100%;aspect-ratio:16/9;background:${BRAND_COLORS.ink};border-radius:6px}
+textarea{width:100%;min-height:124px;resize:vertical;background:${BRAND_COLORS.surface_card};color:inherit;border:1px solid ${BRAND_COLORS.surface_border};border-radius:6px;padding:8px;font:inherit}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row button{flex:1}
-button{font:600 14px/1 inherit;font-family:inherit;min-height:40px;padding:0 12px;border:1px solid #555;border-radius:6px;background:#2a2a2a;color:inherit;cursor:pointer}
-button:disabled{opacity:.4;cursor:default}#post{background:#e83b3b;border-color:#e83b3b;color:#fff}
-:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#count{margin-left:auto;font-variant-numeric:tabular-nums;color:#bbb}#count.over{color:#ff7b7b}
-small{color:#bbb}a{color:#fff}[hidden]{display:none!important}
+button{font:600 14px/1 inherit;font-family:inherit;min-height:40px;padding:0 12px;border:1px solid ${BRAND_COLORS.surface_border};border-radius:6px;background:${BRAND_COLORS.surface_card};color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}#post{background:${BRAND_COLORS.accent_red};border-color:${BRAND_COLORS.accent_red};color:${BRAND_COLORS.ink}}
+:focus-visible{outline:2px solid ${BRAND_COLORS.white};outline-offset:2px}
+#count{margin-left:auto;font-variant-numeric:tabular-nums;color:${BRAND_COLORS.text_muted}}#count.over{color:${BRAND_COLORS.accent_red}}
+small{color:${BRAND_COLORS.text_muted}}a{color:${BRAND_COLORS.white}}[hidden]{display:none!important}
 </style>
 <div class="row"><small id="obs"></small><button id="buffer" style="flex:0 0 auto;margin-left:auto"></button></div>
 <div class="row"><button id="save">Clip that</button></div>
@@ -66,9 +68,9 @@ refresh(); setInterval(refresh,1000);
 export const CARD_PAGE = `<!doctype html><html lang="en"><meta charset="utf-8"><title>Post</title>
 <style>${BASE}
 body{width:1920px;height:972px;overflow:hidden;background:transparent}
-article{position:absolute;left:1392px;top:108px;width:504px;max-height:756px;overflow:hidden;background:#141414;border-left:6px solid #e83b3b;padding:32px;display:grid;gap:24px}
+article{position:absolute;left:1392px;top:108px;width:504px;max-height:756px;overflow:hidden;background:${BRAND_COLORS.surface_elevated};border-left:6px solid ${BRAND_COLORS.accent_red};padding:32px;display:grid;gap:24px}
 p{font-size:32px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}p.long{font-size:26px}
-b{font-size:26px}span{font-size:24px;color:#cfcfcf}[hidden]{display:none}
+b{font-size:26px}span{font-size:24px;color:${BRAND_COLORS.text_secondary}}[hidden]{display:none}
 </style><article hidden><b id="handle"></b><p id="text"></p><span id="phase"></span></article>
 <script>
 const token=new URLSearchParams(location.search).get('t');
