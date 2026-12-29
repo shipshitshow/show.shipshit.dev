@@ -1,4 +1,5 @@
 import {
+  afterAll,
   afterEach,
   beforeEach,
   describe,
@@ -8,6 +9,7 @@ import {
   test,
 } from 'bun:test';
 import fs from 'node:fs';
+import { kv } from '@vercel/kv';
 import { NextRequest } from 'next/server';
 import { GET as oauthCallback } from '@/app/api/auth/youtube/callback/route';
 import { GET as oauthStart } from '@/app/api/auth/youtube/start/route';
@@ -181,6 +183,15 @@ afterEach(() => {
     if (value === undefined) delete process.env[key];
     else process.env[key] = value;
   }
+});
+
+// `@vercel/kv` keeps its first client for the whole run. Left alone, it makes
+// every later file retry the fake host for seconds instead of failing at once.
+afterAll(() => {
+  const { client } = kv as unknown as {
+    client: { request: () => Promise<never> };
+  };
+  client.request = () => Promise.reject(new Error('No Redis in tests'));
 });
 
 function request(path: string, body?: unknown) {
