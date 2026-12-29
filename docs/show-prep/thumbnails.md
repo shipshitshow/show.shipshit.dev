@@ -19,7 +19,8 @@ Approved by Vincent on 29 Dec 2026. The full rule is in the
   expressions change with the topic.
 - **Title:** two to four words in heavy condensed white capitals, one word per
   line, directly on the wall between them. No board, box, shadow or gradient.
-- **Asterisk:** white, 96x96, at the right end of the title's first line.
+- **Asterisk:** white, top-right corner, behind Mitchell with his hair in front.
+  150x150 at x1120/y20, larger than usual because part of it is covered.
 - **References:** a real livestream or podcast frame of each host for the
   expression, plus the likeness sheets, then a new high-resolution image. The
   title and the asterisk are added by script afterwards.
@@ -75,7 +76,8 @@ The November layout. It no longer applies to edited episodes.
   (Library › Assets, `cdn.shipshit.dev/shipshitshow/resources/`). Never generate
   a logo.
 - **The *:** stamped once by script from the vault SVG master. Livestream
-  thumbnails use 96x96 at x1120/y64; the green set places it beside the title.
+  thumbnails use 96x96 at x1120/y64; the green set uses 150x150 at
+  x1120/y20, behind Mitchell.
 - **Export:** JPG at quality 95 or higher, under 2 MB.
 - **Script checks** (never load renders into context):
   - Likeness with YuNet+SFace against the sheet plus held-out frames: own 0.40

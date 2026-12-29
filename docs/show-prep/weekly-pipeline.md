@@ -114,8 +114,8 @@ recap (Vincent, 29 Dec 2026). The `$recap` skill keeps its name and makes this v
    text and keep the asterisk's corner empty. Don't draw the asterisk in the art.
 2. For livestreams and Shorts covers, stamp the asterisk from the real SVG master at the placement-table spot:
    `bun run thumbnail:stamp --in <art.png> --out <thumb.png> --kind live|video [--format landscape|shorts]`.
-   Use `live` (red) for an actual livestream. The stamp script only knows the
-   top-right spot, so don't use it on a green set thumbnail. Shorts covers (`--format shorts`) always get the red mark at
+   Use `live` (red) for an actual livestream. The stamp script can't place
+   the mark behind a host, so don't use it on a green set thumbnail. Shorts covers (`--format shorts`) always get the red mark at
    x880/y345 (the Short video mark is centred at x820/y460).
 3. Review them in Library > Thumbnails (`/library/thumbnails`), checking them at
    real size.
