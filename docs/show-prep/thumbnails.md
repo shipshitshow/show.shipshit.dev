@@ -1,12 +1,34 @@
 # Thumbnails and Shorts covers
 
-Current template, set by Vincent on 12–15 Nov 2026. The first episode made with it
+Edited episodes use the green set below (29 Dec 2026). Livestreams and Shorts
+covers use the template Vincent set on 12–15 Nov 2026. The first episode made with it
 was 261111 "Video Editing Is DEAD": video Pq1ZjMIQ3rg (v11b), livestream 1bAWYklLcVo
 (v8a) and its five Shorts. Vincent called them "really good". This replaces the
 26 Oct "no host faces" rule. The audience doesn't know the hosts yet, so the
 subject carries recognition and the hosts carry the podcast feel.
 
-## Long-form (1280x720)
+## Edited episodes: the green set (1280x720)
+
+Approved by Vincent on 29 Dec 2026. The full rule is in the
+[vault](https://github.com/shipshitshow/vault/blob/master/brand/applications.md#thumbnails-and-social).
+
+- **Room:** both hosts together in one podcast room with a plain deep-green wall,
+  a low oak shelf, a plant and a round warm lamp. Microphones low on the table,
+  no headsets, natural colour.
+- **Hosts:** Vincent far left in cream, Mitchell far right in light grey. The
+  expressions change with the topic.
+- **Title:** two to four words in heavy condensed white capitals, one word per
+  line, directly on the wall between them. No board, box, shadow or gradient.
+- **Asterisk:** white, 96x96, at the right end of the title's first line.
+- **References:** a real livestream or podcast frame of each host for the
+  expression, plus the likeness sheets, then a new high-resolution image. The
+  title and the asterisk are added by script afterwards.
+- **Approved image and title layout script:** `_assets/references/podcast-set/` in the brand folder, never
+  in git.
+
+## Livestream thumbnails (1280x720)
+
+The November layout. It no longer applies to edited episodes.
 
 - **Layout** (the "Silicon Carne" reference):
   - Vincent left, Mitchell right, both very large at the far edges and cropped by
@@ -22,9 +44,6 @@ subject carries recognition and the hosts carry the podcast feel.
 - **Background:** dark and gritty, with a large vivid topic graphic behind the
   subject so the colour separates it from the dark.
 - **Livestream:** red rim light on the hosts and the red *, never a red flood.
-- **Edited video:** monochrome with the white *.
-- **One episode, two scenes:** the livestream and the video use different middle
-  scenes, never a recolour of the same one.
 - **No text.**
 
 ## Shorts covers (1080x1920)
@@ -50,19 +69,19 @@ subject carries recognition and the hosts carry the podcast feel.
   3x3 character sheets: `vincent-character-sheet-3x3.png` for Vincent and
   `mitchell-character-sheet-3x3.png` for Mitchell (owner, 1 December 2026).
   They are kept outside git, in the brand folder's `_assets/character-sheets/`
-  and on the shipshitshow brand's references shelf in Genfeed. Never use video
-  frames for Vincent.
+  and on the shipshitshow brand's references shelf in Genfeed. Video frames are
+  allowed only as expression references for the green set.
 - **Logos and people:** real logos and profile pictures only, from the app CDN
   (Library › Assets, `cdn.shipshit.dev/shipshitshow/resources/`). Never generate
   a logo.
-- **The *:** stamped once by script from the vault SVG master. Long-form is
-  96x96 at x1120/y64.
+- **The *:** stamped once by script from the vault SVG master. Livestream
+  thumbnails use 96x96 at x1120/y64; the green set places it beside the title.
 - **Export:** JPG at quality 95 or higher, under 2 MB.
 - **Script checks** (never load renders into context):
   - Likeness with YuNet+SFace against the sheet plus held-out frames: own 0.40
     or higher, other 0.25 or lower.
   - Face-size gap of 5% or less.
-  - OCR finds no text.
+  - OCR finds no text, or only the approved title on the green set.
   - The * zone stays readable.
 - **Review page:** native aspect ratio, verified headless at 1440 and 390 px. Show
   only what's live and the new options, never old rounds.
