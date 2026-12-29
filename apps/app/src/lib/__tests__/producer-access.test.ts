@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 import {
   classifyPath,
+  denialPath,
   evaluateProducerAccess,
+  evaluateVincentAccess,
   parseProducerUserIds,
   producerDenial,
 } from '../producer-access';
@@ -55,6 +57,35 @@ describe('evaluateProducerAccess', () => {
       ok: true,
       userId: 'user_b',
     });
+  });
+});
+
+describe('evaluateVincentAccess', () => {
+  const producers = 'user_vincent,user_host';
+  test('only a producer on the owner list gets in', () => {
+    expect(
+      evaluateVincentAccess('user_vincent', producers, 'user_vincent'),
+    ).toEqual({ ok: true, userId: 'user_vincent' });
+    expect(
+      evaluateVincentAccess('user_host', producers, 'user_vincent'),
+    ).toEqual({ ok: false, reason: 'not_account_owner' });
+    expect(evaluateVincentAccess('user_x', producers, 'user_x')).toEqual({
+      ok: false,
+      reason: 'not_producer',
+    });
+  });
+
+  test('an unset or empty owner list lets nobody in', () => {
+    for (const owners of [undefined, '', ' , '])
+      expect(evaluateVincentAccess('user_vincent', producers, owners).ok).toBe(
+        false,
+      );
+  });
+
+  test('a refused producer lands on the show, not on the producers-only page', () => {
+    expect(denialPath('not_account_owner')).toBe('/analytics');
+    expect(denialPath('not_producer')).toBe('/producers-only');
+    expect(denialPath('signed_out')).toBe('/sign-in');
   });
 });
 

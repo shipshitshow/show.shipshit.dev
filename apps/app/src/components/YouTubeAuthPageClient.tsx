@@ -11,6 +11,7 @@ import {
 import { useQuery } from '@tanstack/react-query';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
+import { accountForChannel, VINCENT_CHANNEL_LABEL } from '@/lib/accounts';
 import { parseJsonResponse } from '@/lib/parse-json-response';
 import type { YouTubeAuthStatus } from '@/lib/youtube/types';
 
@@ -18,8 +19,19 @@ interface YouTubeAuthConfigResponse {
   redirectUri: string;
 }
 
+/** Our own callback errors, in words. Google's are shown as they come. */
+const ERROR_TEXT: Record<string, string> = {
+  channel_check_failed:
+    'Google signed you in, but YouTube did not say which channel it was. Nothing was saved. Try again.',
+  wrong_channel:
+    'You picked a different YouTube channel, so nothing was saved. Try again and pick the channel named below.',
+};
+
 export function YouTubeAuthPageClient() {
   const searchParams = useSearchParams();
+  const personal =
+    accountForChannel(searchParams.get('channel') ?? '') === 'vincent';
+  const fallbackLabel = personal ? VINCENT_CHANNEL_LABEL : 'main';
   const router = useRouter();
   const next = searchParams.get('next') || '/';
   const error = searchParams.get('error');
@@ -29,10 +41,15 @@ export function YouTubeAuthPageClient() {
   const statusQuery = useQuery({
     queryFn: async ({ signal }): Promise<YouTubeAuthStatus> => {
       try {
-        const res = await fetch('/api/auth/youtube/status', {
-          cache: 'no-store',
-          signal,
-        });
+        const res = await fetch(
+          personal
+            ? `/api/auth/youtube/status?channel=${VINCENT_CHANNEL_LABEL}`
+            : '/api/auth/youtube/status',
+          {
+            cache: 'no-store',
+            signal,
+          },
+        );
         const data = await parseJsonResponse<YouTubeAuthStatus>(res);
         // Already connected: nothing to fix here, go where the user was headed.
         if (data.connected) router.replace(next);
@@ -40,17 +57,17 @@ export function YouTubeAuthPageClient() {
       } catch (failure) {
         if (signal.aborted) throw failure;
         return {
-          channelLabelsNeedingAuth: ['main'],
+          channelLabelsNeedingAuth: [fallbackLabel],
           connected: false,
           status: 'reauth_required',
         };
       }
     },
-    queryKey: ['youtube-auth', 'status', next],
+    queryKey: ['youtube-auth', 'status', fallbackLabel, next],
   });
   const status = statusQuery.data ?? null;
   const selectedChannel =
-    chosenChannel ?? status?.channelLabelsNeedingAuth[0] ?? 'main';
+    chosenChannel ?? status?.channelLabelsNeedingAuth[0] ?? fallbackLabel;
 
   const configQuery = useQuery({
     queryFn: async ({ signal }): Promise<string | null> => {
@@ -71,12 +88,14 @@ export function YouTubeAuthPageClient() {
   const redirectUri = configQuery.data ?? null;
 
   const channelOptions = useMemo(() => {
-    const options = new Set(['main', 'clips']);
+    const options = new Set(
+      personal ? [VINCENT_CHANNEL_LABEL] : ['main', 'clips'],
+    );
     for (const label of status?.channelLabelsNeedingAuth ?? []) {
       options.add(label);
     }
     return Array.from(options);
-  }, [status]);
+  }, [personal, status]);
 
   const channelToReconnect = selectedChannel;
 
@@ -87,16 +106,19 @@ export function YouTubeAuthPageClient() {
           YouTube OAuth
         </p>
         <h1 className="mt-3 text-2xl font-bold text-text-primary">
-          YouTube access needs to be reconnected
+          {personal
+            ? 'Connect @vincentshipsit'
+            : 'YouTube access needs to be reconnected'}
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-          The stored refresh token expired or was revoked. Until it is fixed,
-          the app blocks navigation and sends you back through Google OAuth.
+          {personal
+            ? 'Sign in with Google and pick the @vincentshipsit channel. Any other channel is refused. The show keeps its own connection.'
+            : 'The stored refresh token expired or was revoked. Until it is fixed, the app blocks navigation and sends you back through Google OAuth.'}
         </p>
 
         {error ? (
           <div className="mt-5 rounded-xl border border-accent-red/20 bg-accent-red/5 px-4 py-3 text-sm text-text-primary">
-            OAuth returned an error: {error}
+            {ERROR_TEXT[error] ?? `OAuth returned an error: ${error}`}
           </div>
         ) : null}
 
@@ -128,7 +150,9 @@ export function YouTubeAuthPageClient() {
             <SelectContent>
               {channelOptions.map((channel) => (
                 <SelectItem key={channel} value={channel}>
-                  {channel}
+                  {channel === VINCENT_CHANNEL_LABEL
+                    ? '@vincentshipsit'
+                    : channel}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -154,7 +178,11 @@ export function YouTubeAuthPageClient() {
             variant="accent"
             size="lg"
           >
-            {starting ? 'Opening Google OAuth…' : 'Reconnect YouTube'}
+            {starting
+              ? 'Opening Google OAuth…'
+              : personal
+                ? 'Connect YouTube'
+                : 'Reconnect YouTube'}
           </Button>
           <span className="text-xs text-text-muted">
             You&apos;ll come back here automatically after consent.

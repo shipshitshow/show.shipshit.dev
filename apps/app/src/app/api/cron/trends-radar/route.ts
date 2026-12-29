@@ -1,18 +1,10 @@
-import { timingSafeEqual } from 'node:crypto';
 import { NextResponse } from 'next/server';
+import { CRON_HEADERS as headers, refuseCron } from '@/lib/cron-auth';
 import { logError } from '@/lib/logger';
 import { refreshTrendRadar } from '@/lib/trend-radar';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
-
-const headers = { 'Cache-Control': 'no-store' };
-
-function authorized(request: Request, secret: string): boolean {
-  const given = Buffer.from(request.headers.get('authorization') ?? '');
-  const expected = Buffer.from(`Bearer ${secret}`);
-  return given.length === expected.length && timingSafeEqual(given, expected);
-}
 
 /**
  * Scheduled trend radar refresh (every 6 hours via Vercel Cron).
@@ -20,19 +12,8 @@ function authorized(request: Request, secret: string): boolean {
  * deltas accumulate and `/prep/sources` loads instantly without quota burn.
  */
 export async function GET(request: Request) {
-  const secret = process.env.CRON_SECRET;
-  if (!secret) {
-    return NextResponse.json(
-      { error: 'CRON_SECRET is not set.' },
-      { headers, status: 503 },
-    );
-  }
-  if (!authorized(request, secret)) {
-    return NextResponse.json(
-      { error: 'Unauthorized.' },
-      { headers, status: 401 },
-    );
-  }
+  const refused = refuseCron(request);
+  if (refused) return refused;
 
   try {
     const response = await refreshTrendRadar();

@@ -41,7 +41,7 @@ async function youtubeGet<T>(token: string, path: string): Promise<T> {
  * Costs about 1 quota unit per 50 videos (playlistItems + videos.list), and it
  * bypasses the 30 minute response cache the dashboard uses.
  */
-async function fetchChannelStats(
+export async function fetchUploadStats(
   channel: ChannelConfig,
 ): Promise<Record<string, VideoStat>> {
   const token = await getAccessToken(channel);
@@ -104,7 +104,7 @@ export async function syncVideoStats(
 
   for (const channel of await getChannelConfigs()) {
     try {
-      const stats = await fetchChannelStats(channel);
+      const stats = await fetchUploadStats(channel);
       Object.assign(fresh, stats);
       result.synced.push({
         channel: channel.label,

@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, statSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { accountForChannel } from '../lib/accounts';
 import { getAccessToken, getChannelConfigs } from '../lib/youtube/token';
 import type { ChannelConfig } from '../lib/youtube/types';
 
@@ -32,7 +33,9 @@ uploaded first.
 Auth reuses the app's refresh-token flow (lib/youtube/token): the channel
 label comes from the plan ("main" by default), so YOUTUBE_CHANNEL_ID_MAIN,
 YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET plus a stored refresh token
-(KV, token file or YOUTUBE_REFRESH_TOKEN_MAIN) must be in the environment.`;
+(KV, token file or YOUTUBE_REFRESH_TOKEN_MAIN) must be in the environment.
+"channelLabel": "vincent" uploads to @vincentshipsit; connect it in the app
+first.`;
 
 const API = 'https://www.googleapis.com/youtube/v3';
 const UPLOAD_API = 'https://www.googleapis.com/upload/youtube/v3';
@@ -337,10 +340,11 @@ async function expectJson<T>(res: Response, what: string): Promise<T> {
 
 async function channelFor(plan: Plan): Promise<ChannelConfig> {
   const label = plan.channelLabel ?? 'main';
-  const channel = (await getChannelConfigs()).find((c) => c.label === label);
+  const channels = await getChannelConfigs(accountForChannel(label));
+  const channel = channels.find((c) => c.label === label);
   if (!channel) {
     throw new Error(
-      `No "${label}" channel with a refresh token (check YOUTUBE_CHANNEL_ID_${label.toUpperCase()} and the stored token)`,
+      `No "${label}" channel with a refresh token (check ${label === 'vincent' ? 'that it is connected in the app' : `YOUTUBE_CHANNEL_ID_${label.toUpperCase()}`} and the stored token)`,
     );
   }
   return channel;

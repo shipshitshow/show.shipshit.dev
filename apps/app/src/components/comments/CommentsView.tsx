@@ -20,6 +20,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft } from 'lucide-react';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { CopyButton } from '@/components/CopyButton';
+import type { AccountId } from '@/lib/accounts';
 import { fetchJson } from '@/lib/fetch-json';
 import { filterComments, type ReplyFilter } from './comment-filters';
 
@@ -68,11 +69,16 @@ interface CommentsResponse {
   items: YouTubeCommentThread[];
 }
 
-const COMMENTS_KEY = ['comments'];
-const DRAFT_CAPABILITY_KEY = ['comments', 'draft-capability'];
+const SOURCES: Record<AccountId, { api: string; key: string[] }> = {
+  show: { api: '/api/comments', key: ['comments'] },
+  vincent: { api: '/api/vincent/comments', key: ['vincent', 'comments'] },
+};
 const NO_COMMENTS: YouTubeCommentThread[] = [];
 
-export function CommentsView() {
+export function CommentsView({ account = 'show' }: { account?: AccountId }) {
+  const { api, key: commentsKey } = SOURCES[account];
+  // The backlog, the leads and the channel choice are the show's.
+  const isShow = account === 'show';
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [channelFilter, setChannelFilter] = useState('all');
   const [videoFilter, setVideoFilter] = useState('all');
@@ -93,11 +99,11 @@ export function CommentsView() {
   const commentsQuery = useQuery({
     queryFn: ({ signal }) =>
       fetchJson<CommentsResponse>(
-        '/api/comments?maxResults=100',
+        `${api}?maxResults=100`,
         'Failed to fetch comments',
         signal,
       ),
-    queryKey: COMMENTS_KEY,
+    queryKey: commentsKey,
   });
   const comments = commentsQuery.data?.items ?? NO_COMMENTS;
   const fetchedAt = commentsQuery.data?.fetchedAt ?? null;
@@ -110,7 +116,7 @@ export function CommentsView() {
   const capabilityQuery = useQuery({
     queryFn: async ({ signal }) => {
       try {
-        const res = await fetch('/api/comments/draft', { signal });
+        const res = await fetch(`${api}/draft`, { signal });
         if (!res.ok) return null;
         return (await res.json()) as CommentReplyDraftCapability;
       } catch (failure) {
@@ -118,7 +124,7 @@ export function CommentsView() {
         return null;
       }
     },
-    queryKey: DRAFT_CAPABILITY_KEY,
+    queryKey: [...commentsKey, 'draft-capability'],
   });
   const draftCapability = capabilityQuery.data ?? null;
   const loadDraftCapability = () => capabilityQuery.refetch();
@@ -200,7 +206,7 @@ export function CommentsView() {
       setDraftLoadingId(comment.commentId);
       setActionError(null);
       try {
-        const res = await fetch('/api/comments/draft', {
+        const res = await fetch(`${api}/draft`, {
           body: JSON.stringify({
             authorDisplayName: comment.authorDisplayName,
             channelLabel: comment.channelLabel,
@@ -242,7 +248,7 @@ export function CommentsView() {
         setDraftLoadingId(null);
       }
     },
-    [loadDraftCapability],
+    [api, loadDraftCapability],
   );
 
   const handleSendReply = useCallback(
@@ -250,7 +256,7 @@ export function CommentsView() {
       setSendingByComment((prev) => ({ ...prev, [comment.commentId]: index }));
       setActionError(null);
       try {
-        const res = await fetch('/api/comments/reply', {
+        const res = await fetch(`${api}/reply`, {
           body: JSON.stringify({
             channelId: comment.channelId,
             parentCommentId: comment.commentId,
@@ -268,7 +274,7 @@ export function CommentsView() {
           return;
         }
         const reply: YouTubeCommentReply = await res.json();
-        queryClient.setQueryData<CommentsResponse>(COMMENTS_KEY, (data) =>
+        queryClient.setQueryData<CommentsResponse>(commentsKey, (data) =>
           data
             ? {
                 ...data,
@@ -300,7 +306,7 @@ export function CommentsView() {
         }));
       }
     },
-    [],
+    [api, commentsKey, queryClient],
   );
 
   const handlePromoteToBacklog = useCallback(
@@ -439,31 +445,33 @@ export function CommentsView() {
                 <SelectItem value="all">All comments</SelectItem>
               </SelectContent>
             </Select>
-            <Select
-              value={channelFilter}
-              onValueChange={(value) => {
-                setChannelFilter(value);
-                setPage(0);
-              }}
-            >
-              <SelectTrigger
-                aria-label="Channel"
-                className={cn(
-                  FILTER_TRIGGER_CLASS,
-                  'grow basis-[calc(50%-0.25rem)] sm:w-36 sm:grow-0 sm:basis-auto',
-                )}
+            {isShow ? (
+              <Select
+                value={channelFilter}
+                onValueChange={(value) => {
+                  setChannelFilter(value);
+                  setPage(0);
+                }}
               >
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className={FILTER_CONTENT_CLASS}>
-                <SelectItem value="all">All channels</SelectItem>
-                {channelOptions.map((ch) => (
-                  <SelectItem key={ch} value={ch}>
-                    {ch}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+                <SelectTrigger
+                  aria-label="Channel"
+                  className={cn(
+                    FILTER_TRIGGER_CLASS,
+                    'grow basis-[calc(50%-0.25rem)] sm:w-36 sm:grow-0 sm:basis-auto',
+                  )}
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className={FILTER_CONTENT_CLASS}>
+                  <SelectItem value="all">All channels</SelectItem>
+                  {channelOptions.map((ch) => (
+                    <SelectItem key={ch} value={ch}>
+                      {ch}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            ) : null}
             <Select
               value={effectiveVideoFilter}
               onValueChange={(value) => {
@@ -644,7 +652,8 @@ export function CommentsView() {
               </div>
               {selectedComment.isOwnedComment && (
                 <p className="text-[10px] text-text-muted">
-                  Posted by the show, so it is excluded from Needs reply.
+                  Posted by {isShow ? 'the show' : 'this channel'}, so it is
+                  excluded from Needs reply.
                 </p>
               )}
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -653,24 +662,28 @@ export function CommentsView() {
                   {formatPublishedAt(selectedComment.publishedAt)}
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="default"
-                    onClick={() => handlePromoteToBacklog(selectedComment)}
-                    className="text-xs"
-                  >
-                    + Backlog
-                  </Button>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="default"
-                    onClick={() => handleLogAsLead(selectedComment)}
-                    className="text-xs"
-                  >
-                    + Lead
-                  </Button>
+                  {isShow ? (
+                    <>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="default"
+                        onClick={() => handlePromoteToBacklog(selectedComment)}
+                        className="text-xs"
+                      >
+                        + Backlog
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="default"
+                        onClick={() => handleLogAsLead(selectedComment)}
+                        className="text-xs"
+                      >
+                        + Lead
+                      </Button>
+                    </>
+                  ) : null}
                   <Button
                     onClick={() => handleGenerateDrafts(selectedComment)}
                     disabled={

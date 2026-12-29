@@ -3,6 +3,8 @@ import { cn } from '@shipshitshow/ui';
 import { ArrowUpRight, BookOpen, Presentation } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { AccountSwitcher } from '@/components/AccountSwitcher';
+import { accountForPath } from '@/lib/accounts';
 import {
   EPISODE_PAGES,
   episodeSlugFromPath,
@@ -74,10 +76,17 @@ function EpisodePages({
 
 export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const account = accountForPath(pathname);
+  const { canSwitchAccount } = useSidebarState();
   const app = getProductionApp(pathname);
   const activeHref = getActiveNavigationHref(pathname, app?.links ?? []);
   return (
     <aside className="flex w-[232px] min-w-0 shrink flex-col border-r border-surface-border bg-surface-elevated/30">
+      {canSwitchAccount ? (
+        <div className="px-2 pt-3">
+          <AccountSwitcher />
+        </div>
+      ) : null}
       <nav
         aria-label={`${app?.label ?? 'Production'} navigation`}
         className="min-h-0 flex-1 overflow-y-auto px-2 pt-4"
@@ -102,25 +111,27 @@ export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
           <EpisodePages onNavigate={onNavigate} pathname={pathname} />
         ) : null}
       </nav>
-      <div className="space-y-1 p-2 text-xs text-text-secondary">
-        <a
-          href="https://github.com/shipshitshow/skills"
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-2 rounded-md px-3 py-2 hover:bg-surface-elevated"
-        >
-          <BookOpen size={14} aria-hidden="true" />
-          Production skills
-          <ArrowUpRight className="ml-auto" size={12} aria-hidden="true" />
-        </a>
-        <Link
-          href="/"
-          className="flex items-center justify-between rounded-md px-3 py-2 hover:bg-surface-elevated"
-        >
-          Public library
-          <ArrowUpRight size={12} aria-hidden="true" />
-        </Link>
-      </div>
+      {account === 'show' ? (
+        <div className="space-y-1 p-2 text-xs text-text-secondary">
+          <a
+            href="https://github.com/shipshitshow/skills"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 rounded-md px-3 py-2 hover:bg-surface-elevated"
+          >
+            <BookOpen size={14} aria-hidden="true" />
+            Production skills
+            <ArrowUpRight className="ml-auto" size={12} aria-hidden="true" />
+          </a>
+          <Link
+            href="/"
+            className="flex items-center justify-between rounded-md px-3 py-2 hover:bg-surface-elevated"
+          >
+            Public library
+            <ArrowUpRight size={12} aria-hidden="true" />
+          </Link>
+        </div>
+      ) : null}
     </aside>
   );
 }

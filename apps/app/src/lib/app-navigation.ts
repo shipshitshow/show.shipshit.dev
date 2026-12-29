@@ -1,4 +1,13 @@
-import { BarChart3, Library, Radio, Telescope, Users } from 'lucide-react';
+import {
+  BarChart3,
+  Library,
+  MessageSquare,
+  Radio,
+  Telescope,
+  Upload,
+  Users,
+} from 'lucide-react';
+import { accountForPath } from './accounts';
 
 /** The five rail apps. Each app's links are its sidebar. */
 export const PRODUCTION_APPS = [
@@ -64,6 +73,45 @@ export const PRODUCTION_APPS = [
   },
 ] as const;
 
+/** The rail of Vincent's personal account: only what it has. */
+export const VINCENT_APPS = [
+  {
+    href: '/vincent/analytics',
+    icon: BarChart3,
+    id: 'vincent-analytics',
+    label: 'Analytics',
+    links: [{ href: '/vincent/analytics', label: 'Channel' }],
+    roots: ['/vincent/analytics'],
+  },
+  {
+    href: '/vincent/uploads',
+    icon: Upload,
+    id: 'vincent-uploads',
+    label: 'Uploads',
+    links: [{ href: '/vincent/uploads', label: 'All uploads' }],
+    roots: ['/vincent/uploads'],
+  },
+  {
+    href: '/vincent/comments',
+    icon: MessageSquare,
+    id: 'vincent-comments',
+    label: 'Comments',
+    links: [{ href: '/vincent/comments', label: 'Inbox' }],
+    roots: ['/vincent/comments'],
+  },
+] as const;
+
+type NavigationApp =
+  | (typeof PRODUCTION_APPS)[number]
+  | (typeof VINCENT_APPS)[number];
+
+/** The rail apps of the account a page belongs to. */
+export function appsForPath(pathname: string): readonly NavigationApp[] {
+  return accountForPath(pathname) === 'vincent'
+    ? VINCENT_APPS
+    : PRODUCTION_APPS;
+}
+
 /** The pages of one livestream, nested under it in the Content sidebar. */
 export const EPISODE_PAGES = [
   { label: 'Talking points', tab: 'talking-points' },
@@ -96,7 +144,7 @@ export function getActiveNavigationHref(
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 }
 export function getProductionApp(pathname: string) {
-  return PRODUCTION_APPS.find((app) =>
+  return appsForPath(pathname).find((app) =>
     app.roots.some((root) => isNavigationActive(pathname, root)),
   );
 }

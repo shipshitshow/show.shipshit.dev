@@ -1,3 +1,4 @@
+import type { AccountId } from './accounts';
 import { readRedisJson, redisKey, writeRedisJson } from './redis-storage';
 import {
   aggregateReach,
@@ -8,25 +9,32 @@ import {
   type VideoReachSnapshot,
 } from './video-reach';
 
-const videoReachKey = () => redisKey(VIDEO_REACH_KEY);
+/** The personal account keeps its own snapshot; the show's key is unchanged. */
+const videoReachKey = (account: AccountId) =>
+  account === 'show'
+    ? redisKey(VIDEO_REACH_KEY)
+    : redisKey(account, VIDEO_REACH_KEY);
 
 /**
  * Empty snapshot when nothing is stored yet. A Redis outage throws when
  * `strict`, so the sync never overwrites stored history with an empty value.
  */
 export async function readVideoReach({
+  account = 'show',
   strict = false,
 }: {
+  account?: AccountId;
   strict?: boolean;
 } = {}): Promise<VideoReachSnapshot> {
-  const data = await readRedisJson<unknown>(videoReachKey(), { strict });
+  const data = await readRedisJson<unknown>(videoReachKey(account), { strict });
   return isVideoReachSnapshot(data) ? data : emptyReachSnapshot();
 }
 
 export async function writeVideoReach(
   snapshot: VideoReachSnapshot,
+  account: AccountId = 'show',
 ): Promise<void> {
-  await writeRedisJson(videoReachKey(), snapshot);
+  await writeRedisJson(videoReachKey(account), snapshot);
 }
 
 /**

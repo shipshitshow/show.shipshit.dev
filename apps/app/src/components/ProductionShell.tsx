@@ -7,6 +7,7 @@ import { AppSidebar } from '@/components/AppSidebar';
 import { AppTitlebar } from '@/components/AppTitlebar';
 import { ContentAgent } from '@/components/agent/ContentAgent';
 import { useSidebarState } from '@/components/livestreams/SidebarStateContext';
+import { accountForPath } from '@/lib/accounts';
 
 export function ProductionShell({ children }: { children: React.ReactNode }) {
   const { agentOpen, collapsed } = useSidebarState();
@@ -75,7 +76,10 @@ export function ProductionShell({ children }: { children: React.ReactNode }) {
           >
             {children}
           </main>
-          {agentOpen ? <ContentAgent /> : null}
+          {/* The agent only knows the show. */}
+          {agentOpen && accountForPath(pathname) === 'show' ? (
+            <ContentAgent />
+          ) : null}
         </div>
       </div>
       {mobileOpen && (

@@ -7,7 +7,7 @@
  *   bun scripts/youtube-upload.ts --file <video.mp4> --meta <meta.json> [options]
  *
  * Options:
- *   --channel main|clips   Channel to upload to (default: main)
+ *   --channel main|clips|vincent   Channel to upload to (default: main)
  *   --privacy private|unlisted|public   Default: private
  *   --confirm-public       Required together with --privacy public, or publishAt
  *   --thumbnail <png|jpg>  Custom thumbnail (overrides meta.thumbnail)
@@ -37,6 +37,8 @@
  * token is the one the app refreshes on every reconnect, so a stale copy in an
  * env file must never shadow it; the env token is only a fallback, tried when
  * KV has none or Google rejects it (invalid_grant).
+ * The personal channel (vincent, @vincentshipsit) has no env copy: connect it in
+ * the app once and the KV token is used.
  * The channel check (YOUTUBE_CHANNEL_ID_MAIN / _CLIPS) is always on.
  * The app's existing youtube.force-ssl scope covers videos.insert and
  * thumbnails.set.
@@ -48,9 +50,12 @@
 
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, extname, resolve } from 'node:path';
-import { MAIN_CHANNEL_ID } from '../apps/app/src/lib/youtube/channels.ts';
+import {
+  MAIN_CHANNEL_ID,
+  VINCENT_CHANNEL_ID,
+} from '../apps/app/src/lib/youtube/channels.ts';
 
-export type Channel = 'main' | 'clips';
+export type Channel = 'main' | 'clips' | 'vincent';
 export type Privacy = 'private' | 'unlisted' | 'public';
 
 interface Chapter {
@@ -139,8 +144,8 @@ function parseArgs(argv: string[]): CliArgs {
         break;
       case '--channel': {
         const value = next();
-        if (value !== 'main' && value !== 'clips') {
-          fail('--channel must be main or clips');
+        if (value !== 'main' && value !== 'clips' && value !== 'vincent') {
+          fail('--channel must be main, clips or vincent');
         }
         args.channel = value;
         break;
@@ -284,17 +289,20 @@ export async function getAccessToken(channel: Channel): Promise<string> {
     fail('Set YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET in the environment');
   }
 
-  const envToken =
-    channel === 'main'
-      ? process.env.YOUTUBE_REFRESH_TOKEN_MAIN
-      : process.env.YOUTUBE_REFRESH_TOKEN_CLIPS;
+  const envToken = {
+    clips: process.env.YOUTUBE_REFRESH_TOKEN_CLIPS,
+    main: process.env.YOUTUBE_REFRESH_TOKEN_MAIN,
+    vincent: undefined,
+  }[channel];
   const candidates = refreshTokenCandidates(
     await readKvRefreshToken(channel),
     envToken,
   );
   if (candidates.length === 0) {
     fail(
-      `No refresh token for "${channel}" in KV or YOUTUBE_REFRESH_TOKEN_${channel.toUpperCase()}`,
+      channel === 'vincent'
+        ? 'No refresh token for "vincent" in KV; connect the channel in the app first'
+        : `No refresh token for "${channel}" in KV or YOUTUBE_REFRESH_TOKEN_${channel.toUpperCase()}`,
     );
   }
 
@@ -318,6 +326,7 @@ export async function getAccessToken(channel: Channel): Promise<string> {
 
 /** The channel id a token must belong to; unset is an error, never a skipped check. */
 export function expectedChannelId(channel: Channel): string {
+  if (channel === 'vincent') return VINCENT_CHANNEL_ID;
   // Main falls back to the id the public site already uses.
   const configured =
     channel === 'main'
