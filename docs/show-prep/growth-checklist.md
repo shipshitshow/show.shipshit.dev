@@ -18,8 +18,9 @@ head-to-head model comparisons. Standalone model-news videos lagged.
    useful visual on screen, payoff stated, first useful point by about 45 seconds.
 3. Prepare 3–5 narrow Shorts angles with one debatable question. Do not script
    disagreement or invent results.
-4. Thumbnails and Shorts covers follow [the host template](thumbnails.md):
-   both hosts big and level at the edges, the subject in greyscale between them,
+4. Edited episodes use [the green set](thumbnails.md) with a short title.
+   Livestream thumbnails follow the host template there: both hosts big and
+   level at the edges, the subject in greyscale between them,
    a vivid topic graphic behind, and no text. The asterisk follows the vault
    placement table; see [the weekly pipeline](weekly-pipeline.md).
 5. After recording, mark the actual clip boundaries against the video and VTT.

@@ -94,6 +94,13 @@ A demo like the install walkthrough can still go to LinkedIn as is.
 - Send a plan with candidate takes and source ranges, plus one layout example,
   before recutting a batch.
 
+### One edited video, green set thumbnails — 2026-12-29
+
+Vincent, 2026-12-29: no more recaps. Each episode gets one edited long-form video
+about one topic; existing recap rules apply to it. Its thumbnail shows both hosts
+in one deep-green podcast room with a short white title on the wall between them
+([thumbnails](../../docs/show-prep/thumbnails.md)).
+
 ## CTA Style
 - Never begging: "like and subscribe if you're not braindead"
 - Brief, end of stream only

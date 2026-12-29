@@ -134,7 +134,7 @@ announce as results:
   title, proof shot, essential caveat and status: captured, needs context, or drop.
   Use [`clips`](../../skills/clips/SKILL.md) to verify and package the actual material.
 
-For the recap, trim the countdown, setup, after-show block and any opening dead air; retain failures
+For the edited episode, trim the countdown, setup, after-show block and any opening dead air; retain failures
 and disagreement that explain the decision. Each standalone cut needs its own
 context and payoff. Do not stitch separate answers into a stronger claim or
 remove the qualification that makes the take accurate.

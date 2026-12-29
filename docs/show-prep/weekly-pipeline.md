@@ -21,7 +21,7 @@ When a rule changes, change it at its source, not here.
 | Colour correction | `editing/scripts/grade/` (automatic, measured per recording; own README) |
 | Upload safety | `scripts/youtube-upload.ts` (private by default) |
 
-**Vincent signs off at five points:** the topic board, the recap transcript and
+**Vincent signs off at five points:** the topic board, the edited episode's transcript and
 plan, one sample Short, the thumbnails, and the private uploads before they go
 public. Nothing else waits on him.
 
@@ -68,11 +68,14 @@ public. Nothing else waits on him.
    `/usr/local/bin/python3 editing/scripts/grade/grade.py run <YYMMDD>`.
    It measures the recording's own footage (no fixed look), writes a
    corrected copy beside the recording in `raw/` and prints each host's skin
-   reading before and after. The recap and Shorts builders use that copy
+   reading before and after. The edited-episode and Shorts builders use that copy
    automatically. Look at one two-shot and one screen-share frame before
    cutting.
 
-## 3. Recap (16:9, about 10 min)
+## 3. Edited episode (16:9)
+
+One edited long-form video per episode, about one topic. There is no separate
+recap (Vincent, 29 Dec 2026). The `$recap` skill keeps its name and makes this video.
 
 1. Write the edit plan with `$recap`: chapters, source ranges, the opening line,
    what gets cut, and the claims to protect.
@@ -105,12 +108,14 @@ public. Nothing else waits on him.
 
 ## 5. Thumbnails and covers
 
-1. Generate the art with `$thumbnails`: no text, with the top-right corner
-   left empty. Don't draw the asterisk in the art.
-2. Stamp the asterisk from the real SVG master at the placement-table spot:
+1. Generate the art with `$thumbnails`. An edited episode uses the
+   [green set](thumbnails.md): leave the wall between the hosts empty, then add the
+   title and the white asterisk by script. Livestreams and Shorts covers carry no
+   text and keep the asterisk's corner empty. Don't draw the asterisk in the art.
+2. For livestreams and Shorts covers, stamp the asterisk from the real SVG master at the placement-table spot:
    `bun run thumbnail:stamp --in <art.png> --out <thumb.png> --kind live|video [--format landscape|shorts]`.
-   Use `live` (red) for an actual livestream and `video` (white) for the
-   recap. Shorts covers (`--format shorts`) always get the red mark at
+   Use `live` (red) for an actual livestream. The stamp script only knows the
+   top-right spot, so don't use it on a green set thumbnail. Shorts covers (`--format shorts`) always get the red mark at
    x880/y345 (the Short video mark is centred at x820/y460).
 3. Review them in Library > Thumbnails (`/library/thumbnails`), checking them at
    real size.
