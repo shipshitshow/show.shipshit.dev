@@ -26,6 +26,8 @@ interface CachedReportOptions {
   cacheKey: string;
   /** Message when the request itself throws something that is not an Error. */
   failure: string;
+  /** Channel to preselect on the OAuth screen; the show's when unset. */
+  reauthChannel?: string;
   /** Where Google OAuth sends the producer back to after reconnecting. */
   reauthNext: () => string;
   url: string;
@@ -37,7 +39,7 @@ interface CachedReportOptions {
  * YouTube reauthorization sends the browser to the OAuth screen.
  */
 export function useCachedReport<T>(options: CachedReportOptions) {
-  const { cacheKey, failure, reauthNext, url } = options;
+  const { cacheKey, failure, reauthChannel, reauthNext, url } = options;
   const forceNext = useRef(false);
   const query = useQuery<CachedSnapshot<T>>({
     queryFn: async ({ signal }) => {
@@ -52,7 +54,9 @@ export function useCachedReport<T>(options: CachedReportOptions) {
         const data = await parseJsonResponse<T | ErrorResponse>(res);
         if (!res.ok) {
           if (isReauthRequiredResponse(data)) {
-            window.location.href = `/auth/youtube?next=${encodeURIComponent(reauthNext())}`;
+            const params = new URLSearchParams({ next: reauthNext() });
+            if (reauthChannel) params.set('channel', reauthChannel);
+            window.location.href = `/auth/youtube?${params}`;
             // The page is leaving; stay in the loading state until it does.
             return await new Promise<never>(() => {});
           }

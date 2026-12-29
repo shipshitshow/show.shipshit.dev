@@ -19,6 +19,7 @@ import { StatCard } from '@/components/StatCard';
 import { type ChartLine, TimeSeriesChart } from '@/components/TimeSeriesChart';
 import { TopVideos } from '@/components/TopVideos';
 import { VideoTable } from '@/components/VideoTable';
+import { type AccountId, VINCENT_CHANNEL_LABEL } from '@/lib/accounts';
 import { formatNumber, formatWatchTime } from '@/lib/format';
 import { useCachedReport } from '@/lib/use-cached-report';
 
@@ -35,18 +36,27 @@ interface MultiChannelMetricPoint {
 }
 
 export function DashboardClient({
+  account = 'show',
   view = 'channels',
 }: {
+  account?: AccountId;
   view?: 'channels' | 'overview' | 'socials';
 }) {
   const [days, setDays] = useState<DateRange>(30);
   const [channelFilter, setChannelFilter] = useState<ChannelFilter>('all');
   const { cachedAt, error, loading, refresh, report } =
     useCachedReport<MultiChannelReport>({
-      cacheKey: `analytics-report:${days}`,
+      cacheKey:
+        account === 'show'
+          ? `analytics-report:${days}`
+          : `${account}-analytics-report:${days}`,
       failure: 'Failed to load analytics',
+      reauthChannel: account === 'show' ? undefined : VINCENT_CHANNEL_LABEL,
       reauthNext: () => window.location.pathname + window.location.search,
-      url: `/api/report?days=${days}`,
+      url:
+        account === 'show'
+          ? `/api/report?days=${days}`
+          : `/api/${account}/report?days=${days}`,
     });
 
   const CHANNEL_COLORS: Record<string, string> = {
@@ -113,7 +123,10 @@ export function DashboardClient({
         channels: report.channels,
         daily: report.daily_metrics,
         headerSub: `${formatNumber(totalVids)} videos · ${formatNumber(totalSubs)} subscribers`,
-        headerTitle: 'All',
+        headerTitle:
+          account === 'show'
+            ? 'All'
+            : (report.channels[0]?.channel_title ?? 'Channel'),
         isMulti: perChannelEntries.length > 1,
         multiChartData: merged,
         previousPeriod: report.previous_period,
@@ -148,7 +161,7 @@ export function DashboardClient({
       trafficSources: chData.traffic_sources ?? [],
       videos: chData.videos,
     };
-  }, [report, channelFilter]);
+  }, [account, report, channelFilter]);
 
   function makeLines(metric: string): ChartLine[] {
     return [

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { accountForChannel } from '@/lib/accounts';
 import { isYouTubeAuthEnabled } from '@/lib/dev-tools';
-import { requireProducer } from '@/lib/producer-auth';
+import { requireProducer, requireVincent } from '@/lib/producer-auth';
 import {
   createOAuthState,
   OAUTH_STATE_COOKIE,
@@ -8,7 +9,7 @@ import {
   sanitizeNextPath,
 } from '@/lib/youtube/oauth-state';
 import {
-  getConfiguredChannelMeta,
+  findChannelMeta,
   getYouTubeOAuthConfig,
   getYouTubeOAuthRedirectUri,
 } from '@/lib/youtube/token';
@@ -21,14 +22,16 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Not found' }, { status: 404 });
   }
 
-  const { clientId, scopes } = getYouTubeOAuthConfig();
   const channel = request.nextUrl.searchParams.get('channel') || 'main';
-  const next = sanitizeNextPath(request.nextUrl.searchParams.get('next'), '/');
-  const allowedChannels = new Set(
-    getConfiguredChannelMeta().map((item) => item.label),
-  );
+  if (accountForChannel(channel) === 'vincent') {
+    const owner = await requireVincent();
+    if (!owner.ok) return owner.response;
+  }
 
-  if (!allowedChannels.has(channel)) {
+  const { clientId, scopes } = getYouTubeOAuthConfig();
+  const next = sanitizeNextPath(request.nextUrl.searchParams.get('next'), '/');
+
+  if (!findChannelMeta(channel)) {
     return NextResponse.json(
       { error: 'Unknown YouTube channel' },
       { status: 400 },

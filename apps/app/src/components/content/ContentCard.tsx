@@ -44,7 +44,14 @@ function ScoreChip({ score }: { score: number }) {
  * One livestream, video or Short: the livestream card the app already had,
  * with the length on the thumbnail and views and likes under the title.
  */
-export function ContentCard({ item }: { item: ContentItem }) {
+export function ContentCard({
+  item,
+  transcripts = true,
+}: {
+  item: ContentItem;
+  /** Whether to show the transcript line; only the show keeps transcripts. */
+  transcripts?: boolean;
+}) {
   const { stat } = item;
   const short = item.type === 'short';
   const duration = stat ? formatDuration(stat.durationSeconds) : '';
@@ -141,7 +148,8 @@ export function ContentCard({ item }: { item: ContentItem }) {
             ) : null}
           </div>
         ) : null}
-        {item.upcoming ? null : item.transcriptWords !== undefined ? (
+        {item.upcoming || !transcripts ? null : item.transcriptWords !==
+          undefined ? (
           <p className="text-[10px] text-text-muted">
             {formatNumber(item.transcriptWords)} words
           </p>

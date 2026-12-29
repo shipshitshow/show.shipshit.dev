@@ -2,6 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { kv } from '@vercel/kv';
 
+import {
+  type AccountId,
+  accountForChannel,
+  VINCENT_CHANNEL_LABEL,
+} from '@/lib/accounts';
+import { VINCENT_CHANNEL_ID } from '@/lib/youtube/channels';
 import type { ChannelConfig, YouTubeAuthStatus } from '@/lib/youtube/types';
 
 // Google access tokens last ~3600s; refresh a little early to avoid serving a
@@ -101,12 +107,19 @@ async function clearCachedAccessToken(channelId: string) {
   }
 }
 
-/** Get configured channels with their refresh tokens */
-export function getConfiguredChannelMeta(): Array<{
+/**
+ * Configured channels of one account. The show is the default; the personal
+ * channel is only ever returned to a caller that names its account.
+ */
+export function getConfiguredChannelMeta(account: AccountId = 'show'): Array<{
   id: string;
   label: string;
   envRefreshToken?: string;
 }> {
+  if (account === 'vincent') {
+    return [{ id: VINCENT_CHANNEL_ID, label: VINCENT_CHANNEL_LABEL }];
+  }
+
   const channels: Array<{
     id: string;
     label: string;
@@ -132,10 +145,13 @@ export function getConfiguredChannelMeta(): Array<{
   return channels;
 }
 
-export async function getChannelConfigs(): Promise<ChannelConfig[]> {
+/** The account's channels that have a refresh token. */
+export async function getChannelConfigs(
+  account: AccountId = 'show',
+): Promise<ChannelConfig[]> {
   const channels: ChannelConfig[] = [];
 
-  for (const meta of getConfiguredChannelMeta()) {
+  for (const meta of getConfiguredChannelMeta(account)) {
     const storedRefreshToken = await getStoredRefreshToken(meta.label);
     const refreshToken = storedRefreshToken || meta.envRefreshToken;
     if (!refreshToken) continue;
@@ -249,8 +265,10 @@ export function isYouTubeReauthError(error: unknown): error is Error & {
   return error instanceof YouTubeAuthError && error.code === 'reauth_required';
 }
 
-export async function getYouTubeAuthStatus(): Promise<YouTubeAuthStatus> {
-  const configuredChannels = getConfiguredChannelMeta();
+export async function getYouTubeAuthStatus(
+  account: AccountId = 'show',
+): Promise<YouTubeAuthStatus> {
+  const configuredChannels = getConfiguredChannelMeta(account);
   if (configuredChannels.length === 0) {
     return {
       channelLabelsNeedingAuth: [],
@@ -259,7 +277,7 @@ export async function getYouTubeAuthStatus(): Promise<YouTubeAuthStatus> {
     };
   }
 
-  const channels = await getChannelConfigs();
+  const channels = await getChannelConfigs(account);
   const labelsWithTokens = new Set(channels.map((channel) => channel.label));
   const missingTokenLabels: string[] = [];
   for (const channel of configuredChannels) {
@@ -304,11 +322,32 @@ export async function getYouTubeAuthStatus(): Promise<YouTubeAuthStatus> {
   };
 }
 
-export async function saveRefreshToken(label: string, refreshToken: string) {
-  await persistRefreshToken(label, refreshToken);
-  const meta = getConfiguredChannelMeta().find(
+/** A configured channel of any account, by label. */
+export function findChannelMeta(label: string) {
+  return getConfiguredChannelMeta(accountForChannel(label)).find(
     (channel) => channel.label === label,
   );
+}
+
+/** IDs of the channels a token can act as: one, or none without a channel. */
+export async function fetchOwnChannelIds(
+  accessToken: string,
+): Promise<string[]> {
+  const res = await fetch(
+    'https://www.googleapis.com/youtube/v3/channels?part=id&mine=true',
+    {
+      cache: 'no-store',
+      headers: { Authorization: `Bearer ${accessToken}` },
+    },
+  );
+  if (!res.ok) throw new Error(`channels.list failed: ${res.status}`);
+  const data = (await res.json()) as { items?: Array<{ id: string }> };
+  return (data.items ?? []).map((item) => item.id);
+}
+
+export async function saveRefreshToken(label: string, refreshToken: string) {
+  await persistRefreshToken(label, refreshToken);
+  const meta = findChannelMeta(label);
   if (meta) {
     await clearCachedAccessToken(meta.id);
   }

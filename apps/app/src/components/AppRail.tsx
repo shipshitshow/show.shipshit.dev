@@ -5,10 +5,11 @@ import { usePathname } from 'next/navigation';
 import { AppAccountButton } from '@/components/AppAccountButton';
 import { useSidebarState } from '@/components/livestreams/SidebarStateContext';
 import { RailLogo } from '@/components/RailLogo';
-import { getProductionApp, PRODUCTION_APPS } from '@/lib/app-navigation';
+import { appsForPath, getProductionApp } from '@/lib/app-navigation';
 
 export function AppRail({ onNavigate }: { onNavigate?: () => void }) {
-  const active = getProductionApp(usePathname());
+  const pathname = usePathname();
+  const active = getProductionApp(pathname);
   const { collapsed, toggle } = useSidebarState();
   return (
     <nav
@@ -19,7 +20,7 @@ export function AppRail({ onNavigate }: { onNavigate?: () => void }) {
         collapsed={collapsed}
         onToggle={onNavigate ? undefined : toggle}
       />
-      {PRODUCTION_APPS.map((app) => (
+      {appsForPath(pathname).map((app) => (
         <Link
           key={app.id}
           href={app.href}

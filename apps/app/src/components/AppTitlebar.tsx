@@ -3,6 +3,7 @@ import { cn } from '@shipshitshow/ui';
 import { Menu, Sparkles } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useSidebarState } from '@/components/livestreams/SidebarStateContext';
+import { accountForPath } from '@/lib/accounts';
 import { getProductionApp, getProductionPageLabel } from '@/lib/app-navigation';
 
 export function AppTitlebar({
@@ -42,21 +43,23 @@ export function AppTitlebar({
           <span className="truncate text-text-primary">{label}</span>
         </>
       )}
-      <button
-        type="button"
-        onClick={toggleAgent}
-        aria-expanded={agentOpen}
-        aria-label={agentOpen ? 'Close the agent' : 'Open the agent'}
-        title="Content agent"
-        className={cn(
-          'ml-auto flex size-8 shrink-0 items-center justify-center rounded-md transition-colors',
-          agentOpen
-            ? 'bg-surface-border text-text-primary'
-            : 'text-text-secondary hover:bg-surface-elevated hover:text-text-primary',
-        )}
-      >
-        <Sparkles size={16} aria-hidden="true" />
-      </button>
+      {accountForPath(pathname) === 'show' ? (
+        <button
+          type="button"
+          onClick={toggleAgent}
+          aria-expanded={agentOpen}
+          aria-label={agentOpen ? 'Close the agent' : 'Open the agent'}
+          title="Content agent"
+          className={cn(
+            'ml-auto flex size-8 shrink-0 items-center justify-center rounded-md transition-colors',
+            agentOpen
+              ? 'bg-surface-border text-text-primary'
+              : 'text-text-secondary hover:bg-surface-elevated hover:text-text-primary',
+          )}
+        >
+          <Sparkles size={16} aria-hidden="true" />
+        </button>
+      ) : null}
     </header>
   );
 }

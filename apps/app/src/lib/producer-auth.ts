@@ -2,27 +2,29 @@ import type { ErrorResponse } from '@shipshitshow/types';
 import { redirect } from 'next/navigation';
 import { NextResponse } from 'next/server';
 import {
+  denialPath,
   evaluateProducerAccess,
-  PRODUCERS_ONLY_PATH,
+  evaluateVincentAccess,
   type ProducerAccess,
   producerDenial,
-  SIGN_IN_PATH,
 } from './producer-access';
 import { producerSession } from './producer-session';
 
-export async function getProducerAccess(): Promise<ProducerAccess> {
+type Evaluate = (userId: string | null) => ProducerAccess;
+type Guard =
+  | { ok: true; userId: string }
+  | { ok: false; response: NextResponse<ErrorResponse> };
+
+async function getAccess(evaluate: Evaluate): Promise<ProducerAccess> {
   try {
-    return evaluateProducerAccess(await producerSession.getUserId());
+    return evaluate(await producerSession.getUserId());
   } catch {
     return { ok: false, reason: 'signed_out' };
   }
 }
 
-export async function requireProducer(): Promise<
-  | { ok: true; userId: string }
-  | { ok: false; response: NextResponse<ErrorResponse> }
-> {
-  const access = await getProducerAccess();
+async function guardRoute(evaluate: Evaluate): Promise<Guard> {
+  const access = await getAccess(evaluate);
   if (access.ok) return access;
   const { status, code, error } = producerDenial(access.reason);
   return {
@@ -34,10 +36,18 @@ export async function requireProducer(): Promise<
   };
 }
 
-export async function requireProducerPage(): Promise<string> {
-  const access = await getProducerAccess();
-  if (access.ok) return access.userId;
-  return redirect(
-    access.reason === 'signed_out' ? SIGN_IN_PATH : PRODUCERS_ONLY_PATH,
-  );
+async function guardPage(evaluate: Evaluate): Promise<string> {
+  const access = await getAccess(evaluate);
+  return access.ok ? access.userId : redirect(denialPath(access.reason));
 }
+
+const producer: Evaluate = (userId) => evaluateProducerAccess(userId);
+const vincent: Evaluate = (userId) => evaluateVincentAccess(userId);
+
+export const getProducerAccess = () => getAccess(producer);
+export const requireProducer = () => guardRoute(producer);
+export const requireProducerPage = () => guardPage(producer);
+
+/** Every route and page of the personal account goes through one of these. */
+export const requireVincent = () => guardRoute(vincent);
+export const requireVincentPage = () => guardPage(vincent);

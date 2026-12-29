@@ -30,6 +30,11 @@ Turborepo monorepo with Bun workspaces.
 - Producer-edited data (prod topics and overrides, drawings, distribution, LinkedIn metrics, X posts, leads) lives in the Upstash Redis attached to the Vercel project (`KV_REST_API_URL`/`KV_REST_API_TOKEN`, Free plan; quota exhaustion makes writes return 503). Keys are `sss:{VERCEL_ENV}:v1:*`; backend selection is `lib/producer-storage.ts`, helpers `lib/redis-storage.ts`. Read order: repo seed, then Redis overlay. Topic overlay: per-date hash `topic-overlay-fields:{date}` with `topic:{slug}` and `override:{slug}` fields, each written with HSET + SADD to `topic-overlay-dates` in one MULTI/EXEC; the legacy whole-date string `topic-overlay:{date}` is still read (hash fields win) but never written. In dev, writes go to files unless `PRODUCER_STORAGE=redis`. `bun run storage:export --namespace production` is the read-only export; rollback is a code revert (data stays in Redis, the public site falls back to the repo seeds). No Blob store is attached to the project; Blob is used only by the show-prep draft CLI.
 - OAuth tokens and `yt-cache:*` stay on `@vercel/kv` unchanged.
 
+### Accounts
+- Two YouTube accounts behind one login (`apps/app/src/lib/accounts.ts`): `show` (channels `main` and `clips`) and `vincent` (@vincentshipsit). `getChannelConfigs()` and the other token helpers default to `show`; only code that passes `'vincent'` gets the personal channel, so never merge the two lists.
+- The personal account has its own pages (`/vincent/analytics|uploads|comments`), API routes (`/api/vincent/*`), cron (`/api/cron/vincent-reach`) and reach snapshot (`vincent:video-reach`). Every one of its routes calls `requireVincent()` and every page `requireVincentPage()`; `producer-route-coverage.test.ts` enforces it. Access needs a user in both `PRODUCER_CLERK_USER_IDS` and `VINCENT_CLERK_USER_IDS`; unset means nobody.
+- The OAuth callback stores a token only when Google's channel ID matches the channel being connected. Upload with `--channel vincent`, or `"channelLabel": "vincent"` in an upload plan.
+
 ### Key env vars
 - `DATA_DIR` — Override for livestream data directory (fallback: `process.cwd()/data/livestream`)
 - `TOKEN_FILE_PATH` — Override for YouTube token file path

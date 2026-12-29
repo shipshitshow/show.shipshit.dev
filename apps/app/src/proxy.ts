@@ -1,12 +1,13 @@
 import { clerkMiddleware } from '@clerk/nextjs/server';
 import { NextResponse } from 'next/server';
+import { accountForPath } from '@/lib/accounts';
 import { resolveTalkingPointsMarkdownRewrite } from '@/lib/markdown-negotiation';
 import {
   classifyPath,
+  denialPath,
   evaluateProducerAccess,
-  PRODUCERS_ONLY_PATH,
+  evaluateVincentAccess,
   producerDenial,
-  SIGN_IN_PATH,
 } from '@/lib/producer-access';
 
 export default clerkMiddleware(async (auth, req) => {
@@ -29,7 +30,11 @@ export default clerkMiddleware(async (auth, req) => {
     }
     return;
   }
-  const access = evaluateProducerAccess((await auth()).userId);
+  const { userId } = await auth();
+  const access =
+    accountForPath(req.nextUrl.pathname) === 'vincent'
+      ? evaluateVincentAccess(userId)
+      : evaluateProducerAccess(userId);
   if (access.ok) return;
 
   if (req.nextUrl.pathname.startsWith('/api/')) {
@@ -40,10 +45,7 @@ export default clerkMiddleware(async (auth, req) => {
     );
   }
 
-  const redirectUrl = new URL(
-    access.reason === 'signed_out' ? SIGN_IN_PATH : PRODUCERS_ONLY_PATH,
-    req.url,
-  );
+  const redirectUrl = new URL(denialPath(access.reason), req.url);
   if (access.reason === 'signed_out') {
     redirectUrl.searchParams.set('redirect_url', req.url);
   }

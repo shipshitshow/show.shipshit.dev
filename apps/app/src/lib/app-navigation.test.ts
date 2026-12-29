@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  appsForPath,
   getActiveNavigationHref,
   getProductionApp,
   getProductionPageLabel,
@@ -37,6 +38,17 @@ describe('production route ownership', () => {
     for (const [path, id] of Object.entries(owners))
       expect(getProductionApp(path)?.id as string).toBe(id);
     expect(isNavigationActive('/analytics-other', '/analytics')).toBe(false);
+  });
+
+  test('the personal account has its own three apps and no show pages', () => {
+    expect(appsForPath('/vincent/uploads').map((app) => app.label)).toEqual([
+      'Analytics',
+      'Uploads',
+      'Comments',
+    ]);
+    expect(appsForPath('/analytics')).toBe(PRODUCTION_APPS);
+    expect(getProductionApp('/vincent/comments')?.label).toBe('Comments');
+    expect(getProductionApp('/vincent/leads')).toBeUndefined();
   });
 
   test('old routes belong to no app', () => {

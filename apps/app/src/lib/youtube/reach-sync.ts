@@ -1,3 +1,4 @@
+import type { AccountId } from '@/lib/accounts';
 import { formatLocalDate } from '@/lib/date';
 import {
   mergeReachRows,
@@ -93,22 +94,23 @@ async function syncChannel(
 }
 
 /**
- * Pulls every new daily reach report of every configured channel into the
- * stored snapshot. One channel failing leaves the others, and its own cursor,
+ * Pulls every new daily reach report of every channel of one account into
+ * that account's stored snapshot. One channel failing leaves the others, and its own cursor,
  * untouched, so the next run retries exactly the reports it missed.
  */
 export async function syncVideoReach(
   now: Date = new Date(),
+  account: AccountId = 'show',
 ): Promise<ReachSyncResult> {
   const fetchedAt = now.toISOString();
   // Strict: a Redis outage must not turn into "no history" and a blank overwrite.
-  const stored = await readVideoReach({ strict: true });
+  const stored = await readVideoReach({ account, strict: true });
   let snapshot: VideoReachSnapshot = {
     ...stored,
     cursors: { ...stored.cursors },
   };
 
-  const channels = await getChannelConfigs();
+  const channels = await getChannelConfigs(account);
   const outcomes = await Promise.all(
     channels.map((channel) =>
       syncChannel(channel, stored.cursors[channel.label]),
@@ -128,6 +130,6 @@ export async function syncVideoReach(
     if (outcome.rows.length > 0) changed = true;
   }
 
-  if (changed) await writeVideoReach({ ...snapshot, fetchedAt });
+  if (changed) await writeVideoReach({ ...snapshot, fetchedAt }, account);
   return { channels: outcomes.map((outcome) => outcome.result), fetchedAt };
 }

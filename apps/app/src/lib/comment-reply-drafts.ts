@@ -1,11 +1,20 @@
 import type { CommentReplyDraftCapability } from '@shipshitshow/types';
+import type { AccountId } from './accounts';
 
 const OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1';
 // OpenRouter model ids are provider-prefixed; override with OPENROUTER_MODEL.
 const DEFAULT_MODEL = 'google/gemini-3.5-flash-lite';
 const MAX_PROVIDER_MESSAGE_LENGTH = 200;
 
+const CHANNEL_INTRO: Record<AccountId, string> = {
+  show: 'You write reply drafts for the Ship Sh*t Show YouTube channel.',
+  vincent:
+    "You write reply drafts for Vincent's personal YouTube channel, @vincentshipsit. Write as Vincent, in the first person.",
+};
+
 interface DraftReplyInput {
+  /** Whose voice to write in; the show unless told otherwise. */
+  account?: AccountId;
   videoTitle: string;
   commentText: string;
   channelLabel: string;
@@ -172,7 +181,7 @@ export async function generateCommentReplyDrafts(
     );
   }
   const prompt = [
-    'You write reply drafts for the Ship Sh*t Show YouTube channel.',
+    CHANNEL_INTRO[input.account ?? 'show'],
     'Voice: sharp, founder-level, direct, high-signal, not corporate, not cringe, not needy.',
     'Rules:',
     '- Write exactly 3 distinct reply options.',

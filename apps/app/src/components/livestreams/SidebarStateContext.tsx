@@ -12,6 +12,8 @@ export interface SidebarEpisode {
 interface SidebarState {
   /** The content agent column on the right. */
   agentOpen: boolean;
+  /** Whether this user may open Vincent's personal account. */
+  canSwitchAccount: boolean;
   collapsed: boolean;
   episode: SidebarEpisode | null;
   setEpisode: (episode: SidebarEpisode | null) => void;
@@ -21,6 +23,7 @@ interface SidebarState {
 
 const SidebarStateContext = createContext<SidebarState>({
   agentOpen: false,
+  canSwitchAccount: false,
   collapsed: false,
   episode: null,
   setEpisode: () => {},
@@ -29,8 +32,10 @@ const SidebarStateContext = createContext<SidebarState>({
 });
 
 export function SidebarStateProvider({
+  canSwitchAccount,
   children,
 }: {
+  canSwitchAccount: boolean;
   children: React.ReactNode;
 }) {
   const [collapsed, setCollapsed] = useState(false);
@@ -40,6 +45,7 @@ export function SidebarStateProvider({
     <SidebarStateContext.Provider
       value={{
         agentOpen,
+        canSwitchAccount,
         collapsed,
         episode,
         setEpisode,

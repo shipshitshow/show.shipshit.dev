@@ -32,9 +32,24 @@ describe('producer route coverage', () => {
       );
       expect(handlers?.length).toBeGreaterThan(0);
       expect(source).toContain("from '@/lib/producer-auth'");
-      expect(
-        source.match(/await requireProducer\(\)/g)?.length ?? 0,
-      ).toBeGreaterThanOrEqual(handlers?.length ?? 0);
+      // The personal account's own routes need its guard, not the producers'.
+      const guard = path.startsWith('/api/vincent/')
+        ? /await requireVincent\(\)/g
+        : /await requireProducer\(\)/g;
+      expect(source.match(guard)?.length ?? 0).toBeGreaterThanOrEqual(
+        handlers?.length ?? 0,
+      );
+    });
+  }
+
+  // A layout does not protect its pages: Next.js can render them without it.
+  for (const file of filesUnder(join(appRoot, '(protected)/vincent')).filter(
+    (path) => path.endsWith('/page.tsx'),
+  )) {
+    test(`${pathname(file)} guards itself with the owner check`, () => {
+      expect(readFileSync(file, 'utf8')).toContain(
+        'await requireVincentPage();',
+      );
     });
   }
 

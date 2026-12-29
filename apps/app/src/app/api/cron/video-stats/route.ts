@@ -1,19 +1,11 @@
-import { timingSafeEqual } from 'node:crypto';
 import { NextResponse } from 'next/server';
+import { CRON_HEADERS as headers, refuseCron } from '@/lib/cron-auth';
 import { logError } from '@/lib/logger';
 import { syncVideoReach } from '@/lib/youtube/reach-sync';
 import { syncVideoStats } from '@/lib/youtube/video-stats-sync';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
-
-const headers = { 'Cache-Control': 'no-store' };
-
-function authorized(request: Request, secret: string): boolean {
-  const given = Buffer.from(request.headers.get('authorization') ?? '');
-  const expected = Buffer.from(`Bearer ${secret}`);
-  return given.length === expected.length && timingSafeEqual(given, expected);
-}
 
 /**
  * Daily refresh of the per-video views, likes and durations that the Content
@@ -23,19 +15,8 @@ function authorized(request: Request, secret: string): boolean {
  * that secret alone, and it refuses every call while CRON_SECRET is unset.
  */
 export async function GET(request: Request) {
-  const secret = process.env.CRON_SECRET;
-  if (!secret) {
-    return NextResponse.json(
-      { error: 'CRON_SECRET is not set.' },
-      { headers, status: 503 },
-    );
-  }
-  if (!authorized(request, secret)) {
-    return NextResponse.json(
-      { error: 'Unauthorized.' },
-      { headers, status: 401 },
-    );
-  }
+  const refused = refuseCron(request);
+  if (refused) return refused;
 
   try {
     const result = await syncVideoStats();
