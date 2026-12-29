@@ -1,7 +1,7 @@
 ---
 title: "Singularity in 2027? ChatGPT vs Claude"
 slug: "2027-ai-predictions"
-source: "Anthropic risk report update and Model 8 pilot, OpenAI and Dario Amodei posts, a16z Altman interview, AI Futures Project, METR (all read 29 Dec 2026); OpenAI Dots, Claude Duet, Gemini Team plan and Grok Bot vendor pages (re-read 29 Dec 2026); Forrester 2027 predictions; Intercom Fin pricing, Cloudflare paid MCP tools, Anthropic directory policy, HarbourVest (read 15 Dec 2026)"
+source: "Anthropic risk report update and Model 8 pilot, OpenAI and Dario Amodei posts, a16z Altman interview, AI Futures Project, METR (all read 29 Dec 2026); OpenAI Dots, Claude Duet, Gemini Team plan and Grok Bot vendor pages (re-read 29 Dec 2026); Forrester 2027 predictions; Intercom Fin pricing, Cloudflare paid MCP tools, Anthropic directory policy (re-read 29 Dec 2026); HarbourVest (read 15 Dec 2026)"
 status: "in_progress"
 date: "2027-01-05"
 announcement_tweet: "Sam Altman says we're on the eve of the singularity. Anthropic says its AI progress has roughly doubled in speed. So what do you actually do with your business in 2027? Mitchell and I each lock three predictions, and we grade them in December. Tue 5 Jan, 15:00 Paris."
@@ -67,7 +67,7 @@ Vendor pages re-read 29 Dec 2026. `CHECK BEFORE SAYING`: re-read every row the m
 
 | Tool | Cheapest way in | In Europe? | Worth knowing |
 | --- | --- | --- | --- |
-| **ChatGPT dots** | Plus ($20/month when read on 15 Dec; the pages re-read on 29 Dec show no price) | Yes, including the UK and Switzerland | Has its own cloud computer, browser and connected apps; adults only |
+| **ChatGPT dots** | Plus, €23/month on [the pricing page as shown in Europe](https://openai.com/chatgpt/pricing/) ($20 when read on 15 Dec) | Yes, including the UK and Switzerland | Has its own cloud computer, browser and connected apps; adults only. Plus has "extended usage for a limited time", so today's limits may shrink |
 | **Claude Duet** | Pro, $20/month ($17 paid yearly), price read 15 Dec | **No** for plans billed in the EEA, UK or Switzerland, still true on 29 Dec | No extra charge, but it uses your normal limits; asks before it sends an email or pays |
 | **Gemini agent** | Gemini Team plan; sign-up says billing starts immediately | Not checked | For teams of 1–200. Do not mention a free trial: the pages re-read on 29 Dec show none |
 | **Grok Bot** | Premium, $30/month | Not stated on the pages we read | Shares one weekly usage pool with the rest of Grok; not in Free or Plus |
@@ -195,9 +195,9 @@ Fill one line per host before going live. Mark `Split` where predictions clash �
 
 ### Evidence to open
 
-- [Intercom Fin pricing](https://fin.ai/pricing) — **Confirmed (Vendor page, 15 Dec):** $0.99 per outcome, on top of helpdesk seats from $19/month. The clearest live example of charging for a finished result.
-- [Cloudflare: charge for MCP tools](https://developers.cloudflare.com/agents/agentic-payments/x402/charge-for-mcp-tools/) — **Confirmed (Vendor docs, updated 27 Oct 2026):** `paidTool` sets a dollar price on one MCP tool call. The plumbing exists; it does not prove that customers pay.
-- [Anthropic Software Directory Policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) — **Confirmed (Vendor policy):** keeps software that moves money without human safeguards out of Claude's directory, and most AI image, video and audio generators too. Listing in a lab's directory means living by its rules. `CHECK BEFORE SAYING` the current wording.
+- [Intercom Fin pricing](https://fin.ai/pricing) — **Confirmed (Vendor page, 29 Dec):** $0.99 per outcome. With another helpdesk there are no seat costs, but a $49/month minimum that includes 50 outcomes; Intercom's own helpdesk starts at $19 per seat a month. The clearest live example of charging for a finished result.
+- [Cloudflare: charge for MCP tools](https://developers.cloudflare.com/agents/agentic-payments/x402/charge-for-mcp-tools/) — **Confirmed (Vendor docs, updated 27 Oct 2026, re-read 29 Dec):** `paidTool` sets a dollar price on one MCP tool call. The plumbing exists; it does not prove that customers pay.
+- [Anthropic Software Directory Policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) — **Confirmed (Vendor policy, 29 Dec):** keeps software that moves money without human safeguards out of Claude's directory, and most AI image, video and audio generators too. Listing in a lab's directory means living by its rules.
 - [HarbourVest: the new moat that matters (9 Feb 2026)](https://www.harbourvest.com/insights-news/insights/software-industry-great-reset-the-new-moat-that-matters/) — **Investor opinion:** systems of record survive; bolt-on workflow tools are exposed.
 - **Firsthand archive anchor (1 Dec 2026 episode):** Easy Render built in days, testing distribution; beginners converted better than experts who prompt Claude directly — real-world signal for the 2027 "software vs outcome" bet.
 - **Scorecard (fill live, grade in December 2027):**
@@ -231,7 +231,7 @@ Suggestions based on the last few weeks. The odds are the board's guesses, not a
 | 2 | A major lab announces another pause or delay of a top model for safety reasons | 70% | Both labs slowed down this autumn |
 | 3 | At least one lab says it has an "automated AI researcher", and people argue about what that means | 55% | Forecasters say mid-2027; OpenAI's own goal is March 2028 |
 | 4 | Claude Duet opens to plans billed in the EU before July | 65% | Anthropic said Europe is next; still closed on 29 Dec |
-| 5 | A main $20 AI plan costs more, or gives clearly less, by December | 60% | Background agents share the same limits as chat |
+| 5 | A main $20 AI plan costs more, or gives clearly less, by December | 60% | ChatGPT Plus already calls its extra dots usage "limited time" |
 | 6 | Most small businesses still have a person check what the AI sends | 90% | Trust moves slower than the models |
 
 ### Planned Short S4 — Nobody Will Pay for Your MCP
@@ -282,13 +282,16 @@ Suggestions based on the last few weeks. The odds are the board's guesses, not a
 ## Thumbnail Brief
 
 - **Idea:** the moment before something huge switches on. A viewer should wonder "is this really next year?"
-- **If it airs live:** the November layout, hosts at the edges, red asterisk, no text. Middle: Sam Altman in greyscale, facing a bright, vivid point of light.
+- **If it airs live:** the November layout, hosts at the edges, red asterisk, no text. No CEO in the middle: CEO news thumbnails had the show's weakest click rates (0.6–0.7%, small sample). Three drafts rendered 29 Dec, waiting for a pick:
+  - **AI builds AI:** a worn robot fits the glowing head onto a far more advanced one.
+  - **Shop at the edge:** a tiny corner shop in front of a giant black hole.
+  - **Crystal ball:** a robot face looks out of a cracking crystal ball.
 - **For the edited episode:** the green set (29 Dec 2026), title on the wall, white asterisk behind Mitchell. Title options: "ARE WE READY?" or "IT STARTS NOW".
 - **Before it ships:** face-match check, then Vincent's OK.
 
 ## On-Air Checklist
 
-- [ ] Check cameras, audio, and screen-share **before** recording — zero tech checks on camera (record offline, not public live).
+- [ ] Check cameras, audio, and screen-share **before** the show starts — zero tech checks on camera.
 - [ ] Morning-of refresh (5 Jan): re-read the Four Assistants table, anything marked `CHECK BEFORE SAYING`, and the Anthropic, OpenAI and AI Futures blogs for news after 29 Dec.
 - [ ] Each host has one real result from one tool, with private details hidden.
 - [ ] Write each host's 3 bets before recording; lean into `Split` bets.
