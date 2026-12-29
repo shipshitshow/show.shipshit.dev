@@ -4,7 +4,7 @@ slug: "2027-ai-predictions"
 source: "Anthropic risk report update and Model 8 pilot, OpenAI and Dario Amodei posts, a16z Altman interview, AI Futures Project, METR (all read 29 Dec 2026); OpenAI Dots, Claude Duet, Gemini Team plan and Grok Bot vendor pages (re-read 29 Dec 2026); Forrester 2027 predictions; Intercom Fin pricing, Cloudflare paid MCP tools, Anthropic directory policy (re-read 29 Dec 2026); HarbourVest (read 15 Dec 2026)"
 status: "in_progress"
 date: "2027-01-05"
-announcement_tweet: "Sam Altman says we're on the eve of the singularity. Anthropic says its AI progress has roughly doubled in speed. So what do you actually do with your business in 2027? Mitchell and I each lock three predictions, and we grade them in December. Tue 5 Jan, 15:00 Paris."
+announcement_tweet: "Sam Altman says we're on the eve of the singularity. Anthropic says its AI progress has roughly doubled in speed. So what do you actually do with your business in 2027? Mitchell and I each lock three predictions, and we grade them in December."
 thumbnail_prompt: null
 ---
 
@@ -16,14 +16,14 @@ thumbnail_prompt: null
 
 ## Sources — Livestream Notes
 
-- **When:** Tue 5 Jan 2027, 15:00 Paris (14:00 UTC) · Vincent & Mitchell · First show of 2027. *(Not scheduled on the public channel as of 29 Dec. Vincent schedules it in Restream.)*
+- **When:** Tue 5 Jan 2027, 15:00 Paris (14:00 UTC) · Vincent & Mitchell · First show of 2027. **Recorded offline, no public live** (Vincent, 29 Dec 2026). Only the edited episode is published.
 - **Title promise (one sentence):** Decide whether the singularity talk about 2027 is real, then say what a small business should do about it with ChatGPT and Claude.
 - **Who it is for:** people who run a small business and already use AI tools. Explain every lab term in everyday words.
 - **How this differs from 15 Dec (recap) and 1 Dec (autonomous business):** 15 Dec looked back at 2026; 1 Dec showed two setups. Today is what comes next and what to bet on.
 - **Disclosures:** We pay for Claude daily, run Grok Bot, and build software/media tools in the EU, including an MCP. Not financial or legal advice.
 - **Main debate (Segment 3):** if models keep closing the gap, what is left to sell in a SaaS or an MCP? Give it the most time.
 - **Evidence guardrails:** "Singularity", "AGI" and "superhuman AI researcher" are three different things. Never swap one for another. Anything about the rest of 2027 is a `Forecast` or a `Host bet`.
-- **Before going live:** Each host runs one real job in a tool they can access, keeps the result, and writes 3 bets.
+- **Before recording:** Each host runs one real job in a tool they can access, keeps the result, and writes 3 bets.
 
 ### Open these first
 
@@ -74,7 +74,7 @@ Vendor pages re-read 29 Dec 2026. `CHECK BEFORE SAYING`: re-read every row the m
 
 ## Vincent vs Mitchell — Stance Check
 
-Fill one line per host before going live. Mark `Split` where predictions clash — those are the segments to lean into.
+Fill one line per host before recording. Mark `Split` where predictions clash — those are the segments to lean into.
 
 - **Segment 1 (Singularity in 2027?):**
   - **Vincent:** `Open` *(real in 2027, or a sales pitch? What would he need to see?)*
@@ -131,7 +131,7 @@ Fill one line per host before going live. Mark `Split` where predictions clash �
 - **Host stories:** Vincent `No firsthand: ask` (one job AI does today that it could not do in September + 1 number). Mitchell `No firsthand: ask` (same).
 - **Provocation:** "If you really thought the singularity was next year, would you still be building software?"
 - **Re-hook (around 08:00–10:00):** "That's the theory. Next: which AI gets your money while we wait."
-- **Chat question:** "Singularity in 2027: yes or no?"
+- **Ask viewers (comments):** "Singularity in 2027: yes or no?"
 - **On screen:** Altman clip, then the "When Do They Say It Happens?" table.
 - **Exit cue:** Bet 1 is on the scorecard from both hosts.
 
@@ -180,7 +180,7 @@ Fill one line per host before going live. Mark `Split` where predictions clash �
 - **CHECK BEFORE SAYING:** If neither host can open Duet from Europe, say so. Compare from the vendor pages and never imply a test.
 - **Provocation:** "Is Claude worth paying for in Europe while Duet is locked?"
 - **Re-hook (around 22:00–25:00):** "If AI really is twice as fast, why would anyone still pay for your software?"
-- **Chat question:** "Which AI subscription are you cancelling first?"
+- **Ask viewers (comments):** "Which AI subscription are you cancelling first?"
 - **On screen:** The Four Assistants table, then one real monthly AI bill.
 - **Exit cue:** Bet 2 is on the scorecard from both hosts.
 
@@ -200,7 +200,7 @@ Fill one line per host before going live. Mark `Split` where predictions clash �
 - [Anthropic Software Directory Policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) — **Confirmed (Vendor policy, 29 Dec):** keeps software that moves money without human safeguards out of Claude's directory, and most AI image, video and audio generators too. Listing in a lab's directory means living by its rules.
 - [HarbourVest: the new moat that matters (9 Feb 2026)](https://www.harbourvest.com/insights-news/insights/software-industry-great-reset-the-new-moat-that-matters/) — **Investor opinion:** systems of record survive; bolt-on workflow tools are exposed.
 - **Firsthand archive anchor (1 Dec 2026 episode):** Easy Render built in days, testing distribution; beginners converted better than experts who prompt Claude directly — real-world signal for the 2027 "software vs outcome" bet.
-- **Scorecard (fill live, grade in December 2027):**
+- **Scorecard (fill on camera, grade in December 2027):**
   - Bet 1 (Singularity): yes or no for 2027, and the test that proves it.
   - Bet 2 (Tools): which assistant wins small business, and which tool is gone.
   - Bet 3 (Our business): one product or customer milestone with a date.
@@ -259,8 +259,8 @@ Suggestions based on the last few weeks. The odds are the board's guesses, not a
 - **Budget:** ~20 minutes: 8–10 on the debate, the rest on the bets.
 - **Host stories:** Vincent `No firsthand: ask` (what Genfeed's MCP gives a customer that their own agent cannot + 1 number). Mitchell `No firsthand: ask` (one thing clients still pay him for that they could ask an AI to do).
 - **Re-hook (around 42:00–45:00):** "Six bets are on the record. Here's what we change on Monday."
-- **Chat question (debate):** "What software would you never replace with AI?"
-- **Chat question (bets):** "Drop one prediction about an AI tool. We grade it in December."
+- **Ask viewers (debate):** "What software would you never replace with AI?"
+- **Ask viewers (bets):** "Drop one prediction about an AI tool. We grade it in December."
 - **On screen:** Intercom Fin pricing page for the debate, then the scorecard (Vincent vs Mitchell, 3 rows each).
 - **Exit cue:** Six bets read back aloud, then Close.
 
@@ -276,22 +276,18 @@ Suggestions based on the last few weeks. The odds are the board's guesses, not a
 ## After the Show — Parking Lot
 
 - Up to 5 minutes after verdicts (kept separate so the replay ends cleanly on verdicts).
-- Welcome back from holiday break and collect chat's favorite 2027 predictions.
+- Welcome back from holiday break and ask viewers for their 2027 predictions in the comments.
 - **Parked off-title items:** logins and password safety for assistants, the OpenAI IPO, US chip-access and post-quantum rules, EU AI Act dates, and local models. Use one only if it changes which tool a small business should pay for.
 
 ## Thumbnail Brief
 
 - **Idea:** the moment before something huge switches on. A viewer should wonder "is this really next year?"
-- **If it airs live:** the November layout, hosts at the edges, red asterisk, no text. No CEO in the middle: CEO news thumbnails had the show's weakest click rates (0.6–0.7%, small sample). Three drafts rendered 29 Dec, waiting for a pick:
-  - **AI builds AI:** a worn robot fits the glowing head onto a far more advanced one.
-  - **Shop at the edge:** a tiny corner shop in front of a giant black hole.
-  - **Crystal ball:** a robot face looks out of a cracking crystal ball.
-- **For the edited episode:** the green set (29 Dec 2026), title on the wall, white asterisk behind Mitchell. Title options: "ARE WE READY?" or "IT STARTS NOW".
+- **Look:** the green set (29 Dec 2026), title on the wall, white asterisk behind Mitchell. Title options: "ARE WE READY?" or "IT STARTS NOW".
 - **Before it ships:** face-match check, then Vincent's OK.
 
 ## On-Air Checklist
 
-- [ ] Check cameras, audio, and screen-share **before** the show starts — zero tech checks on camera.
+- [ ] Check cameras, audio, and screen-share **before** recording — zero tech checks on camera.
 - [ ] Morning-of refresh (5 Jan): re-read the Four Assistants table, anything marked `CHECK BEFORE SAYING`, and the Anthropic, OpenAI and AI Futures blogs for news after 29 Dec.
 - [ ] Each host has one real result from one tool, with private details hidden.
 - [ ] Write each host's 3 bets before recording; lean into `Split` bets.
