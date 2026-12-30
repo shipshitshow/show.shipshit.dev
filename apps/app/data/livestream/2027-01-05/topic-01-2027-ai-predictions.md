@@ -282,8 +282,8 @@ Suggestions based on the last few weeks. The odds are the board's guesses, not a
 ## Thumbnail Brief
 
 - **Idea:** the moment before something huge switches on. A viewer should wonder "is this really next year?"
-- **Look:** the green set (29 Dec 2026), white asterisk behind Mitchell. The only word on the wall is "2027". The hosts are talking to each other, very expressive (Vincent, 29 Dec).
-- **Before it ships:** face-match check, then Vincent's OK.
+- **Look:** the green set (29 Dec 2026), white asterisk behind Mitchell. The only word on the wall is "2027". Both hosts look straight at the viewer, very expressive.
+- **Status:** approved by Vincent on 29 Dec 2026, face match checked. Not uploaded.
 
 ## On-Air Checklist
 
