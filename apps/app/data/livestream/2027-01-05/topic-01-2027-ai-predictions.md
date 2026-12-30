@@ -1,7 +1,7 @@
 ---
 title: "Singularity in 2027? ChatGPT vs Claude"
 slug: "2027-ai-predictions"
-source: "Anthropic risk report update and Model 8 pilot, OpenAI and Dario Amodei posts, a16z Altman interview, AI Futures Project, METR (all read 29 Dec 2026); OpenAI Dots, Claude Duet, Gemini Team plan and Grok Bot vendor pages (re-read 29 Dec 2026); Forrester 2027 predictions; Intercom Fin pricing, Cloudflare paid MCP tools, Anthropic directory policy (re-read 29 Dec 2026); HarbourVest (read 15 Dec 2026)"
+source: "Anthropic risk report update and Model 8 pilot, OpenAI and Dario Amodei posts, a16z Altman interview, AI Futures Project, METR (all read 29 Dec 2026); OpenAI Dots, Claude Duet, Gemini Team plan and Grok Bot vendor pages (re-read 29 Dec 2026); Forrester 2027 predictions; Intercom Fin pricing, Cloudflare paid MCP tools, Anthropic directory policy (re-read 29 Dec 2026); HarbourVest (read 15 Dec 2026); Claude Desktop device check and the four-state AI lawsuit (read 30 Dec 2026)"
 status: "in_progress"
 date: "2027-01-05"
 announcement_tweet: "Sam Altman says we're on the eve of the singularity. Anthropic says its AI progress has roughly doubled in speed. So what do you actually do with your business in 2027? Mitchell and I each lock three predictions, and we grade them in December."
@@ -49,6 +49,8 @@ All read at the source on 29 Dec 2026 unless the row says otherwise.
 | 14 Dec | OpenAI: "We are not pursuing full recursive self-improvement" | "OpenAI says a human stays in the loop." | [Confirmed](https://openai.com/index/preserving-human-understanding) |
 | 21 Dec | Anthropic: for 14 days, its new Model 8 was kept almost entirely off capabilities research | "Anthropic tested a speed limit on itself." | [Confirmed](https://www.anthropic.com/news/piloting-a-speed-limit) |
 | 21–22 Dec | Press report: Anthropic internally expects AI that improves itself by summer 2027 | "Reported, from a leak." Do not quote the wording | Reported; original article not read |
+| 15–27 Dec | Claude Desktop ran a hidden device check, known as "Umber Finch", on "fewer than 10%" of personal accounts. Turned off; Anthropic says it "was broader than the test required" | "Claude's desktop app was quietly checking people's computers." Critics call it spyware; Anthropic calls it a fraud test | [Confirmed](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) (Vendor statement, read 30 Dec) |
+| 16–29 Dec | Four US states sued nine AI companies, including OpenAI and Anthropic. Seven current and former researchers gave sworn statements that safety standards were lowered to ship products | "Insiders are now saying it under oath." Both companies dispute it | [Lawsuit](https://www.pymnts.com/news/artificial-intelligence/2026/4-states-sue-ai-giants-over-safety-concerns/), [statements](https://thenextweb.com/news/openai-anthropic-researchers-safety-declarations): press reports read 30 Dec, filing not read |
 
 ## When Do They Say It Happens?
 
@@ -140,6 +142,7 @@ Fill one line per host before recording. Mark `Split` where predictions clash �
 - Four assistants now work while you're away.
 - Dots: in Europe. Duet: still not.
 - Forrester: companies undo 20% of agent workflows to save money.
+- Trust: Claude Desktop hid a device check from users.
 - **Challenge:** Best tool, or just the one you already pay for?
 - **So what:** One tool, one job, a spending cap, one check.
 - **Lock bet 2:** who wins small business, and what gets cancelled.
@@ -148,6 +151,10 @@ Fill one line per host before recording. Mark `Split` where predictions clash �
 
 - [OpenAI: Introducing Dots](https://openai.com/index/introducing-dots/) and [release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) — **Confirmed (Vendor page, 29 Dec):** on Plus, including in the EEA, UK and Switzerland. New since 15 Dec: dots have email on Plus and an Apple Watch app.
 - [Claude: Get started with Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) — **Confirmed (Vendor page, 29 Dec):** no additional cost on paid plans; not offered to plans billed in the EEA, UK or Switzerland. `CHECK BEFORE SAYING`: this may change before the show.
+- [Anthropic: removing the fraud prevention test](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) — **Confirmed (Vendor statement, 30 Dec):** ran 15–27 Dec on Free, Pro, Max and Ultra desktop accounts, never on Team, Enterprise or API. It collected hashed device identifiers, hardware, security, network and region details. Anthropic says it did not read chats, documents "or anything you typed", and is deleting the data except where the law requires keeping it. Fixed in stable version 20.3155.2.
+- [Addy Osmani of Anthropic, 29 Dec](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic) — **Reported (X post):** "That wasn't okay at all, whatever our reasons were."
+- [Objective-See code analysis](https://objective-see.org/blog/blog_0x8B.html) — **Independent analysis:** the Mac code could count key presses and mouse input, not read them. That is what the code could do, not proof of what was sent.
+- **Do not say:** that Claude read your files or recorded what you typed, or that a regulator or court has acted on this. We found no evidence of the first two, and no case reported as of 30 Dec. `CHECK BEFORE SAYING`: re-check on 5 January.
 - [Google: Gemini Team plans](https://docs.cloud.google.com/gemini-enterprise/client/team) — **Confirmed (Vendor docs, 29 Dec):** 1 to 200 users.
 - [Grok pricing](https://grok.com/pricing) and [Grok Bot FAQ](https://docs.grok.com/grok-bot/faq) — **Confirmed (Vendor page, 29 Dec):** in Premium ($30), Super ($100) and Ultra ($200), before tax, drawing from one shared weekly usage pool.
 - [Forrester: automation in 2027 (28 Oct 2026)](https://www.forrester.com/blogs/predictions-2027-automation-initiatives-become-more-considered/) — **Forecast:** "Enterprises will revert 20% of agentic workflows to deterministic processes to save money." About large companies, not small ones.
@@ -179,6 +186,7 @@ Fill one line per host before recording. Mark `Split` where predictions clash �
 - **Host stories:** Vincent `No firsthand: ask` (one AI tool that earned its price + one that didn't, with the bill). Mitchell `No firsthand: ask` (what his Grok Bot setup costs, and what he still checks by hand).
 - **CHECK BEFORE SAYING:** If neither host can open Duet from Europe, say so. Compare from the vendor pages and never imply a test.
 - **Provocation:** "Is Claude worth paying for in Europe while Duet is locked?"
+- **Provocation (trust):** "Your AI app checked your computer without telling you. Why is it still installed?"
 - **Re-hook (around 22:00–25:00):** "If AI really is twice as fast, why would anyone still pay for your software?"
 - **Ask viewers (comments):** "Which AI subscription are you cancelling first?"
 - **On screen:** The Four Assistants table, then one real monthly AI bill.
@@ -233,6 +241,9 @@ Suggestions based on the last few weeks. The odds are the board's guesses, not a
 | 4 | Claude Duet opens to plans billed in the EU before July | 65% | Anthropic said Europe is next; still closed on 29 Dec |
 | 5 | A main $20 AI plan costs more, or gives clearly less, by December | 60% | ChatGPT Plus already calls its extra dots usage "limited time" |
 | 6 | Most small businesses still have a person check what the AI sends | 90% | Trust moves slower than the models |
+| 7 | A US class action is filed over the Claude Desktop device check | 60% | Users are already discussing one; none reported as of 30 Dec |
+| 8 | A European data protection authority publicly opens an investigation into that check | 35% | Users are reported to be requesting their data; regulators move slowly |
+| 9 | Another major AI app is caught collecting device data it had not disclosed | 65% | Every lab has to fight fake accounts and resellers |
 
 ### Planned Short S4 — Nobody Will Pay for Your MCP
 
@@ -288,7 +299,7 @@ Suggestions based on the last few weeks. The odds are the board's guesses, not a
 ## On-Air Checklist
 
 - [ ] Check cameras, audio, and screen-share **before** recording — zero tech checks on camera.
-- [ ] Morning-of refresh (5 Jan): re-read the Four Assistants table, anything marked `CHECK BEFORE SAYING`, and the Anthropic, OpenAI and AI Futures blogs for news after 29 Dec.
+- [ ] Morning-of refresh (5 Jan): re-read the Four Assistants table, anything marked `CHECK BEFORE SAYING`, and the Anthropic, OpenAI and AI Futures blogs for news after 30 Dec. Also check the Claude Desktop device check (new lawsuits, regulators) and whether Grok 4.8 shipped.
 - [ ] Each host has one real result from one tool, with private details hidden.
 - [ ] Write each host's 3 bets before recording; lean into `Split` bets.
 - [ ] Open every segment on a firsthand story + one number before pulling up a link.
